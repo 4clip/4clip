@@ -63,7 +63,8 @@ Decisões da interface (item `biblia-interface`):
 - Tipo de input `bible` ("Bíblia", categoria Plugins, dica "Versículos por referência, em várias
   versões"), com formulário (`qml/BibleForm.qml`), aba (`qml/BibleTab.qml`), prévia do rascunho
   (`draftPreview`), cartão com ‹ anterior, mostrar/ocultar, próximo › e a lupa da janela; setas
-  ← / → e `NextItem`/`PreviousItem` da API seguem próximo/anterior.
+  ← / → e `NextItem`/`PreviousItem` da API seguem próximo/anterior; Home e `FirstItem` voltam ao
+  início da passagem (`biblia.first`, a `firstAction` do tipo).
 - Ações (atalhos, gatilhos e API): `biblia.previous`, `.next`, `.toggle`, `.present`, `.stop`,
   `.first`, `.nextPassage`, `.previousPassage`; `biblia.openWindow` só no computador; só pela API
   (com parâmetros): `.open` e `.queueAdd` (`reference`, `version`), `.queueRemove` (`index`),

@@ -24,6 +24,8 @@ class HymnDraftStanzas : public QObject
     Q_PROPERTY(QString position READ position NOTIFY changed)       // "2ª estrofe de 4 · com coro"
     Q_PROPERTY(int previousVerse READ previousVerse NOTIFY changed) // -1: não há
     Q_PROPERTY(int nextVerse READ nextVerse NOTIFY changed)         // -1: não há
+    // A primeira estrofe, para Reiniciar; -1: sem hino ou já está nela.
+    Q_PROPERTY(int firstVerse READ firstVerse NOTIFY changed)
 
 public:
     explicit HymnDraftStanzas(QObject *parent = nullptr);
@@ -33,6 +35,7 @@ public:
     QString position() const;
     int previousVerse() const { return neighbour(-1); }
     int nextVerse() const { return neighbour(+1); }
+    int firstVerse() const;
 
     // O hino e a estrofe (Presentation::verse) que a prévia mostra; nullopt: nenhum.
     void show(const std::optional<Hymn> &hymn, int verse);

@@ -22,6 +22,7 @@ struct Shortcut
         OverlayToggle,  // overlay `number` (1–4) liga/desliga com o input do preview (ou `input`)
         NextItem,       // próximo item/página do que está no ar (lista, slides)
         PreviousItem,
+        FirstItem,      // volta ao primeiro item/página/tela do que está no ar ("Reiniciar")
         FadeToBlack,
         ToggleRecording, // parar pede confirmação
         ToggleStreaming, // encerrar pede confirmação

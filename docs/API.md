@@ -635,11 +635,13 @@ program por engano.
 | `SaveReplay` | | `broadcast` | Grava os últimos segundos guardados pelo replay na pasta das gravações (como a tecla F9). Falha com o replay desligado ou com o replay anterior ainda sendo salvo. |
 | `NextItem` | `input` (opcional; padrão: o que está no ar) | `inputs` | Próximo item da Lista, próxima página dos Slides ou a ação "próxima" de um input de plugin (ex.: próxima tela do Hinário). |
 | `PreviousItem` | `input` (opcional; padrão: o que está no ar) | `inputs` | Item ou página anterior, ou a ação "anterior" de um input de plugin. |
+| `FirstItem` | `input` (opcional; padrão: o que está no ar) | `inputs` | Reiniciar: volta ao primeiro item da Lista (já nele, recomeça o item), à primeira página dos Slides ou roda a ação "primeira" de um input de plugin (ex.: primeira tela do Hinário). |
 
-`NextItem` e `PreviousItem` fazem o mesmo que as setas → / ← do teclado. Sem `input`: o input
+`NextItem`, `PreviousItem` e `FirstItem` fazem o mesmo que as setas → / ← e a tecla Home do
+teclado. Sem `input`: o input
 do program; se ele não é Lista nem Slides, o input de plugin que estiver no ar (program,
 overlays ou preview, nessa ordem; ex.: a letra do Hinário num overlay por cima da câmera).
-Com `input`: aquele input; se é de um plugin cujo tipo declara próxima/anterior, a ação vai ao
+Com `input`: aquele input; se é de um plugin cujo tipo declara próxima/anterior/primeira, a ação vai ao
 plugin, senão anda na Lista ou nos Slides. Um input que não tem itens não muda, e a resposta
 continua `ok` (como a tecla). A próxima/anterior que o tipo de input do plugin declara vale aqui
 mesmo que a ação não seja liberada para `PluginAction` (`Action::remote`): é a mesma navegação

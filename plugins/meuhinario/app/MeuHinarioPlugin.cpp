@@ -188,9 +188,10 @@ void MeuHinarioPlugin::registerAll()
     type.hint = translated(QT_TRANSLATE_NOOP("MeuHinario", "Letras do Meu Hinário, tela por tela"));
     type.formQml = qml("HymnalForm.qml");
     type.tabQml = qml("HymnalTab.qml");
-    type.cardActions = {Actions::Previous, Actions::Toggle, Actions::Next, Actions::OpenWindow};
+    type.cardActions = {Actions::First, Actions::Previous, Actions::Toggle, Actions::Next, Actions::OpenWindow};
     type.nextAction = Actions::Next;
     type.previousAction = Actions::Previous;
+    type.firstAction = Actions::First;
     type.draftPreview = true;
     type.draftControlsQml = qml("HymnalDraftControls.qml");
     type.rundownCuesQuery = Actions::RundownCuesQuery;

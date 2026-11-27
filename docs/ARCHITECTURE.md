@@ -2208,7 +2208,12 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   e gatilhos (`Trigger::Action::PluginAction`) pela interface `PluginActions`. As setas → / ←
   valem para o input de plugin no ar (program ou, se o program não tem itens, overlay). A regra
   mora em `ItemStep` (src/controllers), usada pelo `ShortcutRunner` e pela API
-  (`NextItem`/`PreviousItem`, com ou sem `input`).
+  (`NextItem`/`PreviousItem`, com ou sem `input`). **Reiniciar** (`ItemStep::Move::First`: tecla
+  Home, `Shortcut::Action::FirstItem`, API `FirstItem`) segue a mesma regra: input de plugin roda
+  `InputType::firstAction` (`PluginActions::first`); Lista e Slides voltam ao primeiro item por
+  `MediaController::first` (`stepSequence` com `-posição`; a Lista já no primeiro recomeça o
+  item). O botão ⏮ fica ao lado das setas no cartão (`SequenceControls`, ações do cartão do
+  plugin), na barra sob os monitores (`MediaTransport`) e nos controles do Hinário.
 - Ações com parâmetros (só pela API: `Action::parameters` não vazio as tira de atalhos e
   gatilhos) chegam por `FourclipPlugin::runActionWith`; consultas que só devolvem dados (busca do
   Meu Hinário) por `FourclipPlugin::query(id, parâmetros)` → mapa ou nullopt (padrão: nullopt),

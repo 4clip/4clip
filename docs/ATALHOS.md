@@ -23,6 +23,7 @@ No Windows e no Linux, troque ⌘ por Ctrl e ⌃ por Meta (tecla Windows).
 | ⌘1 … ⌘9 | Input direto no ar | 1º … 9º input da grade |
 | ⌃1 … ⌃4 | Overlay liga/desliga | overlay 1 … 4, com o input do preview |
 | → / ← | Próximo / anterior item ou página | o que está no ar (lista, slides) |
+| Home | Reiniciar (primeiro item ou página) | o que está no ar: lista, slides ou a primeira tela do Hinário |
 | B | FTB (tela preta) | aperte de novo para voltar |
 | ⌘⇧R | Gravar / parar | parar pede confirmação |
 | ⌘⇧L | Transmitir / encerrar | encerrar pede confirmação |

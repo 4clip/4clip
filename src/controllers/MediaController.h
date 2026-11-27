@@ -24,6 +24,9 @@ struct Input;
 //   Vídeo único   "avançar" vai para o fim (a mídia termina, ou volta ao início se repete);
 //                 "voltar" recomeça.
 //
+// Reiniciar (first): Lista/Slides voltam ao primeiro item da ordem de reprodução (na Lista, já no
+// primeiro, recomeça o item); plugin roda a ação "primeira" do tipo (PluginActions::first).
+//
 // Repetir (só Vídeo): troca o "loop" do input e manda ao motor na mesma fonte (no ar, o vídeo
 // segue de onde está). Na Lista a repetição é da sequência e só muda pelas propriedades.
 //
@@ -48,6 +51,7 @@ public:
     Q_INVOKABLE void seek(int inputId, int positionMs);
     Q_INVOKABLE void next(int inputId);
     Q_INVOKABLE void previous(int inputId);
+    Q_INVOKABLE void first(int inputId);
     Q_INVOKABLE void toggleLoop(int inputId);
 
     // Para a barra sob o monitor. Vazio se o input não tem mídia. Chaves:

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ItemStep.h"
 #include "Shortcut.h"
 
 #include <QObject>
@@ -52,8 +53,8 @@ private:
     bool runInputAction(const Shortcut &shortcut);
     bool toggleOverlay(const Shortcut &shortcut);
     bool toggleOutput(bool active, const QString &output);
-    // → / ←: regra em ItemStep::onAir (program; se ele não tem itens, o plugin no ar).
-    bool stepOnAir(int delta);
+    // → / ← / Home: regra em ItemStep::onAir (program; se ele não tem itens, o plugin no ar).
+    bool moveOnAir(ItemStep::Move move);
     bool runPluginAction(const Shortcut &shortcut);
     bool saveReplay();
     bool toggleMultiCorder();

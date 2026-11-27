@@ -15,6 +15,7 @@ const QString HintKey = QStringLiteral("hint");
 const QString CardActionsKey = QStringLiteral("cardActions");
 const QString NextActionKey = QStringLiteral("nextAction");
 const QString PreviousActionKey = QStringLiteral("previousAction");
+const QString FirstActionKey = QStringLiteral("firstAction");
 const QString FormQmlKey = QStringLiteral("formQml");
 const QString TabQmlKey = QStringLiteral("tabQml");
 const QString UrlKey = QStringLiteral("url");
@@ -86,7 +87,8 @@ QVariantMap toMap(const InputType &type)
     return {{TypeIdKey, type.typeId},           {NameKey, type.name},
             {CategoryKey, type.category},       {HintKey, type.hint},
             {CardActionsKey, type.cardActions}, {NextActionKey, type.nextAction},
-            {PreviousActionKey, type.previousAction}, {FormQmlKey, type.formQml.toString()},
+            {PreviousActionKey, type.previousAction}, {FirstActionKey, type.firstAction},
+            {FormQmlKey, type.formQml.toString()},
             {TabQmlKey, type.tabQml.toString()}};
 }
 
@@ -100,6 +102,7 @@ InputType inputTypeFromMap(const QVariantMap &map)
     type.cardActions = map.value(CardActionsKey).toStringList();
     type.nextAction = map.value(NextActionKey).toString();
     type.previousAction = map.value(PreviousActionKey).toString();
+    type.firstAction = map.value(FirstActionKey).toString();
     type.formQml = QUrl(map.value(FormQmlKey).toString());
     type.tabQml = QUrl(map.value(TabQmlKey).toString());
     return type;

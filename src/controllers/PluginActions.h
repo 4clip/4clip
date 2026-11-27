@@ -29,6 +29,9 @@ public:
     // Próxima (+1) / anterior (-1) num input de plugin (setas → / ←). false se o input não é
     // de plugin ou o tipo não tem próxima/anterior.
     virtual bool step(InputId input, int delta) = 0;
+    // Volta ao começo de um input de plugin (botão Reiniciar, FirstItem). false se o input não é
+    // de plugin ou o tipo não declara InputType::firstAction.
+    virtual bool first(InputId input) = 0;
 };
 
 } // namespace fourclip

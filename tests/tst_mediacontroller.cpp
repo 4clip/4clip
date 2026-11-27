@@ -24,8 +24,14 @@ public:
         steps.append({input, delta});
         return true;
     }
+    bool first(InputId input) override
+    {
+        firsts.append(input);
+        return true;
+    }
 
     QList<QPair<InputId, int>> steps;
+    QList<InputId> firsts;
 };
 
 } // namespace
@@ -110,6 +116,7 @@ private slots:
             media->seek(id, 1000);
             media->next(id);
             media->previous(id);
+            media->first(id);
             QVERIFY(media->status(id).isEmpty());
         }
         QVERIFY(engine->mediaCommands.isEmpty());
@@ -191,6 +198,37 @@ private slots:
         media->previous(ListId);
         QVERIFY(engine->mediaCommands.isEmpty());
         QCOMPARE(engine->sequenceSteps, (QList<QPair<InputId, int>>{{ListId, -1}}));
+    }
+
+    // Reiniciar: Slides e Lista voltam ao primeiro item de uma vez (a posição vem do motor);
+    // já no primeiro, os Slides não fazem nada e a Lista recomeça o item.
+    void firstGoesBackToTheFirstItem()
+    {
+        inputs->setSequencePosition(SlidesId, 6, 12);
+        inputs->setSequencePosition(ListId, 2, 5);
+        media->first(SlidesId);
+        media->first(ListId);
+        QCOMPARE(engine->sequenceSteps, (QList<QPair<InputId, int>>{{SlidesId, -6}, {ListId, -2}}));
+
+        engine->sequenceSteps.clear();
+        inputs->setSequencePosition(SlidesId, 0, 12);
+        inputs->setSequencePosition(ListId, 0, 5);
+        media->first(SlidesId);
+        media->first(ListId);
+        QVERIFY(engine->sequenceSteps.isEmpty());
+        QCOMPARE(engine->mediaCommands, (QList<QPair<InputId, MediaCommand>>{{ListId, MediaCommand::Restart}}));
+    }
+
+    // Hinário: Reiniciar roda a ação "primeira" do plugin, nunca o motor.
+    void firstOnPluginRunsItsFirstAction()
+    {
+        StepRecorder plugins;
+        media->setPluginActions(&plugins);
+        inputs->setSequencePosition(PluginId, 4, 17);
+        media->first(PluginId);
+        QCOMPARE(plugins.firsts, QList<InputId>{PluginId});
+        QVERIFY(engine->sequenceSteps.isEmpty());
+        media->setPluginActions(nullptr);
     }
 
     void previousOnSlidesStepsBack()

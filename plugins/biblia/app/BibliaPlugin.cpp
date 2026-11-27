@@ -147,6 +147,7 @@ void BibliaPlugin::registerAll()
     type.cardActions = {Actions::Previous, Actions::Toggle, Actions::Next, Actions::OpenWindow};
     type.nextAction = Actions::Next;
     type.previousAction = Actions::Previous;
+    type.firstAction = Actions::First;
     type.draftPreview = true;
     m_host->registerInputType(type);
     registerActions();

@@ -387,6 +387,7 @@ QString ShortcutController::actionLabel(Shortcut::Action action)
     case Shortcut::Action::OverlayToggle: return tr("Overlay liga/desliga");
     case Shortcut::Action::NextItem: return tr("Próximo item ou página");
     case Shortcut::Action::PreviousItem: return tr("Item ou página anterior");
+    case Shortcut::Action::FirstItem: return tr("Reiniciar (primeiro item ou página)");
     case Shortcut::Action::FadeToBlack: return tr("FTB (tela preta)");
     case Shortcut::Action::ToggleRecording: return tr("Gravar / parar");
     case Shortcut::Action::ToggleStreaming: return tr("Transmitir / encerrar");
@@ -412,6 +413,7 @@ QString ShortcutController::targetText(const Shortcut &shortcut) const
     case Shortcut::Action::QuickPlay: return tr("Input do preview");
     case Shortcut::Action::NextItem:
     case Shortcut::Action::PreviousItem:
+    case Shortcut::Action::FirstItem:
     case Shortcut::Action::PluginAction: return tr("Input no ar");
     default: return QStringLiteral("—");
     }

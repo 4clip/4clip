@@ -21,6 +21,7 @@ Item {
 
     function glyph(icon: string): string {
         switch (icon) {
+        case "first": return "⏮\uFE0E"
         case "previous": return "‹"
         case "next": return "›"
         case "toggle": return "▶︎ ■"
@@ -87,7 +88,8 @@ Item {
                     color: Theme.videoText
                     font.family: Theme.sans
                     // Palavras ("Buscar", "Abrir") em letra menor que os símbolos.
-                    font.pixelSize: action.modelData.icon === "search" || action.modelData.icon === "open" ? 11 : 15
+                    font.pixelSize: action.modelData.icon === "search" || action.modelData.icon === "open"
+                                    || action.modelData.icon === "first" ? 11 : 15
                     font.weight: Font.Bold
                 }
 

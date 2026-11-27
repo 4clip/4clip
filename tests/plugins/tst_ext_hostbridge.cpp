@@ -129,6 +129,22 @@ private slots:
         QCOMPARE(host.types.first().cardActions, QStringList{QStringLiteral("io.fourclip.teste.a")});
     }
 
+    // A ação de Reiniciar (firstAction) atravessa a ponte só se o pacote a declarou.
+    void firstActionMustBeDeclared()
+    {
+        ExtFakeHost host;
+        HostBridge bridge(spec(), &host);
+        bridge.hello(fourclip::plugin::ApiVersion);
+        bridge.registerInputType({{QStringLiteral("typeId"), QStringLiteral("tipo")},
+                                  {QStringLiteral("name"), QStringLiteral("Tipo")},
+                                  {QStringLiteral("firstAction"), QStringLiteral("io.fourclip.teste.a")}});
+        QCOMPARE(host.types.constLast().firstAction, QStringLiteral("io.fourclip.teste.a"));
+        bridge.registerInputType({{QStringLiteral("typeId"), QStringLiteral("tipo")},
+                                  {QStringLiteral("name"), QStringLiteral("Tipo")},
+                                  {QStringLiteral("firstAction"), QStringLiteral("estranha")}});
+        QVERIFY(host.types.constLast().firstAction.isEmpty());
+    }
+
     void frameOutsideStorageIsRefused()
     {
         ExtFakeHost host;

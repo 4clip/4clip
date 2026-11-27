@@ -139,12 +139,32 @@ private slots:
         QVariantMap view = m_hub->inputView(1);
         QVERIFY(!view.value(QStringLiteral("canPrevious")).toBool());
         QVERIFY(view.value(QStringLiteral("canNext")).toBool());
+        QVERIFY(!view.value(QStringLiteral("canFirst")).toBool()); // já na primeira
         while (m_hub->runAction(Actions::Next, 1)) {
         }
         view = m_hub->inputView(1);
         QCOMPARE(view.value(QStringLiteral("index")).toInt(), 5);
         QVERIFY(view.value(QStringLiteral("canPrevious")).toBool());
         QVERIFY(!view.value(QStringLiteral("canNext")).toBool());
+        QVERIFY(view.value(QStringLiteral("canFirst")).toBool());
+    }
+
+    // Reiniciar (botão ao lado das setas, Home, FirstItem): volta à primeira tela do hino, e a
+    // posição publicada para a barra sob os monitores volta a 1.
+    void firstGoesBackToTheFirstScreen()
+    {
+        m_host->addInput(1, stateWith(2));
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+        QVERIFY(m_hub->runAction(Actions::Next, 1));
+        QVERIFY(m_hub->runAction(Actions::Next, 1));
+        QCOMPARE(m_hub->inputView(1).value(QStringLiteral("index")).toInt(), 2);
+        QVERIFY(m_hub->runAction(Actions::First, 1));
+        const QVariantMap view = m_hub->inputView(1);
+        QCOMPARE(view.value(QStringLiteral("index")).toInt(), 0);
+        QVERIFY(!view.value(QStringLiteral("canFirst")).toBool());
+        QVERIFY(view.value(QStringLiteral("visible")).toBool());
+        QCOMPARE(m_host->positions.value(1).first, 0);
     }
 
     // Fundo transparente é por input: o telão continua com fundo, a câmera sai vazada. Fica no

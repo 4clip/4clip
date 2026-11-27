@@ -417,6 +417,12 @@ O que existe e o que mudou em relação ao desenho acima:
   ir ao ar; as estrofes andam pelas setas do input, não pelo "Próximo" da Programação (que é o
   próximo item do roteiro). Testes: `tst_mh_presentation` (`canStepFollowsTheEnds`),
   `tst_mh_hub` (`windowArrowsWalkTheMainPresentation`).
+- **Reiniciar (27/11/2026):** ⏮ ao lado de ‹ › volta à primeira tela do hino
+  (`meuhinario.first`, declarada como `InputType::firstAction`) no cartão, na barra sob o preview
+  e o program, na aba do input, na faixa No ar da janela, na tecla Home e na API (`FirstItem`). Na
+  prévia do "Adicionar input", "Reiniciar" escolhe a primeira estrofe (`HymnDraftStanzas::firstVerse`).
+  Habilita só fora da primeira tela (`Presentation::canFirst` → `inputView.canFirst`). Testes:
+  `tst_mh_hub` (`firstGoesBackToTheFirstScreen`), `tst_mh_draft`.
 - **Tamanho da letra (27/11/2026):** o `font_size` da conta não é pixel. É a escala do editor do
   Meu Hinário: 450 (o padrão, "100%") vale 64 px num quadro de 1920; a saída dele
   (`Presenter.vue`) divide por 450/64 e limita a 24–120 px. O 4clip mandava o número cru

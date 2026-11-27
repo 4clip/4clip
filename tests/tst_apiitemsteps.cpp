@@ -15,6 +15,7 @@ const QString ScoreType = QStringLiteral("placar");
 const QString PlainType = QStringLiteral("aviso"); // sem próxima/anterior
 const QString NextAction = QStringLiteral("io.fourclip.placar.next");
 const QString PreviousAction = QStringLiteral("io.fourclip.placar.previous");
+const QString FirstAction = QStringLiteral("io.fourclip.placar.first");
 constexpr InputId ScoreInput = 60;
 constexpr InputId PlainInput = 61;
 constexpr InputId DemoList = 7; // a Lista do preset de demonstração (tst_apifunctions)
@@ -35,11 +36,13 @@ public:
     {
         host.registerAction({NextAction, QStringLiteral("Placar › Próximo"), QStringLiteral("next")});
         host.registerAction({PreviousAction, QStringLiteral("Placar › Anterior"), QStringLiteral("previous")});
+        host.registerAction({FirstAction, QStringLiteral("Placar › Primeira"), QStringLiteral("first")});
         plugin::InputType score;
         score.typeId = ScoreType;
         score.name = QStringLiteral("Placar");
         score.nextAction = NextAction;
         score.previousAction = PreviousAction;
+        score.firstAction = FirstAction;
         host.registerInputType(score);
         plugin::InputType plain;
         plain.typeId = PlainType;
@@ -58,8 +61,9 @@ public:
 
 } // namespace
 
-// NextItem/PreviousItem pela API seguem as setas → / ← (ItemStep): input de plugin com
-// próxima/anterior recebe a ação do plugin; Lista e Slides continuam no MediaController.
+// NextItem/PreviousItem/FirstItem pela API seguem as setas → / ← e a tecla Home (ItemStep): input
+// de plugin com próxima/anterior/primeira recebe a ação do plugin; Lista e Slides continuam no
+// MediaController.
 class TestApiItemSteps : public QObject
 {
     Q_OBJECT
@@ -114,6 +118,26 @@ private slots:
         QVERIFY(run(QStringLiteral("NextItem"), {{QStringLiteral("input"), QStringLiteral("id:60")}}).ok);
         QCOMPARE(stub->calls.size(), 1);
         QCOMPARE(stub->calls.constFirst(), qMakePair(NextAction, ScoreInput));
+    }
+
+    // Reiniciar pela API: a ação "primeira" do tipo, no input do program ou no pedido.
+    void firstItemRunsThePluginFirstAction()
+    {
+        rig->switcher->reset(ScoreInput, NoInput);
+        QVERIFY(run(QStringLiteral("FirstItem")).ok);
+        QVERIFY(run(QStringLiteral("FirstItem"), {{QStringLiteral("input"), QStringLiteral("id:60")}}).ok);
+        QCOMPARE(stub->calls, (QList<QPair<QString, InputId>>{{FirstAction, ScoreInput}, {FirstAction, ScoreInput}}));
+        QVERIFY(run(QStringLiteral("FirstItem"), {{QStringLiteral("input"), QStringLiteral("id:61")}}).ok);
+        QCOMPARE(stub->calls.size(), 2); // tipo sem "primeira": nada vai ao plugin
+    }
+
+    // Lista fora do primeiro item: FirstItem volta de uma vez para o primeiro.
+    void firstItemTakesTheListBackToTheFirstItem()
+    {
+        rig->inputs->setSequencePosition(DemoList, 3, 8);
+        QVERIFY(run(QStringLiteral("FirstItem"), {{QStringLiteral("input"), QString::number(DemoList)}}).ok);
+        QVERIFY(stub->calls.isEmpty());
+        QCOMPARE(rig->engine->sequenceSteps.constLast(), qMakePair(DemoList, -3));
     }
 
     // Tipo sem próxima/anterior: nada vai ao plugin (e a mídia não tem o que fazer com ele).

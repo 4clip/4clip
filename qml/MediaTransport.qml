@@ -212,6 +212,13 @@ Item {
         spacing: 8
         visible: root.steps
 
+        // Reiniciar: volta à primeira página (Slides) ou à primeira tela (Hinário).
+        IconButton {
+            enabled: root.status.itemNumber > 1
+            iconPath: "M1 1 H3 V11 H1 Z M11 1 L4 6 L11 11 Z"
+            accessibleName: root.status.pluginSteps === true ? qsTr("Reiniciar (primeira tela)") : qsTr("Reiniciar (primeira página)")
+            onActivated: App.media.first(root.inputId)
+        }
         IconButton {
             iconPath: "M8 1 L9.5 2.5 L6 6 L9.5 9.5 L8 11 L3 6 Z"
             accessibleName: root.status.pluginSteps === true ? qsTr("Tela anterior") : qsTr("Página anterior")

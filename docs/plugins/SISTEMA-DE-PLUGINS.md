@@ -164,7 +164,8 @@ O tamanho certo é o do projeto: `PluginHost::frameSize()` (padrão 1920×1080, 
 `ApiVersion`) dá a resolução do vídeo, e `FourclipPlugin::frameSizeChanged()` avisa quando ela
 muda; página e quadro em outro tamanho saem ampliados (borrados) ou deformados.
 `PluginHost::setInputPosition(input, index, count)` (padrão ignora) põe a posição do input
-(tela 3 de 17) na barra sob os monitores, com as setas indo a `previousAction`/`nextAction`. Os plugins de
+(tela 3 de 17) na barra sob os monitores, com as setas indo a `previousAction`/`nextAction` e o
+Reiniciar ⏮ a `firstAction` (opcional, também na tecla Home e na API `FirstItem`). Os plugins de
 processo separado ainda recebem o padrão (a ponte não leva o tamanho).
 O motor recebe um `BrowserSource` (`Engine::setInputWebPage`) e, no `ObsEngine`, põe o mesmo
 `browser_source` do input Navegador por cima da imagem do plugin, que fica vazia; a página é
@@ -241,7 +242,9 @@ ar"** (o input de plugin no program ou, se não houver, no preview).
 - Os atalhos existentes **→ / ← (próximo/anterior item)** passam a valer também para inputs
   de plugin que declararem `next`/`previous`: sem tecla nova para o operador aprender. A API
   (`NextItem`/`PreviousItem`) segue a mesma regra (`ItemStep`), sem olhar `Action::remote`: é a
-  navegação das setas, com a permissão `inputs`.
+  navegação das setas, com a permissão `inputs`. Do mesmo jeito, a tecla Home e `FirstItem` rodam
+  a `firstAction` do tipo (Reiniciar), quando declarada; ela atravessa a ponte dos plugins
+  instalados como `nextAction`.
 - O host valida tudo o que vem do QML (id do input existe, é do tipo do plugin) antes de
   chamar o plugin, como já se faz com `InputId`.
 - **Parâmetros (só API):** uma ação pode declarar `Action::parameters` (ex.: `{"value"}`); ela

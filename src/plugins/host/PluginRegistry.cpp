@@ -254,6 +254,19 @@ QJsonObject PluginRegistry::apiStates() const
 
 bool PluginRegistry::step(InputId input, int delta)
 {
+    return runTypeAction(input, [delta](const plugin::InputType &type) {
+        return delta > 0 ? type.nextAction : type.previousAction;
+    });
+}
+
+bool PluginRegistry::first(InputId input)
+{
+    return runTypeAction(input, [](const plugin::InputType &type) { return type.firstAction; });
+}
+
+// A ação que o tipo do input declarou (`pick`), no input pedido ou no do plugin que está no ar.
+bool PluginRegistry::runTypeAction(InputId input, const std::function<QString(const plugin::InputType &)> &pick)
+{
     for (const Entry &entry : m_entries) {
         if (!entry.active)
             continue;
@@ -261,7 +274,7 @@ bool PluginRegistry::step(InputId input, int delta)
         const plugin::InputType *type = entry.context->typeOf(target);
         if (!type)
             continue;
-        const QString action = delta > 0 ? type->nextAction : type->previousAction;
+        const QString action = pick(*type);
         return !action.isEmpty() && entry.plugin->runAction(action, target);
     }
     return false;

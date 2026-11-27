@@ -62,6 +62,8 @@ public:
     bool canStep(int delta, int linesPerSlide) const;
     void jumpTo(int verse, int offset);
     void first() { jumpTo(0, 0); }
+    // "Reiniciar" faria algo: há hino e a tela atual não é a primeira.
+    bool canFirst(int linesPerSlide) const { return m_hymn.id > 0 && slideIndex(linesPerSlide) > 0; }
 
     const QList<int> &queue() const { return m_queue.ids(); }
     void setQueue(const QList<int> &hymnIds) { m_queue = HymnQueue(hymnIds); }

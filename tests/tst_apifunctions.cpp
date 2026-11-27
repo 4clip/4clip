@@ -407,6 +407,7 @@ private slots:
         QTest::newRow("OverlayInput1") << QStringLiteral("OverlayInput1");
         QTest::newRow("OverlayInput2In") << QStringLiteral("OverlayInput2In");
         QTest::newRow("NextItem") << QStringLiteral("NextItem");
+        QTest::newRow("FirstItem") << QStringLiteral("FirstItem");
     }
 
     void emptyInputFailsInsteadOfUsingThePreview()

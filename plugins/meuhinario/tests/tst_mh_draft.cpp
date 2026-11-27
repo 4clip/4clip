@@ -327,6 +327,7 @@ private slots:
         QVERIFY(!stanzas.at(2).toMap().value(QStringLiteral("current")).toBool());
         QCOMPARE(m_stanzas->previousVerse(), -1);
         QCOMPARE(m_stanzas->nextVerse(), 1);
+        QCOMPARE(m_stanzas->firstVerse(), -1); // já na primeira: Reiniciar desabilitado
         QCOMPARE(m_stanzas->position(), QStringLiteral("1ª estrofe de 2 · com coro"));
 
         m_draft->show(draft(2, {{QStringLiteral("firstHymn"), 42}, {QStringLiteral("firstVerse"), 2}}));
@@ -334,6 +335,7 @@ private slots:
         QVERIFY(m_stanzas->stanzas().at(2).toMap().value(QStringLiteral("current")).toBool());
         QCOMPARE(m_stanzas->previousVerse(), 1);
         QCOMPARE(m_stanzas->nextVerse(), -1);
+        QCOMPARE(m_stanzas->firstVerse(), 0);
         QCOMPARE(m_stanzas->position(), QStringLiteral("2ª estrofe de 2 · com coro"));
 
         QVERIFY(m_hub->runAction(Actions::Next, 1)); // o hub avisa, as estrofes não mudam

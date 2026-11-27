@@ -179,67 +179,72 @@
         <translation>Previous item</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="238"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="222"/>
+        <source>Reiniciar</source>
+        <translation>Restart</translation>
+    </message>
+    <message>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="242"/>
         <source>Procurar hino</source>
         <translation>Search hymn</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="241"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="245"/>
         <source>Hino na fila</source>
         <translation>Hymn to queue</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="243"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="247"/>
         <source>Abrir hino</source>
         <translation>Open hymn</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="247"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="251"/>
         <source>Próxima tela do hino</source>
         <translation>Next hymn screen</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="249"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="253"/>
         <source>Tela anterior do hino</source>
         <translation>Previous hymn screen</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="251"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="255"/>
         <source>Começo do hino</source>
         <translation>Start of hymn</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="253"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="257"/>
         <source>Estrofe</source>
         <translation>Stanza</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="255"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="259"/>
         <source>Mostrar a letra</source>
         <translation>Show lyrics</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="257"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="261"/>
         <source>Ocultar a letra</source>
         <translation>Hide lyrics</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="270"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="274"/>
         <source>Passagem na fila</source>
         <translation>Passage to queue</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="273"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="277"/>
         <source>Abrir passagem</source>
         <translation>Open passage</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="278"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="282"/>
         <source>Próximo versículo</source>
         <translation>Next verse</translation>
     </message>
     <message>
-        <location filename="../src/assistant/ActionCatalog.cpp" line="280"/>
+        <location filename="../src/assistant/ActionCatalog.cpp" line="284"/>
         <source>Versículo anterior</source>
         <translation>Previous verse</translation>
     </message>
@@ -503,48 +508,48 @@
         <translation>This token has no permission for %1.</translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="239"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="243"/>
         <source>O parâmetro input está vazio.</source>
         <translation>The input parameter is empty.</translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="244"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="248"/>
         <source>Input não encontrado: %1</source>
         <translation>Input not found: %1</translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="222"/>
-        <location filename="../src/api/ApiFunctions.cpp" line="252"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="226"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="256"/>
         <source>Esta função precisa do parâmetro input.</source>
         <translation>This function needs the input parameter.</translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="226"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="230"/>
         <source>O input %1 não é um Navegador.</source>
         <translation>Input %1 is not a Browser.</translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="285"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="289"/>
         <source>Duração inválida: %1</source>
         <translation>Invalid duration: %1</translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="301"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="305"/>
         <source>Transição desconhecida: %1</source>
         <translation>Unknown transition: %1</translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="327"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="331"/>
         <source>Nenhum input no preview para colocar no overlay.</source>
         <translation>No input in preview to put in the overlay.</translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="369"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="373"/>
         <source>Nenhum input no ar.</source>
         <translation>No input on air.</translation>
     </message>
     <message>
-        <location filename="../src/api/ApiFunctions.cpp" line="376"/>
+        <location filename="../src/api/ApiFunctions.cpp" line="380"/>
         <source>Aguarde: uma transição está em andamento.</source>
         <translation>Wait: a transition is in progress.</translation>
     </message>
@@ -2177,78 +2182,78 @@
         <translation>Verses by reference, in several versions</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="159"/>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="179"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="160"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="180"/>
         <source>Bíblia › %1</source>
         <translation>Bible › %1</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="164"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="165"/>
         <source>Versículo anterior</source>
         <translation>Previous verse</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="165"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="166"/>
         <source>Próximo versículo</source>
         <translation>Next verse</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="166"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="167"/>
         <source>Mostrar / ocultar</source>
         <translation>Show / hide</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="167"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="168"/>
         <source>Mostrar</source>
         <translation>Show</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="168"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="169"/>
         <source>Ocultar</source>
         <translation>Hide</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="169"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="170"/>
         <source>Voltar ao início da passagem</source>
         <translation>Back to the start of the passage</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="170"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="171"/>
         <source>Próxima leitura da fila</source>
         <translation>Next reading in the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="171"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="172"/>
         <source>Leitura anterior da fila</source>
         <translation>Previous reading in the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="172"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="173"/>
         <source>Abrir janela Bíblia</source>
         <translation>Open Bible window</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="184"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="185"/>
         <source>Abrir passagem pela referência</source>
         <translation>Open passage by reference</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="185"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="186"/>
         <source>Pôr passagem na fila</source>
         <translation>Add passage to the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="186"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="187"/>
         <source>Tirar passagem da fila</source>
         <translation>Remove passage from the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="187"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="188"/>
         <source>Mudar a ordem da fila</source>
         <translation>Reorder the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="189"/>
+        <location filename="../plugins/biblia/app/BibliaPlugin.cpp" line="190"/>
         <source>Ir para o versículo</source>
         <translation>Go to verse</translation>
     </message>
@@ -4597,12 +4602,22 @@
 <context>
     <name>HymnalDraftControls</name>
     <message>
+        <location filename="../plugins/meuhinario/qml/HymnalDraftControls.qml" line="42"/>
+        <source>Reiniciar</source>
+        <translation>Restart</translation>
+    </message>
+    <message>
         <location filename="../plugins/meuhinario/qml/HymnalDraftControls.qml" line="43"/>
+        <source>Voltar à primeira estrofe</source>
+        <translation>Back to the first stanza</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalDraftControls.qml" line="50"/>
         <source>Estrofe anterior</source>
         <translation>Previous verse</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalDraftControls.qml" line="50"/>
+        <location filename="../plugins/meuhinario/qml/HymnalDraftControls.qml" line="57"/>
         <source>Próxima estrofe</source>
         <translation>Next verse</translation>
     </message>
@@ -6521,27 +6536,37 @@
     </message>
     <message>
         <location filename="../qml/MediaTransport.qml" line="205"/>
-        <location filename="../qml/MediaTransport.qml" line="223"/>
+        <location filename="../qml/MediaTransport.qml" line="230"/>
         <source>%1 / %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="217"/>
+        <location filename="../qml/MediaTransport.qml" line="219"/>
+        <source>Reiniciar (primeira tela)</source>
+        <translation>Restart (first screen)</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="219"/>
+        <source>Reiniciar (primeira página)</source>
+        <translation>Restart (first page)</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="224"/>
         <source>Página anterior</source>
         <translation>Previous page</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="217"/>
+        <location filename="../qml/MediaTransport.qml" line="224"/>
         <source>Tela anterior</source>
         <translation>Previous screen</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="231"/>
+        <location filename="../qml/MediaTransport.qml" line="238"/>
         <source>Próxima página</source>
         <translation>Next page</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="231"/>
+        <location filename="../qml/MediaTransport.qml" line="238"/>
         <source>Próxima tela</source>
         <translation>Next screen</translation>
     </message>
@@ -6594,84 +6619,84 @@
         <translation>Meu Hinário lyrics, slide by slide</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="205"/>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="225"/>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="243"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="206"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="226"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="244"/>
         <source>Meu Hinário › %1</source>
         <translation>Meu Hinário › %1</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="210"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="211"/>
         <source>Tela anterior</source>
         <translation>Previous slide</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="211"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="212"/>
         <source>Apresentar / parar</source>
         <translation>Present / stop</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="212"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="213"/>
         <source>Próxima tela</source>
         <translation>Next slide</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="213"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="214"/>
         <source>Apresentar</source>
         <translation>Present</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="214"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="215"/>
         <source>Parar de apresentar</source>
         <translation>Stop presenting</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="215"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="216"/>
         <source>Próximo hino da fila</source>
         <translation>Next hymn in queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="216"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="217"/>
         <source>Hino anterior da fila</source>
         <translation>Previous hymn in queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="217"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="218"/>
         <source>Voltar à primeira tela</source>
         <translation>Back to first slide</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="218"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="219"/>
         <source>Abrir janela Hinário</source>
         <translation>Open Hymnal window</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="229"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="230"/>
         <source>Ir para a estrofe</source>
         <translation>Go to verse</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="230"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="231"/>
         <source>Abrir hino pelo número</source>
         <translation>Open hymn by number</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="232"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="233"/>
         <source>Pôr hino na fila</source>
         <translation>Add hymn to queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="234"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="235"/>
         <source>Tirar hino da fila</source>
         <translation>Remove hymn from queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="235"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="236"/>
         <source>Mudar a ordem da fila</source>
         <translation>Reorder the queue</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="244"/>
+        <location filename="../plugins/meuhinario/app/MeuHinarioPlugin.cpp" line="245"/>
         <source>Abrir hino da Programação</source>
         <translation>Open hymn from the rundown</translation>
     </message>
@@ -9118,17 +9143,17 @@
 <context>
     <name>PluginCardActions</name>
     <message>
-        <location filename="../qml/PluginCardActions.qml" line="29"/>
+        <location filename="../qml/PluginCardActions.qml" line="30"/>
         <source>Buscar</source>
         <translation>Search</translation>
     </message>
     <message>
-        <location filename="../qml/PluginCardActions.qml" line="53"/>
+        <location filename="../qml/PluginCardActions.qml" line="54"/>
         <source>Plugin desativado</source>
         <translation>Plugin disabled</translation>
     </message>
     <message>
-        <location filename="../qml/PluginCardActions.qml" line="31"/>
+        <location filename="../qml/PluginCardActions.qml" line="32"/>
         <source>Abrir</source>
         <translation>Open</translation>
     </message>
@@ -12623,7 +12648,12 @@
         <translation>Next item</translation>
     </message>
     <message>
-        <location filename="../qml/SequenceControls.qml" line="82"/>
+        <location filename="../qml/SequenceControls.qml" line="89"/>
+        <source>Reiniciar (primeiro item)</source>
+        <translation>Restart (first item)</translation>
+    </message>
+    <message>
+        <location filename="../qml/SequenceControls.qml" line="121"/>
         <source>%1/%2</source>
         <translation>%1/%2</translation>
     </message>
@@ -13534,37 +13564,47 @@
 <context>
     <name>StanzaStepper</name>
     <message>
-        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="26"/>
+        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="27"/>
+        <source>⏮︎ Reiniciar</source>
+        <translation>⏮︎ Restart</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="28"/>
+        <source>Reiniciar (primeira tela)</source>
+        <translation>Restart (first screen)</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="34"/>
         <source>‹ Anterior</source>
         <translation>‹ Previous</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="27"/>
+        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="35"/>
         <source>Tela anterior</source>
         <translation>Previous slide</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="33"/>
+        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="41"/>
         <source>Nenhum hino</source>
         <translation>No hymn</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="34"/>
+        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="42"/>
         <source>Parado · a seta mostra a letra de novo</source>
         <translation>Stopped · an arrow shows the lyrics again</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="35"/>
+        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="43"/>
         <source>Tela %1 de %2 · %3</source>
         <translation>Screen %1 of %2 · %3</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="44"/>
+        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="52"/>
         <source>Próxima ›</source>
         <translation>Next ›</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="45"/>
+        <location filename="../plugins/meuhinario/qml/StanzaStepper.qml" line="53"/>
         <source>Próxima tela</source>
         <translation>Next slide</translation>
     </message>
@@ -18563,56 +18603,61 @@
     </message>
     <message>
         <location filename="../src/controllers/ShortcutController.cpp" line="390"/>
+        <source>Reiniciar (primeiro item ou página)</source>
+        <translation>Restart (first item or page)</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ShortcutController.cpp" line="391"/>
         <source>FTB (tela preta)</source>
         <translation>FTB (black)</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="391"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="392"/>
         <source>Gravar / parar</source>
         <translation>Record / stop</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="392"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="393"/>
         <source>Transmitir / encerrar</source>
         <translation>Stream / end</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="393"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="394"/>
         <source>Mostrar os atalhos</source>
         <translation>Show shortcuts</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="394"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="395"/>
         <source>Ação de plugin</source>
         <translation>Plugin action</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="395"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="396"/>
         <source>Salvar replay</source>
         <translation>Save replay</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="396"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="397"/>
         <source>Ligar/desligar MultiCorder</source>
         <translation>Turn MultiCorder on/off</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="408"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="409"/>
         <source>%1º input da grade</source>
         <translation>Grid input %1</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="409"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="410"/>
         <source>Overlay %1, com o input do preview</source>
         <translation>Overlay %1, with the preview input</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="412"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="413"/>
         <source>Input do preview</source>
         <translation>Preview input</translation>
     </message>
     <message>
-        <location filename="../src/controllers/ShortcutController.cpp" line="415"/>
+        <location filename="../src/controllers/ShortcutController.cpp" line="417"/>
         <source>Input no ar</source>
         <translation>On-air input</translation>
     </message>
@@ -18995,22 +19040,22 @@
 <context>
     <name>fourclip::meuhinario::PresentationHub</name>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="419"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="420"/>
         <source>Nenhum hino</source>
         <translation>No hymn</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="422"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="423"/>
         <source>Hino %1 · %2</source>
         <translation>Hymn %1 · %2</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="423"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="424"/>
         <source>Hino %1 · parado</source>
         <translation>Hymn %1 · stopped</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="436"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="437"/>
         <source>Fim</source>
         <translation>End</translation>
     </message>

@@ -10,6 +10,7 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
+#include <functional>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -123,6 +124,7 @@ public:
     QString actionLabel(const QString &actionId) const override;
     bool runAction(const QString &actionId, InputId input) override;
     bool step(InputId input, int delta) override;
+    bool first(InputId input) override;
 
 signals:
     void changed();
@@ -147,6 +149,7 @@ private:
     };
 
     Entry *find(const QString &pluginId);
+    bool runTypeAction(InputId input, const std::function<QString(const plugin::InputType &)> &pick);
     const Entry *find(const QString &pluginId) const;
     const Entry *ownerOf(InputId input) const;
     PluginDraftRequests::Target draftTarget(const QString &pluginId) const;

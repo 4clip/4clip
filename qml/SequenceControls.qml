@@ -2,8 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-// Por cima da miniatura de uma Lista ou Slides: posição ("3/12") e setas ‹ › que
-// aparecem ao passar o mouse, para avançar sem abrir nada.
+// Por cima da miniatura de uma Lista ou Slides: posição ("3/12") e, ao passar o mouse, setas ‹ ›
+// e Reiniciar (volta ao primeiro), para andar sem abrir nada. A regra fica em App.media.
 Item {
     id: controls
 
@@ -52,7 +52,7 @@ Item {
     }
 
     Arrow {
-        anchors.left: parent.left
+        anchors.left: restart.right
         anchors.leftMargin: 6
         glyph: "‹"
         delta: -1
@@ -65,6 +65,45 @@ Item {
         glyph: "›"
         delta: +1
         accessibleName: qsTr("Próximo item")
+    }
+
+    // Reiniciar antes do ‹, como no cartão do Hinário: o desenho tem 28 px, mas o clique pega
+    // 36 px em volta. Já no primeiro fica apagado e o clique não faz nada (não cai na miniatura).
+    Rectangle {
+        id: restart
+
+        readonly property bool available: controls.index > 0
+        readonly property string glyph: "⏮\uFE0E" // símbolo, sem tradução
+
+        anchors.left: parent.left
+        anchors.leftMargin: 6
+        anchors.verticalCenter: parent.verticalCenter
+        width: 28
+        height: 28
+        radius: 14
+        visible: controls.hovered
+        opacity: available ? 1.0 : 0.4
+        color: restartArea.pressed ? Theme.videoOverlayPressed : Theme.videoOverlay
+        border.color: Theme.videoOverlayBorder
+        Accessible.role: Accessible.Button
+        Accessible.name: qsTr("Reiniciar (primeiro item)")
+
+        Text {
+            anchors.centerIn: parent
+            text: restart.glyph
+            color: Theme.videoText
+            font.family: Theme.sans
+            font.pixelSize: 12
+        }
+
+        MouseArea {
+            id: restartArea
+            anchors.centerIn: parent
+            width: 36
+            height: 36
+            cursorShape: Qt.PointingHandCursor
+            onClicked: if (restart.available) App.media.first(controls.inputId)
+        }
     }
 
     Rectangle {

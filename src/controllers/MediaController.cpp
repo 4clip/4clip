@@ -100,6 +100,21 @@ void MediaController::previous(int inputId)
         m_engine->stepSequence(inputId, -1);
 }
 
+void MediaController::first(int inputId)
+{
+    const Media m = media(inputId);
+    if (!m.input)
+        return;
+    if (m.input->kind == InputKind::Plugin) {
+        if (m_plugins)
+            m_plugins->first(inputId);
+    } else if (isSequence(m.input->kind) && m.itemIndex > 0) {
+        m_engine->stepSequence(inputId, -m.itemIndex);
+    } else if (m.input->kind == InputKind::List) {
+        m_engine->mediaCommand(inputId, MediaCommand::Restart);
+    }
+}
+
 void MediaController::stepPlugin(InputId inputId, int delta)
 {
     if (m_plugins)

@@ -13,7 +13,7 @@ constexpr int GridShortcuts = 9;
 const QString PluginKeyPrefix = QStringLiteral("plugin:");
 constexpr int OverlayShortcuts = 4;
 
-const std::array<std::pair<Shortcut::Action, QLatin1String>, 16> ActionNames{{
+const std::array<std::pair<Shortcut::Action, QLatin1String>, 17> ActionNames{{
     {Shortcut::Action::Cut, QLatin1String("cut")},
     {Shortcut::Action::QuickPlay, QLatin1String("quickPlay")},
     {Shortcut::Action::Transition, QLatin1String("transition")},
@@ -23,6 +23,7 @@ const std::array<std::pair<Shortcut::Action, QLatin1String>, 16> ActionNames{{
     {Shortcut::Action::OverlayToggle, QLatin1String("overlayToggle")},
     {Shortcut::Action::NextItem, QLatin1String("nextItem")},
     {Shortcut::Action::PreviousItem, QLatin1String("previousItem")},
+    {Shortcut::Action::FirstItem, QLatin1String("firstItem")},
     {Shortcut::Action::FadeToBlack, QLatin1String("fadeToBlack")},
     {Shortcut::Action::ToggleRecording, QLatin1String("toggleRecording")},
     {Shortcut::Action::ToggleStreaming, QLatin1String("toggleStreaming")},
@@ -157,6 +158,7 @@ QList<Shortcut> Shortcut::defaults()
     list.append({
         make(QStringLiteral("next-item"), QStringLiteral("Right"), Action::NextItem),
         make(QStringLiteral("previous-item"), QStringLiteral("Left"), Action::PreviousItem),
+        make(QStringLiteral("first-item"), QStringLiteral("Home"), Action::FirstItem),
         make(QStringLiteral("ftb"), QStringLiteral("B"), Action::FadeToBlack),
         make(QStringLiteral("record"), QStringLiteral("Ctrl+Shift+R"), Action::ToggleRecording),
         make(QStringLiteral("stream"), QStringLiteral("Ctrl+Shift+L"), Action::ToggleStreaming),

@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import FourclipUi
 
 // Sob a prévia do "Adicionar input › Hinário" (mockup AddHymnal): em que estrofe o primeiro hino
-// começa e as setas para trocá-la. Só mudam state.firstVerse do rascunho; nada vai ao ar. A
+// começa, Reiniciar (volta à primeira) e as setas para trocá-la. Só mudam state.firstVerse do rascunho; nada vai ao ar. A
 // posição fica numa linha acima das setas (o cabeçalho da prévia é do 4clip).
 ColumnLayout {
     id: root
@@ -36,7 +36,14 @@ ColumnLayout {
         spacing: 6
 
         // Sem primeiro hino a prévia mostra a apresentação real, que o rascunho não pode andar:
-        // as duas setas ficam desabilitadas (enabled: false pelo hasFirstHymn).
+        // os botões ficam desabilitados (enabled: false pelo hasFirstHymn).
+        TButton {
+            implicitHeight: 36
+            text: qsTr("Reiniciar")
+            Accessible.name: qsTr("Voltar à primeira estrofe")
+            enabled: root.hasFirstHymn && root.draft.firstVerse >= 0
+            onClicked: root.chooseVerse(root.draft.firstVerse)
+        }
         TButton {
             Layout.fillWidth: true
             implicitHeight: 36

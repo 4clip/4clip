@@ -156,8 +156,12 @@ void ApiFunctions::addOutputFunctions()
 
 void ApiFunctions::addMediaFunctions()
 {
-    add(QStringLiteral("NextItem"), ApiPermission::Inputs, [this](const ApiParams &p) { return stepItem(p, +1); });
-    add(QStringLiteral("PreviousItem"), ApiPermission::Inputs, [this](const ApiParams &p) { return stepItem(p, -1); });
+    add(QStringLiteral("NextItem"), ApiPermission::Inputs,
+        [this](const ApiParams &p) { return moveItem(p, ItemStep::Move::Next); });
+    add(QStringLiteral("PreviousItem"), ApiPermission::Inputs,
+        [this](const ApiParams &p) { return moveItem(p, ItemStep::Move::Previous); });
+    add(QStringLiteral("FirstItem"), ApiPermission::Inputs,
+        [this](const ApiParams &p) { return moveItem(p, ItemStep::Move::First); });
 }
 
 // Nomes do vMix para o MultiCorder; o vMix não tem "salvar replay" num passo só (marca entrada
@@ -354,20 +358,20 @@ ApiResult ApiFunctions::stopOutput(bool active, void (OutputController::*toggle)
 
 // Próximo/anterior item, como as setas → / ← (ItemStep): o input pedido (a ação de próxima/
 // anterior do plugin dele, senão a Lista ou os Slides); sem input, o que está no ar.
-ApiResult ApiFunctions::stepItem(const ApiParams &params, int delta)
+ApiResult ApiFunctions::moveItem(const ApiParams &params, ItemStep::Move move)
 {
     const InputParam input = inputParam(params);
     if (!input.error.isEmpty())
         return ApiResult::failure(input.error);
     const ItemStep::Targets targets{m_targets.inputs, m_targets.media, m_targets.plugins};
     if (input.given) {
-        ItemStep::onInput(targets, input.id, delta);
+        ItemStep::onInput(targets, input.id, move);
         return ApiResult::success();
     }
     const InputId program = m_targets.switcher->programId();
     if (program == NoInput)
         return ApiResult::failure(tr("Nenhum input no ar."));
-    ItemStep::onAir(targets, program, delta);
+    ItemStep::onAir(targets, program, move);
     return ApiResult::success();
 }
 

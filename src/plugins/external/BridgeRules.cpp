@@ -86,6 +86,7 @@ std::optional<plugin::InputType> inputType(const QVariantMap &map, const Externa
     type.cardActions.removeIf([&](const QString &id) { return !spec.declaredActions.contains(id); });
     type.nextAction = declaredOrEmpty(type.nextAction, spec);
     type.previousAction = declaredOrEmpty(type.previousAction, spec);
+    type.firstAction = declaredOrEmpty(type.firstAction, spec);
     type.formQml = packageOrEmpty(type.formQml, qml);
     type.tabQml = packageOrEmpty(type.tabQml, qml);
     return type;

@@ -219,6 +219,10 @@ QList<AssistantAction> ActionCatalog::itemActions()
         action(QStringLiteral("PreviousItem"), tr("Item anterior"), ActionRisk::Navigate,
                QStringLiteral("Item ou página anterior, como a seta ← do teclado. Sem input: o que está no ar."),
                {inputParam(false)}),
+        action(QStringLiteral("FirstItem"), tr("Reiniciar"), ActionRisk::Navigate,
+               QStringLiteral("Volta ao primeiro item da Lista, à primeira página dos Slides ou à primeira tela do "
+                              "plugin no ar, como a tecla Home. Sem input: o que está no ar."),
+               {inputParam(false)}),
     };
 }
 

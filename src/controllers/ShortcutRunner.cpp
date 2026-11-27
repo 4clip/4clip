@@ -30,8 +30,9 @@ bool ShortcutRunner::run(const Shortcut &shortcut)
     case Shortcut::Action::CutInput:
     case Shortcut::Action::TakeInput: return runInputAction(shortcut);
     case Shortcut::Action::OverlayToggle: return toggleOverlay(shortcut);
-    case Shortcut::Action::NextItem: return stepOnAir(+1);
-    case Shortcut::Action::PreviousItem: return stepOnAir(-1);
+    case Shortcut::Action::NextItem: return moveOnAir(ItemStep::Move::Next);
+    case Shortcut::Action::PreviousItem: return moveOnAir(ItemStep::Move::Previous);
+    case Shortcut::Action::FirstItem: return moveOnAir(ItemStep::Move::First);
     case Shortcut::Action::FadeToBlack: switcher->toggleFadeToBlack(); return true;
     case Shortcut::Action::ToggleRecording:
         return toggleOutput(m_parts.output->recording(), QStringLiteral("recording"));
@@ -97,9 +98,9 @@ bool ShortcutRunner::toggleOverlay(const Shortcut &shortcut)
     return true;
 }
 
-bool ShortcutRunner::stepOnAir(int delta)
+bool ShortcutRunner::moveOnAir(ItemStep::Move move)
 {
-    ItemStep::onAir({m_parts.inputs, m_parts.media, m_parts.plugins}, m_parts.switcher->programId(), delta);
+    ItemStep::onAir({m_parts.inputs, m_parts.media, m_parts.plugins}, m_parts.switcher->programId(), move);
     return true;
 }
 

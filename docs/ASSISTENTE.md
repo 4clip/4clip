@@ -66,7 +66,7 @@ nas funções.
 |---|---|---|
 | Lê | `state`, `HymnSearch` | roda direto |
 | Prepara | `PreviewInput`, `HymnQueueAdd`, `BibleQueueAdd` | roda direto (nada muda no ar) |
-| Navega no que já está no ar | `HymnNext`, `HymnStanza`, `NextItem` | roda direto, como a seta do teclado |
+| Navega no que já está no ar | `HymnNext`, `HymnStanza`, `NextItem`, `FirstItem` | roda direto, como a seta do teclado |
 | Vai ao ar | `Cut`, `Fade`, `OverlayInput1In`, `FadeToBlack`, `HymnOpen`, `BibleOpen`, `StartRecording`, `StartStreaming` | **cartão de confirmação** |
 | Para algo | `StopStreaming`, `StopRecording`, `StopMultiCorder` | **confirmação em vermelho**, sempre |
 

@@ -3,6 +3,7 @@
 #include "ApiPermissions.h"
 #include "ApiTargets.h"
 #include "InputId.h"
+#include "ItemStep.h"
 
 #include <QCoreApplication>
 #include <QHash>
@@ -55,8 +56,8 @@ struct ApiResult
 //
 // Executa pelos mesmos controladores dos botões e atalhos (as regras ficam neles). Diferenças
 // para o ShortcutRunner, de propósito: parar gravação/transmissão não pede confirmação (quem
-// integra já decidiu). NextItem/PreviousItem seguem a regra das setas do teclado (ItemStep),
-// inclusive a próxima/anterior dos inputs de plugin.
+// integra já decidiu). NextItem/PreviousItem/FirstItem seguem a regra das setas e da tecla Home
+// (ItemStep), inclusive a próxima/anterior/primeira dos inputs de plugin.
 class ApiFunctions
 {
     Q_DECLARE_TR_FUNCTIONS(ApiFunctions)
@@ -112,7 +113,7 @@ private:
     ApiResult overlayIn(int channel, const ApiParams &params);
     ApiResult startOutput(bool active, void (OutputController::*toggle)());
     ApiResult stopOutput(bool active, void (OutputController::*toggle)());
-    ApiResult stepItem(const ApiParams &params, int delta);
+    ApiResult moveItem(const ApiParams &params, ItemStep::Move move);
 
     static ApiResult busy();
 

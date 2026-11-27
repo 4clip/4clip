@@ -14,31 +14,39 @@ bool hasItems(const InputModel *inputs, InputId input)
     return found && (found->kind == InputKind::List || found->kind == InputKind::Slides);
 }
 
-void stepMedia(MediaController *media, InputId input, int delta)
+void moveMedia(MediaController *media, InputId input, Move move)
 {
-    if (delta > 0)
-        media->next(input);
-    else
-        media->previous(input);
+    switch (move) {
+    case Move::Previous: media->previous(input); return;
+    case Move::Next: media->next(input); return;
+    case Move::First: media->first(input); return;
+    }
+}
+
+// NoInput: o input do plugin que está no ar.
+bool movePlugin(PluginActions *plugins, InputId input, Move move)
+{
+    if (!plugins)
+        return false;
+    return move == Move::First ? plugins->first(input) : plugins->step(input, move == Move::Next ? +1 : -1);
 }
 
 } // namespace
 
-void onInput(const Targets &targets, InputId input, int delta)
+void onInput(const Targets &targets, InputId input, Move move)
 {
-    if (targets.plugins && targets.plugins->step(input, delta))
+    if (movePlugin(targets.plugins, input, move))
         return;
-    stepMedia(targets.media, input, delta);
+    moveMedia(targets.media, input, move);
 }
 
-void onAir(const Targets &targets, InputId program, int delta)
+void onAir(const Targets &targets, InputId program, Move move)
 {
-    PluginActions *plugins = targets.plugins;
-    if (plugins && plugins->step(program, delta))
+    if (movePlugin(targets.plugins, program, move))
         return;
-    if (!hasItems(targets.inputs, program) && plugins && plugins->step(NoInput, delta))
+    if (!hasItems(targets.inputs, program) && movePlugin(targets.plugins, NoInput, move))
         return;
-    stepMedia(targets.media, program, delta);
+    moveMedia(targets.media, program, move);
 }
 
 } // namespace fourclip::ItemStep

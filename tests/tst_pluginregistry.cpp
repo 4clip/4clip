@@ -413,6 +413,7 @@ private slots:
         QVERIFY(registry->step(NoInput, +1));
         QCOMPARE(plugin->ran.constLast(), qMakePair(NextAction, InputId(2)));
         QVERIFY(!registry->step(NoInput, -1)); // o tipo não declarou "anterior"
+        QVERIFY(!registry->first(NoInput));    // nem "primeira"
     }
 
     void actionOnAnotherPluginsInputIsRefused()

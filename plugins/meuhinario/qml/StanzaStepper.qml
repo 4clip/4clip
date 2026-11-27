@@ -2,10 +2,11 @@ import QtQuick
 import QtQuick.Layouts
 import FourclipUi
 
-// ‹ tela anterior · posição · próxima tela ›, como as setas de um input Slides, para a aba do
-// input e a barra "No ar" da janela Hinário. Só chama as ações do plugin (meuhinario.previous e
-// .next, as mesmas do cartão, de ← → e da API) e mostra a posição; quem decide se a seta anda é
-// o PresentationHub (`view.canPrevious` / `view.canNext` de inputView).
+// ⏮ reiniciar · ‹ tela anterior · posição · próxima tela ›, como as setas de um input Slides, para
+// a aba do input e a barra "No ar" da janela Hinário. Só chama as ações do plugin
+// (meuhinario.first, .previous e .next, as mesmas do cartão, de Home ← → e da API) e mostra a
+// posição; quem decide se o botão age é o PresentationHub (`view.canFirst`, `view.canPrevious`,
+// `view.canNext` de inputView).
 RowLayout {
     id: root
 
@@ -20,6 +21,13 @@ RowLayout {
         App.plugins.run(action, root.inputId)
     }
 
+    TButton {
+        implicitHeight: 36
+        enabled: root.view.canFirst === true
+        text: qsTr("⏮︎ Reiniciar")
+        Accessible.name: qsTr("Reiniciar (primeira tela)")
+        onClicked: root.run("meuhinario.first")
+    }
     TButton {
         implicitHeight: 36
         enabled: root.view.canPrevious === true

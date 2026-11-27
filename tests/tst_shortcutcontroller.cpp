@@ -26,6 +26,8 @@
 #include <QTest>
 #include <QWindow>
 
+#include <algorithm>
+
 using namespace fourclip;
 using fourclip::test::FakeEngine;
 
@@ -454,6 +456,19 @@ private slots:
         QVERIFY(multiCorder->active());
     }
 
+    // Home = Reiniciar: o que está no ar (aqui, uma Lista no 3º item) volta ao primeiro.
+    void homeTakesTheInputOnAirBackToTheFirstItem()
+    {
+        QCOMPARE(shortcuts->keysFor(QStringLiteral("firstItem")), ShortcutController::keysText(QStringLiteral("Home")));
+        const auto list = std::find_if(inputs->inputs().cbegin(), inputs->inputs().cend(),
+                                       [](const Input &input) { return input.kind == InputKind::List; });
+        QVERIFY(list != inputs->inputs().cend());
+        switcher->reset(list->id, NoInput);
+        inputs->setSequencePosition(list->id, 2, 5);
+        QVERIFY(shortcuts->handleKey(QStringLiteral("Home")));
+        QCOMPARE(engine->sequenceSteps.constLast(), qMakePair(list->id, -2));
+    }
+
     void newFunctionsAppearInTheEditor()
     {
         QStringList names;
@@ -461,6 +476,7 @@ private slots:
             names.append(action.toMap().value(QStringLiteral("action")).toString());
         QVERIFY(names.contains(QStringLiteral("saveReplay")));
         QVERIFY(names.contains(QStringLiteral("toggleMultiCorder")));
+        QVERIFY(names.contains(QStringLiteral("firstItem")));
         QVERIFY(!names.contains(QStringLiteral("pluginAction")));
     }
 

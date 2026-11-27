@@ -73,6 +73,12 @@ void HymnDraftStanzas::retranslate()
         emit changed();
 }
 
+int HymnDraftStanzas::firstVerse() const
+{
+    const QVariantList all = stanzas();
+    return indexOf(all, m_verse) > 0 ? all.constFirst().toMap().value(VerseKey).toInt() : -1;
+}
+
 // O refrão conta como item (a lista tem "Coro"), como nas setas do mockup.
 int HymnDraftStanzas::neighbour(int delta) const
 {

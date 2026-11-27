@@ -56,6 +56,9 @@ struct InputType
     QStringList cardActions;
     QString nextAction;     // usado pelas setas → / ← quando o input está no ar
     QString previousAction;
+    // Volta ao começo (o botão "Reiniciar" ao lado das setas, FirstItem da API). Vazio: o input
+    // não tem começo para onde voltar. Acrescentado sem mudar ApiVersion; vai pela ponte.
+    QString firstAction;
     // O plugin desenha a prévia do "Adicionar input" (FourclipPlugin::showDraft). false: a prévia
     // do diálogo mostra um aviso no lugar ("a imagem aparece no cartão depois de adicionar").
     // Acrescentado sem mudar ApiVersion; os plugins instalados (processo separado) ainda não
@@ -78,8 +81,8 @@ struct Action
 {
     QString id;    // "meuhinario.next": estável, vai em atalhos e gatilhos
     QString label; // "Meu Hinário › Próxima tela" (traduzido)
-    // Nome curto para botões. O cartão da grade (PluginCardActions.qml) desenha "previous" ‹,
-    // "next" ›, "toggle" ▶︎ ■, "play" ▶︎, "stop" ■, "search" Buscar, "plus" +1 e "open" Abrir;
+    // Nome curto para botões. O cartão da grade (PluginCardActions.qml) desenha "first" ⏮
+    // (Reiniciar), "previous" ‹, "next" ›, "toggle" ▶︎ ■, "play" ▶︎, "stop" ■, "search" Buscar, "plus" +1 e "open" Abrir;
     // outro nome aparece como "•" (vale para atalhos e a API, que só mostram o rótulo).
     QString icon;
     // Parâmetros que a ação exige ("value", "number"…), lidos por FourclipPlugin::runActionWith.

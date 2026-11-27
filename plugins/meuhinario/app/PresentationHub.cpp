@@ -145,6 +145,7 @@ QVariantMap PresentationHub::inputView(int inputId) const
             {QStringLiteral("count"), show.slideCount(lines)},
             {QStringLiteral("canPrevious"), show.canStep(-1, lines)},
             {QStringLiteral("canNext"), show.canStep(+1, lines)},
+            {QStringLiteral("canFirst"), show.canFirst(lines)},
             {QStringLiteral("linesPerSlide"), lines},
             {QStringLiteral("slides"), slidesView(inputId)}};
 }
