@@ -14,6 +14,8 @@ endfunction()
 # Desenho da tela em QPainter e mensagem `state` do panel.html (movidos do Meu Hinário).
 plugincommon_add_test(tst_pc_renderer fourclipplugin_render)
 plugincommon_add_test(tst_pc_panelmessage fourclipplugin_render)
+# Fundo transparente sem chave: o preto da imagem vira alfa.
+plugincommon_add_test(tst_pc_blackasalpha fourclipplugin_render)
 # NetworkTransport contra um servidor HTTP de teste em 127.0.0.1: cabeçalhos, User-Agent e URL.
 plugincommon_add_test(tst_pc_transport fourclipplugin_common Qt6::Network)
 # Em qual input uma ação de plugin age (Placar, Bíblia).

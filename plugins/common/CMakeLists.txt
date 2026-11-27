@@ -18,6 +18,7 @@ add_library(fourclipplugin_render STATIC
     render/TextBoxStyle.h render/TextBoxStyle.cpp
     render/WrappedText.h render/WrappedText.cpp
     render/BackgroundPainter.h render/BackgroundPainter.cpp
+    render/BlackAsAlpha.h render/BlackAsAlpha.cpp
     render/TextBoxPainter.h render/TextBoxPainter.cpp
     render/SlideRenderer.h render/SlideRenderer.cpp
     render/PanelMessage.h render/PanelMessage.cpp

@@ -13,6 +13,8 @@ namespace fourclip::meuhinario {
 //   show          estado da apresentação (Presentation::toMap), repetido em cada input dela
 //   firstHymn     hino escolhido no "Adicionar input" (só até o plugin aplicar)
 //   firstVerse    Presentation::verse da primeira tela do primeiro hino (só até o plugin aplicar)
+//   transparentBackground  fundo transparente: sem a cor e com o preto da imagem como
+//                 transparência (RenderOptions::transparentBackground), para ir por cima da câmera
 struct InputBinding
 {
     static inline const QString MainPresentation = QStringLiteral("main");
@@ -22,6 +24,7 @@ struct InputBinding
     QVariantMap show;
     int firstHymn = 0;
     int firstVerse = 0;
+    bool transparentBackground = false;
 
     static InputBinding fromState(const QVariantMap &state);
     QVariantMap toState(const Presentation &current) const;

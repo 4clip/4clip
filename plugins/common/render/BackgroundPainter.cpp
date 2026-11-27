@@ -35,6 +35,11 @@ qreal verticalOffset(qreal free, Appearance::Position position)
 void BackgroundPainter::paint(QPainter &painter, const QRectF &frame, const PresentationSetting &setting)
 {
     painter.fillRect(frame, backgroundColor(setting));
+    paintImage(painter, frame, setting);
+}
+
+void BackgroundPainter::paintImage(QPainter &painter, const QRectF &frame, const PresentationSetting &setting)
+{
     const QImage &image = imageFor(setting);
     if (image.isNull())
         return;

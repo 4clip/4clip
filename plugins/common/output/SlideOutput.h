@@ -31,9 +31,11 @@ public:
     void forget(InputId input);
 
 private:
+    PresentationSetting lookFor(const PresentationSetting &setting, const RenderOptions &options) const;
     void showPage(InputId input, const PresentationSetting &setting, const Slide &slide, const RenderOptions &options);
 
     plugin::PluginHost *m_host = nullptr;
+    QString m_framesDir;
     FrameWriter m_frames;
     PanelServer m_server;
     QHash<InputId, QSize> m_pages; // inputs cuja página o host já aceitou, com o tamanho dela

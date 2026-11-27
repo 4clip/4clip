@@ -107,6 +107,16 @@ private slots:
             QCOMPARE(image.pixelColor(corner), QColor(0, 0, 250));
     }
 
+    // Fundo transparente: sem a cor da configuração, só a imagem (que já vem sem o preto).
+    void transparentBackgroundSkipsTheColor()
+    {
+        RenderOptions options;
+        options.transparentBackground = true;
+        const QImage image = SlideRenderer().render(setting(), slide(QStringLiteral("Santo")), options);
+        for (const QPoint &corner : corners(image))
+            QCOMPARE(image.pixelColor(corner).alpha(), 0);
+    }
+
     void lowerThirdIsTransparentWithDarkBoxAtBottom()
     {
         const QImage image = SlideRenderer().render(setting(PresentationSetting::Style::LowerThird),

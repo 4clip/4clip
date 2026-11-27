@@ -31,17 +31,22 @@ QImage SlideRenderer::render(const PresentationSetting &setting, const Slide &sl
     if (image.isNull())
         return image;
     QPainter painter(&image);
-    const QRectF frame(QPointF(0, 0), QSizeF(options.size));
-    paintBackground(painter, setting, frame);
+    paintBackground(painter, setting, options);
     if (!options.hidden && !slide.end)
         paintLyric(painter, setting, slide, options);
     return image;
 }
 
-// Lower third fica transparente para entrar por cima de outra fonte.
-void SlideRenderer::paintBackground(QPainter &painter, const PresentationSetting &setting, const QRectF &frame)
+// Lower third fica transparente para entrar por cima de outra fonte; o fundo transparente da tela
+// cheia fica só com a imagem (já sem o preto, BlackAsAlpha), sem a cor por baixo.
+void SlideRenderer::paintBackground(QPainter &painter, const PresentationSetting &setting, const RenderOptions &options)
 {
-    if (!isLowerThird(setting))
+    const QRectF frame(QPointF(0, 0), QSizeF(options.size));
+    if (isLowerThird(setting))
+        return;
+    if (options.transparentBackground)
+        m_background.paintImage(painter, frame, setting);
+    else
         m_background.paint(painter, frame, setting);
 }
 

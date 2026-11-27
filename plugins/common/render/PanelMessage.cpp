@@ -71,7 +71,7 @@ QJsonObject state(const PresentationSetting &setting, const Slide &slide, const 
         {QStringLiteral("reference"), hidden ? QString() : options.reference},
         {QStringLiteral("hidden"), hidden},
         {QStringLiteral("style"), lowerThird ? QStringLiteral("lower-third") : QStringLiteral("full")},
-        {QStringLiteral("background"), hex(background)},
+        {QStringLiteral("background"), options.transparentBackground ? QStringLiteral("transparent") : hex(background)},
         {QStringLiteral("backgroundImage"), usesImage(setting) ? backgroundPath : QString()},
         {QStringLiteral("color"), hex(slide.chorus ? setting.chorusColor : setting.lyricColor)},
         {QStringLiteral("fontSize"), setting.fontSize},

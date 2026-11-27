@@ -18,6 +18,8 @@ public:
     static inline const QColor DefaultColor = QColor(0x14, 0x29, 0x21);
 
     void paint(QPainter &painter, const QRectF &frame, const PresentationSetting &setting);
+    // Só a imagem de fundo, sem a cor por baixo (fundo transparente).
+    void paintImage(QPainter &painter, const QRectF &frame, const PresentationSetting &setting);
 
 private:
     const QImage &imageFor(const PresentationSetting &setting);

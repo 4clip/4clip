@@ -112,7 +112,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent
         session = message.session; revision = message.revision; state = message;
         stage.className = message.style === 'lower-third' ? 'lower-third' : '';
         const transparent = message.style === 'lower-third' && !browser;
-        const background = transparent ? 'transparent' : /^#[\da-f]{6}$/i.test(message.background) ? message.background : '#142921';
+        const background = transparent || message.background === 'transparent' ? 'transparent' : /^#[\da-f]{6}$/i.test(message.background) ? message.background : '#142921';
         document.documentElement.style.backgroundColor = background;
         document.body.style.backgroundColor = background;
         stage.style.backgroundColor = background;

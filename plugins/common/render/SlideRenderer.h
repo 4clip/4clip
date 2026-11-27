@@ -18,7 +18,7 @@ public:
     QImage render(const PresentationSetting &setting, const Slide &slide, const RenderOptions &options = {});
 
 private:
-    void paintBackground(QPainter &painter, const PresentationSetting &setting, const QRectF &frame);
+    void paintBackground(QPainter &painter, const PresentationSetting &setting, const RenderOptions &options);
     static void paintLyric(QPainter &painter, const PresentationSetting &setting, const Slide &slide,
                            const RenderOptions &options);
 

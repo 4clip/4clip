@@ -36,6 +36,9 @@ private slots:
         QCOMPARE(message.value(QStringLiteral("fontSize")).toInt(), 64);
         QVERIFY(!message.value(QStringLiteral("hidden")).toBool());
         QVERIFY(!message.contains(QStringLiteral("appearance")));
+        options.transparentBackground = true; // o panel.html deixa o fundo vazado
+        QCOMPARE(PanelMessage::state(setting, verse(QStringLiteral("a1")), options, {}).value(QStringLiteral("background")).toString(),
+                 QStringLiteral("transparent"));
     }
 
     void chorusLowerThirdAndHidden()

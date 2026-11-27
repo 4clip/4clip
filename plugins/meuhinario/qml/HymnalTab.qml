@@ -42,6 +42,15 @@ ColumnLayout {
             onChosen: settingId => root.hub.setInputSetting(root.inputId, settingId)
         }
 
+        // Arte feita sobre preto por cima da câmera: o preto vira transparência (sem chave).
+        TSwitchRow {
+            Layout.fillWidth: true
+            title: qsTr("Fundo transparente")
+            info: qsTr("Tira a cor de fundo e transforma o preto da imagem em transparência, mantendo o esmaecimento. Use para pôr a letra por cima da câmera.")
+            checked: root.view.transparentBackground === true
+            onToggled: checked => root.hub.setInputTransparent(root.inputId, checked)
+        }
+
         // A configuração sumiu da conta: o input segue com a cópia do cache até o operador trocar.
         Text {
             Layout.fillWidth: true
