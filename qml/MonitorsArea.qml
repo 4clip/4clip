@@ -53,8 +53,11 @@ Rectangle {
             caption: App.inputs.get(App.switcher.previewId).detail || ""
             footer: PreviewBar { Layout.fillWidth: true }
 
+            // Desenho em QML: só no motor simulado. Com a libobs ele aparecia por um instante entre
+            // a janela nativa sumir (painel aberto) e a primeira miniatura chegar.
             VideoView {
                 anchors.fill: parent
+                visible: !App.displays.available
                 inputId: App.switcher.previewId
             }
 
@@ -102,6 +105,7 @@ Rectangle {
 
             ProgramComposite {
                 anchors.fill: parent
+                visible: !App.displays.available // só no motor simulado (ver o preview)
             }
 
             ThumbnailView {

@@ -6873,17 +6873,17 @@
     </message>
     <message>
         <location filename="../qml/MonitorsArea.qml" line="52"/>
-        <location filename="../qml/MonitorsArea.qml" line="99"/>
+        <location filename="../qml/MonitorsArea.qml" line="102"/>
         <source>Nenhum input</source>
         <translation>No input</translation>
     </message>
     <message>
-        <location filename="../qml/MonitorsArea.qml" line="96"/>
+        <location filename="../qml/MonitorsArea.qml" line="99"/>
         <source>PROGRAM</source>
         <translation>PROGRAM</translation>
     </message>
     <message>
-        <location filename="../qml/MonitorsArea.qml" line="98"/>
+        <location filename="../qml/MonitorsArea.qml" line="101"/>
         <source>NO TELÃO</source>
         <translation>ON BIG SCREEN</translation>
     </message>
@@ -18146,12 +18146,12 @@
 <context>
     <name>fourclip::ObsEngine</name>
     <message>
-        <location filename="../src/obs/ObsEngine.cpp" line="152"/>
+        <location filename="../src/obs/ObsEngine.cpp" line="151"/>
         <source>Sem dispositivo de áudio para: %1.</source>
         <translation>No audio device for: %1.</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsEngine.cpp" line="186"/>
+        <location filename="../src/obs/ObsEngine.cpp" line="185"/>
         <source>O processamento não muda com gravação ou transmissão ativa.</source>
         <translation>Processing cannot change while recording or streaming.</translation>
     </message>
@@ -19047,7 +19047,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="152"/>
+        <location filename="../src/main.cpp" line="153"/>
         <source>O 4clip abriu no modo simulado, sem câmeras nem transmissão. %1</source>
         <translation>4clip opened in simulated mode, without cameras or streaming. %1</translation>
     </message>
