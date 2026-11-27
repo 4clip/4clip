@@ -268,6 +268,37 @@
     </message>
 </context>
 <context>
+    <name>AddChannelStrip</name>
+    <message>
+        <location filename="../qml/AddChannelStrip.qml" line="60"/>
+        <source>Adicionar canal</source>
+        <translation>Add channel</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddChannelStrip.qml" line="60"/>
+        <source>Canal</source>
+        <translation>Channel</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddChannelStrip.qml" line="82"/>
+        <source>Adicionar canal de áudio</source>
+        <translation>Add audio channel</translation>
+    </message>
+    <message>
+        <location filename="../qml/AddChannelStrip.qml" line="87"/>
+        <source>Adicionar canal: microfone, mesa de som ou interface</source>
+        <translation>Add channel: microphone, mixing desk or interface</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/AddChannelStrip.qml" line="88"/>
+        <source>Limite de %n canais. Remova um canal para adicionar outro.</source>
+        <translation>
+            <numerusform>Limit of %n channel. Remove a channel to add another.</numerusform>
+            <numerusform>Limit of %n channels. Remove a channel to add another.</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>AddInputCommonFields</name>
     <message>
         <location filename="../qml/AddInputCommonFields.qml" line="17"/>
@@ -1570,6 +1601,225 @@
     </message>
     <message>
         <source>Master</source>
+<context>
+    <name>AudioChannelFooter</name>
+    <message>
+        <location filename="../qml/AudioChannelFooter.qml" line="32"/>
+        <source>Entra no mixer mudo, para não estourar a transmissão. Tire o mudo quando estiver pronto.</source>
+        <translation>It joins the mixer muted, so it does not blow out the stream. Unmute it when you are ready.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelFooter.qml" line="38"/>
+        <source>Remover %1? O som dele sai da transmissão, da gravação e dos buses (%2).</source>
+        <translation>Remove %1? Its sound leaves the stream, the recording and the buses (%2).</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelFooter.qml" line="39"/>
+        <source>Remover %1?</source>
+        <translation>Remove %1?</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelFooter.qml" line="44"/>
+        <source>A transmissão está no ar.</source>
+        <translation>The stream is live.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelFooter.qml" line="53"/>
+        <source>Cancelar</source>
+        <translation>Cancel</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelFooter.qml" line="58"/>
+        <source>Remover canal</source>
+        <translation>Remove channel</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelFooter.qml" line="66"/>
+        <source>Manter</source>
+        <translation>Keep</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelFooter.qml" line="73"/>
+        <source>Adicionar canal</source>
+        <translation>Add channel</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelFooter.qml" line="81"/>
+        <source>Pronto</source>
+        <translation>Done</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelFooter.qml" line="89"/>
+        <source>Remover</source>
+        <translation>Remove</translation>
+    </message>
+</context>
+<context>
+    <name>AudioChannelNameField</name>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="29"/>
+        <source>NOME</source>
+        <translation>NAME</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="41"/>
+        <source>Ex.: Púlpito, Mesa de som, Violão</source>
+        <translation>E.g.: Pulpit, Mixing desk, Guitar</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="42"/>
+        <source>Nome do canal</source>
+        <translation>Channel name</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="51"/>
+        <source>Púlpito</source>
+        <translation>Pulpit</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="51"/>
+        <source>Mesa de som</source>
+        <translation>Mixing desk</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="51"/>
+        <source>Louvor</source>
+        <translation>Worship</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="51"/>
+        <source>Microfone sem fio</source>
+        <translation>Wireless mic</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="52"/>
+        <source>Violão</source>
+        <translation>Guitar</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="52"/>
+        <source>Teclado</source>
+        <translation>Keyboard</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="71"/>
+        <source>Nomes curtos cabem melhor na faixa do mixer.</source>
+        <translation>Short names fit better on the mixer strip.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelNameField.qml" line="75"/>
+        <source>Já existe um canal com esse nome.</source>
+        <translation>There is already a channel with this name.</translation>
+    </message>
+</context>
+<context>
+    <name>AudioChannelNames</name>
+    <message>
+        <location filename="../src/core/AudioChannelNames.cpp" line="19"/>
+        <source>Microfone do Mac</source>
+        <translation>Mac microphone</translation>
+    </message>
+    <message>
+        <location filename="../src/core/AudioChannelNames.cpp" line="21"/>
+        <source>Microfone do computador</source>
+        <translation>Computer microphone</translation>
+    </message>
+    <message>
+        <location filename="../src/core/AudioChannelNames.cpp" line="26"/>
+        <source>Mesa de som</source>
+        <translation>Mixing desk</translation>
+    </message>
+    <message>
+        <location filename="../src/core/AudioChannelNames.cpp" line="29"/>
+        <source>Microfone %1</source>
+        <translation>Microphone %1</translation>
+    </message>
+</context>
+<context>
+    <name>AudioChannelPopover</name>
+    <message>
+        <location filename="../qml/AudioChannelPopover.qml" line="141"/>
+        <source>Novo canal de áudio</source>
+        <translation>New audio channel</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelPopover.qml" line="141"/>
+        <source>Canal %1</source>
+        <translation>Channel %1</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/AudioChannelPopover.qml" line="159"/>
+        <source>Limite de %n canais. Remova um canal para adicionar outro.</source>
+        <translation>
+            <numerusform>Limit of %n channel. Remove a channel to add another.</numerusform>
+            <numerusform>Limit of %n channels. Remove a channel to add another.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelPopover.qml" line="160"/>
+        <source>Escolha de onde vem o som.</source>
+        <translation>Choose where the sound comes from.</translation>
+    </message>
+</context>
+<context>
+    <name>AudioChannelPopoverHeader</name>
+    <message>
+        <location filename="../qml/AudioChannelPopoverHeader.qml" line="31"/>
+        <source>Fale no microfone ou toque algo na mesa de som. O aparelho que está recebendo o som acende.</source>
+        <translation>Speak into the microphone or play something on the mixing desk. The device receiving sound lights up.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelPopoverHeader.qml" line="46"/>
+        <source>Fechar</source>
+        <translation>Close</translation>
+    </message>
+</context>
+<context>
+    <name>AudioChannelRoutingChoice</name>
+    <message>
+        <location filename="../qml/AudioChannelRoutingChoice.qml" line="23"/>
+        <source>PARA ONDE VAI</source>
+        <translation>WHERE IT GOES</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelRoutingChoice.qml" line="31"/>
+        <source>M é o que vai para a transmissão e a gravação. A a E são mixagens separadas, como o retorno.</source>
+        <translation>M is what goes to the stream and the recording. A to E are separate mixes, such as the stage monitor.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelRoutingChoice.qml" line="54"/>
+        <source>Enviar para o Master</source>
+        <translation>Send to Master</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelRoutingChoice.qml" line="54"/>
+        <source>Enviar para o bus %1</source>
+        <translation>Send to bus %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelRoutingChoice.qml" line="63"/>
+        <source>Ligue buses em Configurações › Áudio.</source>
+        <translation>Turn on buses in Settings › Audio.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelRoutingChoice.qml" line="71"/>
+        <source>Fora do Master: este canal não vai para a transmissão nem para a gravação.</source>
+        <translation>Off Master: this channel does not go to the stream or the recording.</translation>
+    </message>
+</context>
+<context>
+    <name>AudioChannelWarnings</name>
+    <message>
+        <location filename="../qml/AudioChannelWarnings.qml" line="22"/>
+        <source>Este som já entra no canal %1. O volume dobra e pode dar eco. Tire o M de um dos dois.</source>
+        <translation>This sound already comes in on channel %1. The volume doubles and may echo. Turn off M on one of them.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioChannelWarnings.qml" line="27"/>
+        <source>Pode dar microfonia: o monitoramento toca nos alto-falantes deste Mac. Use fones.</source>
+        <translation>Feedback risk: monitoring plays on this Mac&apos;s speakers. Use headphones.</translation>
+    </message>
+</context>
         <translation type="obsolete">Master</translation>
     </message>
     <message>
@@ -1654,6 +1904,136 @@
     </message>
     <message>
         <location filename="../qml/AudioMasterCard.qml" line="30"/>
+<context>
+    <name>AudioInputPicker</name>
+    <message>
+        <location filename="../qml/AudioInputPicker.qml" line="30"/>
+        <source>DE ONDE VEM O SOM</source>
+        <translation>WHERE THE SOUND COMES FROM</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputPicker.qml" line="36"/>
+        <source>Ouvir de novo</source>
+        <translation>Listen again</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputPicker.qml" line="56"/>
+        <source>De onde vem o som</source>
+        <translation>Where the sound comes from</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputPicker.qml" line="82"/>
+        <source>Nenhuma entrada de som encontrada. Ligue a interface ou o cabo da mesa e clique em Ouvir de novo.</source>
+        <translation>No sound input found. Connect the interface or the mixing desk cable and click Listen again.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputPicker.qml" line="100"/>
+        <source>Este canal está no ar. Trocar o aparelho corta o som dele por um instante.</source>
+        <translation>This channel is live. Changing the device cuts its sound for a moment.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputPicker.qml" line="109"/>
+        <source>Manter</source>
+        <translation>Keep</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputPicker.qml" line="115"/>
+        <source>Trocar agora</source>
+        <translation>Change now</translation>
+    </message>
+</context>
+<context>
+    <name>AudioInputRow</name>
+    <message>
+        <location filename="../qml/AudioInputRow.qml" line="35"/>
+        <source>Entrada padrão do sistema</source>
+        <translation>System default input</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputRow.qml" line="36"/>
+        <source>%1 (desconectado)</source>
+        <translation>%1 (disconnected)</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputRow.qml" line="41"/>
+        <source>Segue o que estiver escolhido no macOS</source>
+        <translation>Follows what is chosen in macOS</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputRow.qml" line="42"/>
+        <source>Segue o que estiver escolhido no Windows</source>
+        <translation>Follows what is chosen in Windows</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputRow.qml" line="43"/>
+        <source>Segue o que estiver escolhido no sistema</source>
+        <translation>Follows what is chosen in the system</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputRow.qml" line="44"/>
+        <source>%1 · agora: %2</source>
+        <translation>%1 · now: %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputRow.qml" line="46"/>
+        <source>Embutido</source>
+        <translation>Built-in</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputRow.qml" line="46"/>
+        <source>USB</source>
+        <translation>USB</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/AudioInputRow.qml" line="47"/>
+        <source>%1 · %n entrada(s)</source>
+        <translation>
+            <numerusform>%1 · %n input</numerusform>
+            <numerusform>%1 · %n inputs</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputRow.qml" line="95"/>
+        <source>Com som agora</source>
+        <translation>Sound now</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputRow.qml" line="102"/>
+        <source>Já usado em %1</source>
+        <translation>Already used in %1</translation>
+    </message>
+</context>
+<context>
+    <name>AudioInputStatus</name>
+    <message>
+        <location filename="../qml/AudioInputStatus.qml" line="23"/>
+        <source>Recebendo som</source>
+        <translation>Receiving sound</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputStatus.qml" line="23"/>
+        <source>Sem som chegando. Fale no microfone ou confira o cabo.</source>
+        <translation>No sound coming in. Speak into the microphone or check the cable.</translation>
+    </message>
+</context>
+<context>
+    <name>AudioInputsChoice</name>
+    <message>
+        <location filename="../qml/AudioInputsChoice.qml" line="19"/>
+        <source>QUAIS ENTRADAS</source>
+        <translation>WHICH INPUTS</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputsChoice.qml" line="40"/>
+        <source>Entradas %1 e %2</source>
+        <translation>Inputs %1 and %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioInputsChoice.qml" line="46"/>
+        <source>Por enquanto o canal usa as entradas 1 e 2.</source>
+        <translation>For now the channel uses inputs 1 and 2.</translation>
+    </message>
+</context>
         <source>Áudio segue vídeo em novos inputs</source>
         <translation>Audio follows video on new inputs</translation>
     </message>
@@ -1760,14 +2140,12 @@
 <context>
     <name>AudioMixer</name>
     <message>
-        <location filename="../qml/AudioMixer.qml" line="24"/>
         <source>ÁUDIO</source>
-        <translation>AUDIO</translation>
+        <translation type="vanished">AUDIO</translation>
     </message>
     <message>
-        <location filename="../qml/AudioMixer.qml" line="34"/>
         <source>Buses %1</source>
-        <translation>Buses %1</translation>
+        <translation type="vanished">Buses %1</translation>
     </message>
 </context>
 <context>
@@ -1787,6 +2165,29 @@
     </message>
     <message>
         <location filename="../qml/AudioRoutingCard.qml" line="18"/>
+<context>
+    <name>AudioPermissionNotice</name>
+    <message>
+        <location filename="../qml/AudioPermissionNotice.qml" line="21"/>
+        <source>O 4clip não tem permissão para usar o microfone.</source>
+        <translation>4clip does not have permission to use the microphone.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioPermissionNotice.qml" line="22"/>
+        <source>Para ouvir os aparelhos, o 4clip vai pedir acesso ao microfone.</source>
+        <translation>To listen to the devices, 4clip will ask for microphone access.</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioPermissionNotice.qml" line="28"/>
+        <source>Abrir Ajustes do Sistema</source>
+        <translation>Open System Settings</translation>
+    </message>
+    <message>
+        <location filename="../qml/AudioPermissionNotice.qml" line="28"/>
+        <source>Permitir</source>
+        <translation>Allow</translation>
+    </message>
+</context>
         <source>Clique numa célula para enviar o canal do mixer àquele bus. Colunas apagadas são buses desativados.</source>
         <translation>Click a cell to send the mixer channel to that bus. Dimmed columns are disabled buses.</translation>
     </message>
@@ -2831,22 +3232,22 @@
 <context>
     <name>ChannelStrip</name>
     <message>
-        <location filename="../qml/ChannelStrip.qml" line="65"/>
+        <location filename="../qml/ChannelStrip.qml" line="109"/>
         <source>Volume de %1</source>
         <translation>%1 volume</translation>
     </message>
     <message>
-        <location filename="../qml/ChannelStrip.qml" line="77"/>
+        <location filename="../qml/ChannelStrip.qml" line="121"/>
         <source>M</source>
         <translation>M</translation>
     </message>
     <message>
-        <location filename="../qml/ChannelStrip.qml" line="81"/>
+        <location filename="../qml/ChannelStrip.qml" line="125"/>
         <source>Tirar mudo de %1</source>
         <translation>Unmute %1</translation>
     </message>
     <message>
-        <location filename="../qml/ChannelStrip.qml" line="81"/>
+        <location filename="../qml/ChannelStrip.qml" line="125"/>
         <source>Mutar %1</source>
         <translation>Mute %1</translation>
     </message>
@@ -2860,6 +3261,72 @@
     </message>
     <message>
         <location filename="../qml/ChromaKeyPicker.qml" line="48"/>
+<context>
+    <name>ChannelStripHeader</name>
+    <message>
+        <location filename="../qml/ChannelStripHeader.qml" line="26"/>
+        <source>Desconectado</source>
+        <translation>Disconnected</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelStripHeader.qml" line="27"/>
+        <source>Não encontrado</source>
+        <translation>Not found</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelStripHeader.qml" line="28"/>
+        <source>Sem permissão</source>
+        <translation>No permission</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelStripHeader.qml" line="31"/>
+        <source>Padrão</source>
+        <translation>Default</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelStripHeader.qml" line="34"/>
+        <source>%1 · 1-2</source>
+        <translation>%1 · 1-2</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelStripHeader.qml" line="39"/>
+        <source>Este canal usa a entrada padrão do sistema. Clique no nome para escolher a mesa ou a interface.</source>
+        <translation>This channel uses the system default input. Click the name to choose the mixing desk or the interface.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelStripHeader.qml" line="40"/>
+        <source>%1 · %2, entradas 1 e 2</source>
+        <translation>%1 · %2, inputs 1 and 2</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelStripHeader.qml" line="68"/>
+        <source>Editar canal %1</source>
+        <translation>Edit channel %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelStripHeader.qml" line="89"/>
+        <source>Tudo junto</source>
+        <translation>Everything together</translation>
+    </message>
+</context>
+<context>
+    <name>ChannelStripMenu</name>
+    <message>
+        <location filename="../qml/ChannelStripMenu.qml" line="30"/>
+        <source>Editar canal…</source>
+        <translation>Edit channel…</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelStripMenu.qml" line="34"/>
+        <source>Renomear…</source>
+        <translation>Rename…</translation>
+    </message>
+    <message>
+        <location filename="../qml/ChannelStripMenu.qml" line="38"/>
+        <source>Remover canal…</source>
+        <translation>Remove channel…</translation>
+    </message>
+</context>
         <source>O quadro aparece sem a correção de cor e sem o chroma, como chega da fonte.</source>
         <translation>The frame shows without color correction or chroma, as it comes from the source.</translation>
     </message>
@@ -6937,6 +7404,47 @@
     </message>
     <message>
         <location filename="../qml/MonitorsArea.qml" line="99"/>
+<context>
+    <name>MixerHeader</name>
+    <message>
+        <location filename="../qml/MixerHeader.qml" line="16"/>
+        <source>ÁUDIO</source>
+        <translation>AUDIO</translation>
+    </message>
+    <message>
+        <location filename="../qml/MixerHeader.qml" line="36"/>
+        <source>Adicionar canal de áudio</source>
+        <translation>Add audio channel</translation>
+    </message>
+    <message>
+        <location filename="../qml/MixerHeader.qml" line="40"/>
+        <source>Adicionar canal: microfone, mesa de som ou interface</source>
+        <translation>Add channel: microphone, mixing desk or interface</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/MixerHeader.qml" line="41"/>
+        <source>Limite de %n canais. Remova um canal para adicionar outro.</source>
+        <translation>
+            <numerusform>Limit of %n channel. Remove a channel to add another.</numerusform>
+            <numerusform>Limit of %n channels. Remove a channel to add another.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/MixerHeader.qml" line="66"/>
+        <source>%1 removido</source>
+        <translation>%1 removed</translation>
+    </message>
+    <message>
+        <location filename="../qml/MixerHeader.qml" line="79"/>
+        <source>Desfazer</source>
+        <translation>Undo</translation>
+    </message>
+    <message>
+        <location filename="../qml/MixerHeader.qml" line="101"/>
+        <source>Buses %1</source>
+        <translation>Buses %1</translation>
+    </message>
+</context>
         <source>PROGRAM</source>
         <translation>PROGRAM</translation>
     </message>
@@ -13340,6 +13848,24 @@
 </context>
 <context>
     <name>SlideForm</name>
+<context>
+    <name>SimulatedAudioMixer</name>
+    <message>
+        <location filename="../src/engine/SimulatedAudioMixer.cpp" line="73"/>
+        <source>Microfone simulado</source>
+        <translation>Simulated microphone</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/SimulatedAudioMixer.cpp" line="74"/>
+        <source>Interface USB simulada</source>
+        <translation>Simulated USB interface</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/SimulatedAudioMixer.cpp" line="75"/>
+        <source>Interface de 4 entradas simulada</source>
+        <translation>Simulated 4-input interface</translation>
+    </message>
+</context>
     <message>
         <location filename="../qml/SlideForm.qml" line="11"/>
         <source>Texto na tela</source>
@@ -17901,6 +18427,22 @@
         <source>A saída dos fones parou ou não abriu: os fones estão sem som. Reconecte o dispositivo ou escolha a saída de novo em Configurações › Áudio.</source>
         <translation>The headphones output stopped or did not open: the headphones have no sound. Reconnect the device or choose the output again in Settings › Audio.</translation>
     </message>
+<context>
+    <name>fourclip::AudioChannelsController</name>
+    <message>
+        <location filename="../src/controllers/AudioChannelsController.cpp" line="59"/>
+        <source>Canal &quot;%1&quot; adicionado. Está mudo: clique em M para liberar.</source>
+        <translation>Channel &quot;%1&quot; added. It is muted: click M to unmute.</translation>
+    </message>
+</context>
+<context>
+    <name>fourclip::AudioInputWatch</name>
+    <message>
+        <location filename="../src/controllers/AudioInputWatch.cpp" line="105"/>
+        <source>%1: o aparelho foi desconectado. O canal volta sozinho quando ele for ligado de novo.</source>
+        <translation>%1: the device was disconnected. The channel comes back on its own when it is plugged in again.</translation>
+    </message>
+</context>
 </context>
 <context>
     <name>fourclip::AudioRouting</name>

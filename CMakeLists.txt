@@ -100,8 +100,24 @@ qt_add_qml_module(fourclipui
         qml/TransitionsPage.qml
         qml/InputTransitionField.qml
         qml/AudioMeter.qml
+        qml/AddChannelStrip.qml
+        qml/AudioChannelFooter.qml
+        qml/AudioChannelNameField.qml
+        qml/AudioChannelPopover.qml
+        qml/AudioChannelPopoverBody.qml
+        qml/AudioChannelPopoverHeader.qml
+        qml/AudioChannelRoutingChoice.qml
+        qml/AudioChannelWarnings.qml
+        qml/AudioInputPicker.qml
+        qml/AudioInputRow.qml
+        qml/AudioInputStatus.qml
+        qml/AudioInputsChoice.qml
         qml/AudioMixer.qml
+        qml/AudioPermissionNotice.qml
         qml/ChannelStrip.qml
+        qml/ChannelStripHeader.qml
+        qml/ChannelStripMenu.qml
+        qml/MixerHeader.qml
         qml/ChromaKeyPicker.qml
         qml/ChannelBuses.qml
         qml/ChannelBusesMenu.qml
@@ -428,6 +444,12 @@ qt_add_qml_module(fourclipui
         src/core/EventName.cpp
         src/core/EventName.h
         src/core/Input.h
+        src/core/AudioChannel.cpp
+        src/core/AudioChannel.h
+        src/core/AudioChannelNames.cpp
+        src/core/AudioChannelNames.h
+        src/core/AudioDeviceNames.cpp
+        src/core/AudioDeviceNames.h
         src/core/AudioSettings.cpp
         src/core/AudioSettings.h
         src/core/AudioMixes.cpp
@@ -554,6 +576,9 @@ qt_add_qml_module(fourclipui
         src/platform/QtAudioSink.cpp
         src/platform/QtAudioSink.h
         src/platform/MidiInput.cpp
+        src/platform/MicrophoneAccess.h
+        src/platform/QtMicrophoneAccess.cpp
+        src/platform/QtMicrophoneAccess.h
         src/platform/MidiInput.h
         src/platform/ComputerName.cpp
         src/platform/ComputerName.h
@@ -641,6 +666,7 @@ qt_add_qml_module(fourclipui
         src/core/Logging.h
         src/core/Project.h
         src/engine/AudioMixOutputs.cpp
+        src/engine/AudioInputDevice.h
         src/engine/AudioMixOutputs.h
         src/engine/AudioRing.cpp
         src/engine/AudioRing.h
@@ -666,6 +692,8 @@ qt_add_qml_module(fourclipui
         src/media/WavWriter.cpp
         src/media/WavWriter.h
         src/engine/SimulatedDraftFrame.cpp
+        src/engine/SimulatedAudioMixer.cpp
+        src/engine/SimulatedAudioMixer.h
         src/engine/SimulatedDraftFrame.h
         src/engine/SimulatedEngine.cpp
         src/engine/SimulatedEngine.h
@@ -702,6 +730,8 @@ qt_add_qml_module(fourclipui
         src/models/AssistantMessagesModel.cpp
         src/models/AssistantMessagesModel.h
         src/models/AudioModel.cpp
+        src/models/AudioInputListModel.cpp
+        src/models/AudioInputListModel.h
         src/models/AudioModel.h
         src/models/ExternalOutputModel.cpp
         src/models/ExternalOutputModel.h
@@ -911,8 +941,16 @@ qt_add_qml_module(fourclipui
         src/controllers/AudioSettingsController.cpp
         src/controllers/AudioSettingsController.h
         src/controllers/AudioDeviceWatch.cpp
+        src/controllers/AudioChannelChecks.cpp
+        src/controllers/AudioChannelChecks.h
+        src/controllers/AudioChannelsController.cpp
+        src/controllers/AudioChannelsController.h
         src/controllers/AudioDeviceWatch.h
         src/controllers/AudioOutputGuard.cpp
+        src/controllers/AudioInputProbe.cpp
+        src/controllers/AudioInputProbe.h
+        src/controllers/AudioInputWatch.cpp
+        src/controllers/AudioInputWatch.h
         src/controllers/AudioOutputGuard.h
         src/controllers/AudioRouting.cpp
         src/controllers/AudioRouting.h
@@ -1482,6 +1520,7 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/ObsBrowserSource.cpp
         src/obs/ObsDeviceGate.cpp
         src/obs/ObsDisplays.cpp
+        src/obs/ObsDeviceProbe.cpp
         src/obs/ObsDraftPreview.cpp
         src/obs/ObsEncoderScaling.cpp
         src/obs/ObsEncoders.cpp
@@ -1561,6 +1600,7 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/ObsBrowserSource.h
         src/obs/ObsDeviceGate.h
         src/obs/ObsDisplays.h
+        src/obs/ObsDeviceProbe.h
         src/obs/ObsDraftPreview.h
         src/obs/ObsEncoderScaling.h
         src/obs/ObsEncoders.h

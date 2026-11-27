@@ -144,7 +144,8 @@ QJsonArray audioToJson(const QList<AudioChannel> &channels)
 {
     QJsonArray array;
     for (const AudioChannel &channel : channels) {
-        array.append(QJsonObject{{QStringLiteral("name"), channel.name},
+        array.append(QJsonObject{{QStringLiteral("id"), channel.id},
+                                 {QStringLiteral("name"), channel.name},
                                  {QStringLiteral("volumeDb"), channel.volumeDb},
                                  {QStringLiteral("muted"), channel.muted},
                                  {QStringLiteral("mixes"), QJsonArray::fromStringList(AudioMixes::letters(channel.mixes))},
@@ -179,6 +180,7 @@ QList<AudioChannel> audioFromJson(const QJsonArray &array)
     for (const QJsonValue &value : array) {
         const QJsonObject json = value.toObject();
         AudioChannel channel;
+        channel.id = json.value(QStringLiteral("id")).toInt(NoAudioChannel);
         channel.name = json.value(QStringLiteral("name")).toString();
         channel.volumeDb = json.value(QStringLiteral("volumeDb")).toDouble();
         channel.muted = json.value(QStringLiteral("muted")).toBool();
@@ -187,6 +189,8 @@ QList<AudioChannel> audioFromJson(const QJsonArray &array)
         channel.master = json.value(QStringLiteral("master")).toBool();
         channels.append(channel);
     }
+    // Preset antigo (sem "id"): cada canal ganha um ao abrir, na ordem das faixas.
+    AudioChannels::assignMissingIds(channels);
     return channels;
 }
 

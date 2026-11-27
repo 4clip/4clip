@@ -18,7 +18,6 @@ namespace {
 constexpr int TransitionFrameMs = 16;
 constexpr int StatsIntervalMs = 1000;
 constexpr int MeterIntervalMs = 50;
-constexpr double SilenceDb = -60.0;
 const QSize DraftFrameSize(640, 360);
 
 // Quadro cru do conta-gotas: verde de chroma com uma pessoa (cabeça e ombros) no meio.
@@ -82,9 +81,7 @@ void SimulatedEngine::loadProject(const Project &project)
 {
     if (!m_isoInputs.isEmpty())
         stopIsoRecording(); // como na libobs: os ISOs gravam cenas do preset anterior
-    m_meters.clear();
-    for (const AudioChannel &channel : project.audioChannels)
-        m_meters.append({SilenceDb, SilenceDb, channel.muted});
+    m_audio.load(project.audioChannels);
     m_sequences.clear();
     m_signals->clear();
     m_inputMeters.clear();
@@ -181,12 +178,6 @@ void SimulatedEngine::preloadStingers(const QList<StingerSettings> &stingers)
     qCDebug(lcEngine) << "Stingers para pré-carregar no motor simulado:" << stingers.size();
 }
 
-void SimulatedEngine::setAudioMuted(int channel, bool muted)
-{
-    if (channel >= 0 && channel < m_meters.size())
-        m_meters[channel].muted = muted;
-}
-
 void SimulatedEngine::tickTransition()
 {
     const double position = std::min(1.0, double(m_transitionClock.elapsed()) / double(m_transitionMs));
@@ -205,14 +196,9 @@ void SimulatedEngine::tickStats()
 
 void SimulatedEngine::tickAudio()
 {
-    for (int channel = 0; channel < m_meters.size(); ++channel) {
-        Meter &meter = m_meters[channel];
-        // Passeio aleatório suave entre -36 e -4 dBFS, como fala ou música.
-        // Canal mudo continua medindo (como no vMix); a interface só esmaece.
-        meter.left += (randomBetween(-36.0, -4.0) - meter.left) * 0.35;
-        meter.right += (randomBetween(-36.0, -4.0) - meter.right) * 0.35;
-        emit audioLevels(channel, meter.left, meter.right);
-    }
+    m_audio.tick([this](AudioChannelId channel, double left, double right) { emit audioLevels(channel, left, right); });
+    if (m_audio.isProbing())
+        emit deviceProbeLevels(m_audio.probeLevels());
     if (!m_inputMeters.isEmpty())
         emit inputAudioLevels(m_inputMeters.tick());
 }

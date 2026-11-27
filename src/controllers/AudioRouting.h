@@ -1,7 +1,9 @@
 #pragma once
 
+#include "AudioChannel.h"
 #include "AudioMixes.h"
 
+#include <QHash>
 #include <QList>
 #include <QObject>
 #include <QPointer>
@@ -51,13 +53,14 @@ private:
     AudioMixes::Mask effective(int row) const;
     void sendAll();
     void send(int row);
+    void forgetRemoved();
     void updateUsage();
     int routedChannels(int mix) const;
 
     QPointer<Engine> m_engine;
     QPointer<AudioModel> m_channels;
     QPointer<AudioSettingsController> m_settings;
-    QList<int> m_sent; // o último roteamento mandado por linha (-1: nada ainda)
+    QHash<AudioChannelId, int> m_sent; // o último roteamento mandado por canal (sem chave: nada ainda)
     QVariantList m_usage;
 };
 

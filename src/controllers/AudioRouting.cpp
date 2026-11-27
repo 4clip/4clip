@@ -7,12 +7,6 @@
 
 namespace fourclip {
 
-namespace {
-
-constexpr int NothingSent = -1;
-
-} // namespace
-
 AudioRouting::AudioRouting(Engine *engine, AudioModel *channels, AudioSettingsController *settings, QObject *parent)
     : QObject(parent)
     , m_engine(engine)
@@ -20,13 +14,23 @@ AudioRouting::AudioRouting(Engine *engine, AudioModel *channels, AudioSettingsCo
     , m_settings(settings)
 {
     Q_ASSERT(engine && channels && settings);
-    connect(channels, &AudioModel::mixesChanged, this, [this](int row) {
-        send(row);
+    connect(channels, &AudioModel::mixesChanged, this, [this](AudioChannelId channel) {
+        send(m_channels->rowOf(channel));
         updateUsage();
     });
-    // Canais novos (projeto aberto): o motor recebe tudo em loadProject e depois em reset().
+    // Projeto aberto: o motor recebe tudo em loadProject e depois em reset().
     connect(channels, &QAbstractItemModel::modelReset, this, [this] {
-        m_sent = QList<int>(m_channels->rowCount(), NothingSent);
+        m_sent.clear();
+        updateUsage();
+    });
+    // Canal novo ou que voltou pelo Desfazer: o motor já o criou; aqui vai o que vale dele.
+    connect(channels, &QAbstractItemModel::rowsInserted, this, [this](const QModelIndex &, int first, int last) {
+        for (int row = first; row <= last; ++row)
+            send(row);
+        updateUsage();
+    });
+    connect(channels, &QAbstractItemModel::rowsRemoved, this, [this] {
+        forgetRemoved();
         updateUsage();
     });
     connect(settings, &AudioSettingsController::changed, this, [this] {
@@ -38,7 +42,7 @@ AudioRouting::AudioRouting(Engine *engine, AudioModel *channels, AudioSettingsCo
 
 void AudioRouting::reset()
 {
-    m_sent = QList<int>(m_channels->rowCount(), NothingSent);
+    m_sent.clear();
     sendAll();
     updateUsage();
 }
@@ -89,15 +93,21 @@ void AudioRouting::sendAll()
 
 void AudioRouting::send(int row)
 {
-    if (row < 0 || row >= m_sent.size() || row == m_channels->masterRow())
+    if (!m_channels->validRow(row) || row == m_channels->masterRow())
         return;
+    const AudioChannelId channel = m_channels->idAt(row);
     const int mixes = effective(row);
-    if (m_sent.at(row) == mixes)
+    if (m_sent.contains(channel) && m_sent.value(channel) == mixes)
         return;
-    m_sent[row] = mixes;
+    m_sent.insert(channel, mixes);
     if (m_engine)
-        m_engine->setAudioMixes(row, AudioMixes::Mask(mixes));
-    qCDebug(lcApp) << "Roteamento do canal" << row << AudioMixes::letters(AudioMixes::Mask(mixes));
+        m_engine->setAudioMixes(channel, AudioMixes::Mask(mixes));
+    qCDebug(lcApp) << "Roteamento do canal" << channel << AudioMixes::letters(AudioMixes::Mask(mixes));
+}
+
+void AudioRouting::forgetRemoved()
+{
+    m_sent.removeIf([this](const auto &sent) { return m_channels->rowOf(sent.key()) < 0; });
 }
 
 void AudioRouting::updateUsage()

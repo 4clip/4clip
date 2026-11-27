@@ -176,7 +176,8 @@ button:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
       <div style="display: flex; gap: 6px; overflow-x: auto; flex: 1 1 auto">
         <sc-for list="{{channels}}" as="ch" hint-placeholder-count="6">
           <div style="flex: 1 0 60px; display: flex; flex-direction: column; align-items: center; gap: 8px; background: {{ch.cardBg}}; border-radius: 8px; padding: 10px 6px; border: 1px solid #262A33">
-            <span style="font-size: 11px; font-weight: 600; text-align: center; min-height: 28px">{{ch.name}}</span>
+            <span title="{{ch.tip}}" style="font-size: 11px; font-weight: 600; text-align: center; height: 15px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ch.name}}</span>
+            <span style="font-size: 10px; color: #7D8490; text-align: center; height: 13px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ch.origin}}</span>
             <span style="font-size: 11px; color: #9BA1AC; font-family: 'JetBrains Mono', ui-monospace, monospace">{{ch.db}}</span>
             <div aria-hidden="true" style="display: flex; gap: 4px; height: 190px">
               <div style="position: relative; width: 6px; background: #0B0C0F; border-radius: 3px; overflow: hidden">
@@ -199,6 +200,10 @@ button:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
             </div>
           </div>
         </sc-for>
+        <button aria-label="Adicionar canal de áudio" title="Adicionar canal: microfone, mesa de som ou interface" style="flex: 0 0 44px; border-radius: 8px; border: 1px dashed #333844; background: transparent; color: #9BA1AC; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span style="font-size: 11px">Canal</span>
+        </button>
       </div>
     </section>
   </div>
@@ -469,12 +474,12 @@ class Component extends DCLogic {
 
     const meterOn = 'linear-gradient(to top, #22C55E 0%, #22C55E 65%, #EAB308 65%, #EAB308 85%, #EF4444 85%, #EF4444 100%)';
     const chData = [
-      { id: 'master', name: 'Master', l: 72, r: 68, fader: 78, db: '-4.2', a: true, b: true },
-      { id: 'mic1', name: 'Mic Púlpito', l: 64, r: 64, fader: 70, db: '-6.0', a: true, b: false },
-      { id: 'mic2', name: 'Mic Coral', l: 48, r: 52, fader: 62, db: '-9.5', a: true, b: true },
-      { id: 'band', name: 'Mesa banda', l: 58, r: 55, fader: 66, db: '-7.1', a: true, b: true },
-      { id: 'vid', name: 'Vinheta', l: 0, r: 0, fader: 60, db: '-∞', a: true, b: false },
-      { id: 'hp', name: 'Fones', l: 60, r: 58, fader: 55, db: '-12.0', a: false, b: false }
+      { id: 'master', name: 'Master', origin: 'Tudo junto', l: 72, r: 68, fader: 78, db: '-4.2', a: true, b: true },
+      { id: 'mic1', name: 'Mic Púlpito', origin: 'Padrão', l: 64, r: 64, fader: 70, db: '-6.0', a: true, b: false },
+      { id: 'mic2', name: 'Mic Coral', origin: 'UMC404 · 3', l: 48, r: 52, fader: 62, db: '-9.5', a: true, b: true },
+      { id: 'band', name: 'Mesa banda', origin: 'Scarlett · 1-2', l: 58, r: 55, fader: 66, db: '-7.1', a: true, b: true },
+      { id: 'vid', name: 'Vinheta', origin: 'Mac', l: 0, r: 0, fader: 60, db: '-∞', a: true, b: false },
+      { id: 'hp', name: 'Fones', origin: 'Scarlett · 1-2', l: 60, r: 58, fader: 55, db: '-12.0', a: false, b: false }
     ];
     const channels = chData.map((c) => {
       const muted = !!s.chMuted[c.id];
@@ -489,6 +494,7 @@ class Component extends DCLogic {
         muteFg: muted ? '#FFFFFF' : '#C9CDD4',
         muteLabel: muted ? 'Ativar ' + c.name : 'Silenciar ' + c.name,
         aBg: c.a ? '#1D3A6E' : '#23262E',
+        tip: c.id === 'master' ? 'Master' : 'Editar canal ' + c.name,
         aFg: c.a ? '#DCE8FF' : '#9BA1AC',
         bBg: c.b ? '#1D3A6E' : '#23262E',
         bFg: c.b ? '#DCE8FF' : '#9BA1AC',

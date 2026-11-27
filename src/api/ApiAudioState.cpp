@@ -19,6 +19,8 @@ QJsonArray channelList(const AudioModel &model)
         const AudioChannel &channel = list.at(row);
         channels.append(QJsonObject{
             {QStringLiteral("number"), row + 1},
+            {QStringLiteral("id"), channel.id},
+            {QStringLiteral("device"), channel.device},
             {QStringLiteral("name"), channel.name},
             {QStringLiteral("master"), channel.master},
             {QStringLiteral("volume"), AudioVolume::percentFromDb(channel.volumeDb)},

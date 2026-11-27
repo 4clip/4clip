@@ -264,6 +264,7 @@ void AppController::openProject(const Project &opened)
 {
     Project project = opened;
     m_inputSecrets->fill(project.inputs); // senhas do SRT: do cofre, nunca do preset
+    AudioChannels::assignMissingIds(project.audioChannels); // modelos não trazem id; motor e mixer usam o mesmo
     m_webhookEvents->beginProjectChange(); // abrir é preset.loaded, não input.added/program
     m_projectName = project.name;
     m_projectDescription = project.description;

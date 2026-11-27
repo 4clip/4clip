@@ -2,6 +2,7 @@
 
 #include "Engine.h"
 #include "SequenceCursor.h"
+#include "SimulatedAudioMixer.h"
 #include "SimulatedInputMeters.h"
 #include "SimulatedPerformanceTest.h"
 #include "SimulatedSignals.h"
@@ -67,8 +68,13 @@ public:
     void setNdiRuntime(RuntimeState state) { m_ndiRuntime = state; }
     // Duas fontes fixas e plausíveis na rede, na fila do Qt, enquanto a busca estiver ligada.
     void setNdiDiscovery(bool on) override;
-    void setAudioVolume(int, double) override {}
-    void setAudioMuted(int channel, bool muted) override;
+    void setAudioVolume(AudioChannelId, double) override {}
+    void setAudioMuted(AudioChannelId channel, bool muted) override { m_audio.setMuted(channel, muted); }
+    void addAudioChannel(const AudioChannel &channel) override { m_audio.add(channel); }
+    void removeAudioChannel(AudioChannelId channel) override { m_audio.remove(channel); }
+    QList<AudioInputDevice> audioInputDevices() const override { return SimulatedAudioMixer::devices(); }
+    void startDeviceProbe(const QStringList &devices) override { m_audio.setProbed(devices.mid(0, MaxProbedDevices)); }
+    void stopDeviceProbe() override { m_audio.setProbed({}); }
     // Prévia do "Adicionar input": um quadro desenhado (SimulatedDraftFrame) na miniatura
     // DraftThumbnailKey; as outras miniaturas continuam sem quadro (placeholders do QML).
     void setDraftPreview(const Input &draft) override;
@@ -97,13 +103,6 @@ private:
     void tickStats();
     void tickAudio();
 
-    struct Meter
-    {
-        double left = -60.0;
-        double right = -60.0;
-        bool muted = false;
-    };
-
     QTimer m_transitionTimer;
     QTimer m_statsTimer;
     QTimer m_audioTimer;
@@ -115,7 +114,7 @@ private:
     bool m_recording = false;
     bool m_ndiDiscovery = false;
     RuntimeState m_ndiRuntime = RuntimeState::Ready;
-    QList<Meter> m_meters;
+    SimulatedAudioMixer m_audio;
     QHash<InputId, SequenceCursor> m_sequences;
     SimulatedPerformanceTest *m_performanceTest = new SimulatedPerformanceTest(this);
     SimulatedSignals *m_signals = new SimulatedSignals(this);

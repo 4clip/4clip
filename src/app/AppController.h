@@ -18,6 +18,10 @@ namespace fourclip {
 
 class ApiController;
 class AppPreferencesController;
+class AudioChannelChecks;
+class AudioChannelsController;
+class AudioInputProbe;
+class AudioInputWatch;
 class AudioModel;
 class AudioRouting;
 class AudioSettingsController;
@@ -145,6 +149,9 @@ class AppController : public QObject
     Q_MOC_INCLUDE("AudioModel.h")
     Q_MOC_INCLUDE("UpdateController.h")
     Q_MOC_INCLUDE("AudioRouting.h")
+    Q_MOC_INCLUDE("AudioChannelChecks.h")
+    Q_MOC_INCLUDE("AudioChannelsController.h")
+    Q_MOC_INCLUDE("AudioInputProbe.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
     Q_MOC_INCLUDE("BusOutputUse.h")
     Q_MOC_INCLUDE("HeadphonesSolo.h")
@@ -235,6 +242,10 @@ Q_MOC_INCLUDE("FileDropController.h")
     Q_PROPERTY(fourclip::RecordingController *recording READ recording CONSTANT)
     Q_PROPERTY(fourclip::AudioSettingsController *audioSettings READ audioSettings CONSTANT)
     Q_PROPERTY(fourclip::AudioRouting *audioRouting READ audioRouting CONSTANT)
+    // Criar, editar e remover canais do mixer; escuta de aparelhos e avisos do popover do canal.
+    Q_PROPERTY(fourclip::AudioChannelsController *audioChannels READ audioChannels CONSTANT)
+    Q_PROPERTY(fourclip::AudioInputProbe *audioInputs READ audioInputs CONSTANT)
+    Q_PROPERTY(fourclip::AudioChannelChecks *audioChannelChecks READ audioChannelChecks CONSTANT)
     // Quais destinos de transmissão e a gravação usam cada bus (Configurações › Áudio).
     Q_PROPERTY(fourclip::BusOutputUse *busOutputUse READ busOutputUse CONSTANT)
     Q_PROPERTY(fourclip::HeadphonesSolo *headphonesSolo READ headphonesSolo CONSTANT)
@@ -338,6 +349,9 @@ public:
     RecordingController *recording() const { return m_recording; }
     AudioSettingsController *audioSettings() const { return m_audioSettings; }
     AudioRouting *audioRouting() const { return m_audioRouting; }
+    AudioChannelsController *audioChannels() const { return m_audioChannels; }
+    AudioInputProbe *audioInputs() const { return m_audioInputs; }
+    AudioChannelChecks *audioChannelChecks() const { return m_audioChannelChecks; }
     BusOutputUse *busOutputUse() const { return m_busOutputUse; }
     HeadphonesSolo *headphonesSolo() const { return m_headphonesSolo; }
     SampleRateController *sampleRate() const { return m_sampleRate; }
@@ -411,6 +425,7 @@ private:
     void createPerformanceTest(Engine *engine);
     void createMidi();
     void createAudio(Engine *engine);
+    void createAudioChannels(Engine *engine);
     void createPresetMedia(Engine *engine);
     void createInputSources(Engine *engine);
     void createOnboarding();
@@ -491,6 +506,10 @@ private:
     WebhookEventSource *m_webhookEvents = nullptr;
     WebhookController *m_webhooks = nullptr;
     AudioRouting *m_audioRouting = nullptr;
+    AudioInputWatch *m_audioInputWatch = nullptr;
+    AudioChannelsController *m_audioChannels = nullptr;
+    AudioInputProbe *m_audioInputs = nullptr;
+    AudioChannelChecks *m_audioChannelChecks = nullptr;
     BusOutputUse *m_busOutputUse = nullptr;
     HeadphonesSolo *m_headphonesSolo = nullptr;
     InputMeterFeed *m_inputMeters = nullptr; // níveis por input, para o multiview e quem vier

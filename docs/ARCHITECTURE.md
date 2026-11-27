@@ -49,6 +49,13 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │     AudioDeviceWatch)         ou ficam caladas; padrões de novos inputs (mudo das câmeras;
    │                               "segue vídeo" só guardado), lidos pelo InputsController
    ├─ AudioRouting                 envio dos canais do mixer ao Master e aos buses ativos; uso dos buses
+   ├─ AudioChannelsController      criar, editar (nome, aparelho) e remover canais do mixer; Desfazer;
+   │    (AudioChannelNames)        limite de 16; canal novo entra mudo com algo no ar
+   ├─ AudioInputWatch              aparelho de cada canal: presente, desconectado (aviso), não
+   │    (MicrophoneAccess)         encontrado (preset de outro computador), sem permissão
+   ├─ AudioInputProbe              escuta dos aparelhos enquanto o popover do canal está aberto
+   │    (AudioInputListModel)      (medidor, "Com som agora", reordena uma vez depois de 3 s)
+   ├─ AudioChannelChecks           avisos que não bloqueiam: já usado, som duplicado, microfonia
    ├─ BusOutputUse                 quais destinos e a gravação escolheram cada bus; trava desligar
    │                               um bus que leva o som de uma saída no ar
    ├─ SampleRateController         taxa de amostragem (deste computador; vale ao reabrir)
@@ -697,6 +704,28 @@ referência só muda os medidores do mixer.
   a faixa do Master recusam envio. Conta os canais e os fones de cada bus (coluna Uso).
   Na libobs: `obs_source_set_audio_mixers` em cada fonte de canal (`ObsAudioMixer::setMixes`). As
   cenas dos inputs têm só o Master (`ObsInputScenes`): o som dos inputs nunca vai aos buses.
+- **Canais do mixer** (`AudioChannelsController`, `App.audioChannels`): cada canal tem um id
+  estável (`AudioChannel::id`, `AudioChannelId`), e motor, roteamento, medidores e API falam por
+  ele, nunca pelo índice da faixa (que muda quando um canal sai). Preset antigo sem `"id"`: o
+  `ProjectSerializer` dá um a cada canal na ordem das faixas (id repetido também ganha um novo).
+  Criar, trocar o aparelho e remover vão ao motor por `Engine::addAudioChannel`,
+  `updateAudioChannel` e `removeAudioChannel`; renomear não refaz a fonte. Limite de
+  `MaxAudioChannels` (16) mais o Master. Com algo no ar (`OnAirWatch`), o canal novo entra mudo.
+  Remover guarda o canal para o "Desfazer" (8 s no cabeçalho do mixer), que o devolve na mesma
+  posição, com o mesmo id, aparelho, volume, mudo e envio. Na libobs (`ObsAudioMixer`), cada canal
+  ocupa um canal de saída livre a partir do 10; a lista de faixas é lida também na thread de
+  áudio (medidor do Master) e muda sob uma trava.
+- **Aparelho de cada canal** (`AudioInputWatch`, a cada 3 s): `Engine::audioInputDevices` (na
+  libobs, a lista do `coreaudio`/`wasapi`/`pulse`, com o número de entradas e o padrão vindos do
+  Qt Multimedia). Aparelho que estava e sumiu: "Desconectado" e um aviso na faixa de avisos;
+  ausente desde a abertura do preset: "Não encontrado". O canal nunca passa sozinho para outro
+  aparelho; quando o dele volta, só a fonte é refeita (`updateAudioChannel`). Sem permissão do
+  microfone (`MicrophoneAccess`, `QMicrophonePermission`): "Sem permissão".
+- **Escuta de aparelhos** (`AudioInputProbe`, `Engine::startDeviceProbe`/`stopDeviceProbe`): só
+  enquanto o popover do canal está aberto. Na libobs (`ObsDeviceProbe`), uma fonte de captura por
+  aparelho (até 6) nos canais de saída 40+, com `obs_source_set_audio_mixers(0)` e sem
+  monitoramento: o som é medido e não vai a nenhuma mixagem. "Quais entradas" (3-4, mono) fica
+  para a etapa do filtro de mapa de canais: as fontes de captura da libobs não escolhem canal.
 - **Saídas** (`AudioSettings::outputRoutes`): cada bus ativo com saída física e os fones (Master
   ou bus ativo) viram uma rota {mixagem, dispositivo}, mandada por `Engine::setAudioOutputs`. No
   motor, `AudioMixOutputs` (src/engine) tem por rota um `AudioRing`, uma captura (`AudioTap`) e

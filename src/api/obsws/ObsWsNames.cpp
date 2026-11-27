@@ -64,7 +64,8 @@ ObsWsNames ObsWsNames::audioInputs(const AudioModel *audio)
     const QList<AudioChannel> channels = audio ? audio->channels() : QList<AudioChannel>();
     for (qsizetype row = 0; row < channels.size(); ++row) {
         names.append(channels.at(row).name);
-        keys.append(QStringLiteral("audio:%1").arg(row));
+        // Pelo id do canal: o uuid não muda quando outro canal sai do mixer.
+        keys.append(QStringLiteral("audio:%1").arg(channels.at(row).id));
     }
     return {names, keys};
 }

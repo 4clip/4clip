@@ -254,8 +254,8 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
     ],
     "audio": {
       "channels": [
-        {"number": 1, "name": "Master", "master": true, "volume": 62, "volumeDb": -4.2, "muted": false, "buses": []},
-        {"number": 2, "name": "Mic Púlpito", "master": false, "volume": 50, "volumeDb": -6, "muted": false, "buses": ["M", "A"]}
+        {"number": 1, "id": 0, "device": "", "name": "Master", "master": true, "volume": 62, "volumeDb": -4.2, "muted": false, "buses": []},
+        {"number": 2, "id": 1, "device": "default", "name": "Mic Púlpito", "master": false, "volume": 50, "volumeDb": -6, "muted": false, "buses": ["M", "A"]}
       ],
       "buses": [
         {"bus": "A", "name": "Retorno do palco", "active": true},
@@ -327,6 +327,9 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
   escala do vMix (0–100; 100 = 0 dB; acima de 0 dB continua 100) e `volumeDb` o valor exato do
   fader. `buses` do canal são as marcas de envio (`M` = Master): um bus desligado pode estar
   marcado e só vale quando for ativado. O Master não tem envio. Os medidores não aparecem.
+  `id` é o id estável do canal: não muda quando outro canal é removido do mixer (o `number`
+  muda, porque segue a posição). `device` é o aparelho de entrada (`default` = a entrada
+  escolhida no sistema; vazio no Master).
 - `multiCorder`: o MultiCorder (um arquivo por input) está gravando. `replay`: o replay está
   guardando os últimos segundos do program (dá para usar `SaveReplay`).
 - `transitions`: os 4 botões de transição do painel (Configurações › Transições), na ordem.

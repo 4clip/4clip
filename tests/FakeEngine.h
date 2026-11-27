@@ -189,6 +189,12 @@ public:
     void setAudioVolume(int channel, double db) override { volumeCalls.append({channel, db}); }
     void setAudioMuted(int channel, bool muted) override { muteCalls.append({channel, muted}); }
     QList<DeviceInfo> audioOutputDevices() const override { return outputDevices; }
+    void addAudioChannel(const AudioChannel &channel) override { addedChannels.append(channel); }
+    void updateAudioChannel(const AudioChannel &channel) override { updatedChannels.append(channel); }
+    void removeAudioChannel(AudioChannelId channel) override { removedChannels.append(channel); }
+    QList<AudioInputDevice> audioInputDevices() const override { return inputDevices; }
+    void startDeviceProbe(const QStringList &devices) override { probeCalls.append(devices); }
+    void stopDeviceProbe() override { ++probeStops; }
     void setAudioSettings(const AudioSettings &settings) override { audioSettingsCalls.append(settings); }
     void reapplyAudioDevices(const QStringList &devices) override
     {
@@ -321,6 +327,14 @@ public:
     QList<AudioOutputRoute> silentOutputs; // saídas caladas; reapply as recria
     QStringList refusingDevices;           // nestes, recriar não adianta (continuam caladas)
     QList<QPair<int, int>> mixesCalls; // {canal, AudioMixes::Mask}
+    QList<AudioChannel> addedChannels;    // addAudioChannel
+    QList<AudioChannel> updatedChannels;  // updateAudioChannel
+    QList<AudioChannelId> removedChannels; // removeAudioChannel
+    QList<AudioInputDevice> inputDevices{
+        {QStringLiteral("mac-mic"), QStringLiteral("Microfone do MacBook Pro"), 1, true, true},
+        {QStringLiteral("scarlett"), QStringLiteral("Scarlett 2i2 USB"), 2, false, false}};
+    QList<QStringList> probeCalls; // cada startDeviceProbe
+    int probeStops = 0;
     QList<QList<AudioOutputRoute>> outputsCalls;
     QList<QPair<AudioOutputRoute, InputId>> soloCalls; // setAudioSolo
     int sampleRate = DefaultAudioSampleRate;

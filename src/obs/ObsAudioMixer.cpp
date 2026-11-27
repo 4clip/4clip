@@ -16,6 +16,7 @@ namespace {
 // Canais de saída da libobs a partir dos quais ficam as fontes de áudio
 // (0–5 são usados pelo program, overlays e FTB).
 constexpr uint32_t FirstAudioOutputChannel = 10;
+constexpr uint32_t AudioOutputChannelEnd = FirstAudioOutputChannel + MaxAudioChannels;
 constexpr float SilenceDb = -60.0f;
 constexpr int64_t NanosecondsPerMs = 1000000;
 
@@ -42,43 +43,85 @@ QStringList ObsAudioMixer::load(const QList<AudioChannel> &channels, const Audio
     m_settings = settings;
     applyMonitorDevice();
     QStringList missing;
-    uint32_t outputChannel = FirstAudioOutputChannel;
-
-    for (int index = 0; index < channels.size(); ++index) {
-        const AudioChannel &channel = channels.at(index);
+    for (const AudioChannel &channel : channels) {
         if (channel.master) {
-            m_masterIndex = index;
+            m_masterId = channel.id;
             m_masterDb = channel.volumeDb;
             m_masterMuted = channel.muted;
-            continue;
-        }
-        if (channel.device.isEmpty())
-            continue;
-
-        std::unique_ptr<Strip> strip = createStrip(index, channel, outputChannel++);
-        if (strip)
-            m_strips.push_back(std::move(strip));
-        else
+        } else if (!add(channel)) {
             missing.append(channel.name);
+        }
     }
     applyAll();
     return missing;
 }
 
-void ObsAudioMixer::clear()
+bool ObsAudioMixer::add(const AudioChannel &channel)
 {
-    for (const std::unique_ptr<Strip> &strip : m_strips) {
-        obs_volmeter_remove_callback(strip->meter, onMeter, strip.get());
-        obs_volmeter_detach_source(strip->meter);
-        obs_set_output_source(strip->outputChannel, nullptr);
+    if (channel.master || channel.device.isEmpty() || strip(channel.id))
+        return true;
+    const uint32_t outputChannel = freeOutputChannel();
+    if (outputChannel >= AudioOutputChannelEnd) {
+        qCWarning(lcEngine) << "Sem canal de saída livre para" << channel.name;
+        return false;
     }
-    m_strips.clear();
-    m_masterIndex = -1;
+    std::unique_ptr<Strip> created = createStrip(channel, outputChannel);
+    if (!created)
+        return false;
+    apply(*created);
+    const std::lock_guard lock(m_stripsLock);
+    m_strips.push_back(std::move(created));
+    return true;
 }
 
-void ObsAudioMixer::setVolume(int channel, double db)
+bool ObsAudioMixer::update(const AudioChannel &channel)
 {
-    if (channel == m_masterIndex) {
+    remove(channel.id);
+    return add(channel);
+}
+
+void ObsAudioMixer::remove(AudioChannelId channel)
+{
+    const auto found = std::find_if(m_strips.begin(), m_strips.end(),
+                                    [channel](const std::unique_ptr<Strip> &each) { return each->id == channel; });
+    if (found == m_strips.end())
+        return;
+    release(**found);
+    const std::lock_guard lock(m_stripsLock);
+    m_strips.erase(found);
+}
+
+uint32_t ObsAudioMixer::freeOutputChannel() const
+{
+    for (uint32_t candidate = FirstAudioOutputChannel; candidate < AudioOutputChannelEnd; ++candidate) {
+        const bool taken = std::any_of(m_strips.cbegin(), m_strips.cend(), [candidate](const std::unique_ptr<Strip> &s) {
+            return s->outputChannel == candidate;
+        });
+        if (!taken)
+            return candidate;
+    }
+    return AudioOutputChannelEnd;
+}
+
+void ObsAudioMixer::release(Strip &strip)
+{
+    obs_volmeter_remove_callback(strip.meter, onMeter, &strip);
+    obs_volmeter_detach_source(strip.meter);
+    obs_set_output_source(strip.outputChannel, nullptr);
+}
+
+void ObsAudioMixer::clear()
+{
+    for (const std::unique_ptr<Strip> &strip : m_strips)
+        release(*strip);
+    const std::lock_guard lock(m_stripsLock);
+    m_strips.clear();
+    m_masterId = NoAudioChannel;
+}
+
+void ObsAudioMixer::setVolume(AudioChannelId channel, double db)
+{
+    if (channel == m_masterId) {
         m_masterDb = db;
         applyAll();
     } else if (Strip *found = strip(channel)) {
@@ -87,9 +130,9 @@ void ObsAudioMixer::setVolume(int channel, double db)
     }
 }
 
-void ObsAudioMixer::setMuted(int channel, bool muted)
+void ObsAudioMixer::setMuted(AudioChannelId channel, bool muted)
 {
-    if (channel == m_masterIndex) {
+    if (channel == m_masterId) {
         m_masterMuted = muted;
         applyAll();
     } else if (Strip *found = strip(channel)) {
@@ -98,7 +141,7 @@ void ObsAudioMixer::setMuted(int channel, bool muted)
     }
 }
 
-void ObsAudioMixer::setMixes(int channel, uint32_t mixes)
+void ObsAudioMixer::setMixes(AudioChannelId channel, uint32_t mixes)
 {
     if (Strip *found = strip(channel)) {
         found->mixes = mixes;
@@ -106,10 +149,10 @@ void ObsAudioMixer::setMixes(int channel, uint32_t mixes)
     }
 }
 
-ObsAudioMixer::Strip *ObsAudioMixer::strip(int channel) const
+ObsAudioMixer::Strip *ObsAudioMixer::strip(AudioChannelId channel) const
 {
     const auto found = std::find_if(m_strips.cbegin(), m_strips.cend(),
-                                    [channel](const std::unique_ptr<Strip> &each) { return each->index == channel; });
+                                    [channel](const std::unique_ptr<Strip> &each) { return each->id == channel; });
     return found != m_strips.cend() ? found->get() : nullptr;
 }
 
@@ -178,28 +221,28 @@ void ObsAudioMixer::onMeter(void *data, const float[], const float peak[], const
 
 void ObsAudioMixer::report(const Strip &strip) const
 {
-    m_onLevels(strip.index, strip.leftDb.load(), strip.rightDb.load());
+    m_onLevels(strip.id, strip.leftDb.load(), strip.rightDb.load());
 }
 
 void ObsAudioMixer::reportMaster() const
 {
-    if (m_masterIndex < 0)
+    if (m_masterId == NoAudioChannel)
         return;
     float left = SilenceDb;
     float right = SilenceDb;
     // Só o que vai mesmo ao Master: canal com o bit do Master e sem mudo. O medidor da libobs
     // mede a fonte antes do mudo e do roteamento.
+    const std::lock_guard lock(m_stripsLock);
     for (const std::unique_ptr<Strip> &strip : m_strips) {
         if (m_masterMuted.load() || strip->muted.load() || !(strip->mixes.load() & AudioMixes::bit(AudioMixes::Master)))
             continue;
         left = std::max(left, strip->leftDb.load());
         right = std::max(right, strip->rightDb.load());
     }
-    m_onLevels(m_masterIndex, left, right);
+    m_onLevels(m_masterId, left, right);
 }
 
-std::unique_ptr<ObsAudioMixer::Strip> ObsAudioMixer::createStrip(int index, const AudioChannel &channel,
-                                                                 uint32_t outputChannel)
+std::unique_ptr<ObsAudioMixer::Strip> ObsAudioMixer::createStrip(const AudioChannel &channel, uint32_t outputChannel)
 {
     OBSDataAutoRelease settings = obs_data_create();
     obs_data_set_string(settings, "device_id", channel.device.toUtf8().constData());
@@ -212,7 +255,7 @@ std::unique_ptr<ObsAudioMixer::Strip> ObsAudioMixer::createStrip(int index, cons
 
     auto strip = std::make_unique<Strip>();
     strip->owner = this;
-    strip->index = index;
+    strip->id = channel.id;
     strip->outputChannel = outputChannel;
     strip->volumeDb = channel.volumeDb;
     strip->muted = channel.muted;

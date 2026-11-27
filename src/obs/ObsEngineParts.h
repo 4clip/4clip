@@ -7,6 +7,7 @@
 #include "NdiDiscovery.h"
 #include "NdiRuntime.h"
 #include "ObsAudioMixer.h"
+#include "ObsDeviceProbe.h"
 #include "ObsDisplays.h"
 #include "ObsDraftPreview.h"
 #include "ObsEngine.h"
@@ -73,6 +74,7 @@ struct ObsEngine::Parts
     ObsShownInputs shown; // segura cenas de `scenes`: sai antes delas
     std::unique_ptr<ObsThumbnails> thumbnails;
     std::unique_ptr<ObsAudioMixer> audio;
+    ObsDeviceProbe probe; // escuta de aparelhos, fora das mixagens
     std::unique_ptr<AudioMixOutputs> audioOutputs; // buses e fones em dispositivos (raw callbacks)
     ObsProgramEncoders encoders; // gravação, replay e MultiCorder seguram referências
     std::unique_ptr<ObsRecorder> recorder;

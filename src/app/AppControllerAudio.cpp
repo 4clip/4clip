@@ -1,5 +1,9 @@
 #include "AppController.h"
 
+#include "AudioChannelChecks.h"
+#include "AudioChannelsController.h"
+#include "AudioInputProbe.h"
+#include "AudioInputWatch.h"
 #include "AudioModel.h"
 #include "AudioRouting.h"
 #include "AudioSettingsController.h"
@@ -8,6 +12,8 @@
 #include "HeadphonesSolo.h"
 #include "InputMeterFeed.h"
 #include "MultiviewMeters.h"
+#include "OnAirWatch.h"
+#include "QtMicrophoneAccess.h"
 #include "RecordingController.h"
 #include "SampleRateController.h"
 #include "StreamingController.h"
@@ -35,6 +41,22 @@ void AppController::createAudio(Engine *engine)
     // Medidores por input (multiview); m_multiview já existe desde createExternalOutputs.
     m_inputMeters = new InputMeterFeed(engine, m_inputs, this);
     new MultiviewMeters({m_multiview, m_switcher, m_inputMeters, m_audio}, this);
+    createAudioChannels(engine);
+}
+
+// Canais do mixer criados pelo operador: aparelho de cada canal (desconectado, não encontrado),
+// a escuta do popover e as regras de criar, editar e remover.
+void AppController::createAudioChannels(Engine *engine)
+{
+    auto *access = new QtMicrophoneAccess(this);
+    m_audioInputWatch = new AudioInputWatch(engine, m_audio, access, this);
+    m_audioChannels = new AudioChannelsController(engine, m_audio, m_audioInputWatch, this);
+    m_audioInputs = new AudioInputProbe(engine, m_audioInputWatch, access, this);
+    m_audioChannelChecks = new AudioChannelChecks({engine, m_audio, m_audioInputWatch, m_audioSettings}, this);
+    m_audioChannels->setOnAir(m_onAir->onAir());
+    connect(m_onAir, &OnAirWatch::onAirChanged, m_audioChannels, &AudioChannelsController::setOnAir);
+    connect(m_audioInputWatch, &AudioInputWatch::noticeRaised, this, &AppController::showNotice);
+    connect(m_audioChannels, &AudioChannelsController::noticeRaised, this, &AppController::showNotice);
 }
 
 } // namespace fourclip

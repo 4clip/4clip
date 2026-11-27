@@ -1,5 +1,6 @@
 #pragma once
 
+#include "AudioInputDevice.h"
 #include "BrowserSource.h"
 #include "Input.h"
 #include "InputSignal.h"
@@ -417,8 +418,26 @@ public:
     virtual void setStreaming(bool on) = 0;
     virtual void setStreamTargets(const QList<StreamTarget> &targets) { Q_UNUSED(targets) }
 
-    virtual void setAudioVolume(int channel, double db) = 0;
-    virtual void setAudioMuted(int channel, bool muted) = 0;
+    // Canais do mixer, pelo id (AudioChannel::id), nunca pelo índice da faixa.
+    virtual void setAudioVolume(AudioChannelId channel, double db) = 0;
+    virtual void setAudioMuted(AudioChannelId channel, bool muted) = 0;
+    // Canal novo depois de loadProject, já com volume, mudo e roteamento (`mixes` já é o que
+    // vale: o AudioRouting manda de novo se mudar). Id que já existe é ignorado.
+    virtual void addAudioChannel(const AudioChannel &channel) { Q_UNUSED(channel) }
+    // Nome ou aparelho mudou: o motor refaz a fonte do canal (o som dele corta por um instante).
+    // Também serve para recriar a fonte de um aparelho que voltou. Id desconhecido é ignorado.
+    virtual void updateAudioChannel(const AudioChannel &channel) { Q_UNUSED(channel) }
+    // Tira o canal das mixagens e solta a fonte. Id desconhecido é ignorado.
+    virtual void removeAudioChannel(AudioChannelId channel) { Q_UNUSED(channel) }
+    // Aparelhos de entrada de som do computador agora (o sistema não avisa quando um sai).
+    virtual QList<AudioInputDevice> audioInputDevices() const { return {}; }
+    // Escuta de aparelhos fora de qualquer mixagem, para o operador achar o aparelho certo
+    // falando nele: nada do que é escutado vai para o Master, os buses ou o monitoramento.
+    // Emite deviceProbeLevels cerca de 10 vezes por segundo. Um pedido novo troca a lista;
+    // stopDeviceProbe solta todas as fontes. No máximo MaxProbedDevices aparelhos.
+    static constexpr int MaxProbedDevices = 6;
+    virtual void startDeviceProbe(const QStringList &devices) { Q_UNUSED(devices) }
+    virtual void stopDeviceProbe() {}
 
     // MultiCorder: um arquivo por input, todos começando juntos. O estado real chega por
     // isoRecordingStateChanged (true quando ao menos um arquivo começou; false quando todos
@@ -484,7 +503,7 @@ public:
     // Roteamento de um canal do mixer (AudioMixes: bit 0 = Master, bits 1–5 = buses A–E).
     // loadProject usa o `mixes` de cada canal; quem decide o que vale (só buses ativos) é o
     // AudioRouting. O som dos inputs (vídeo, câmera) vai sempre só para o Master.
-    virtual void setAudioMixes(int channel, AudioMixes::Mask mixes)
+    virtual void setAudioMixes(AudioChannelId channel, AudioMixes::Mask mixes)
     {
         Q_UNUSED(channel)
         Q_UNUSED(mixes)
@@ -600,7 +619,9 @@ signals:
     void streamingStateChanged(bool active);
     // fps, tempo de render e CPU medidos; GPU < 0 quando o motor não sabe medir.
     void statsUpdated(double fps, double renderMs, double cpuPercent, double gpuPercent);
-    void audioLevels(int channel, double leftDb, double rightDb);
+    void audioLevels(int channel, double leftDb, double rightDb); // channel: AudioChannelId
+    // Pico de cada aparelho escutado em startDeviceProbe.
+    void deviceProbeLevels(const QList<fourclip::AudioDeviceLevel> &levels);
     // Um lote com o nível de cada input pedido em setMeteredInputs, cerca de 20 vezes por
     // segundo enquanto houver pedido (thread do Qt).
     void inputAudioLevels(const QList<fourclip::InputAudioLevel> &levels);

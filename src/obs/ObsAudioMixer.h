@@ -10,18 +10,19 @@
 #include <atomic>
 #include <functional>
 #include <memory>
+#include <mutex>
 #include <vector>
 
 namespace fourclip {
 
 // Canais do mixer na libobs: cada canal com dispositivo vira uma fonte de captura de
-// áudio com medidor. O Master não tem fonte: o volume e o mudo dele são aplicados em
-// todos os canais, e o medidor dele mostra o canal mais alto.
+// áudio com medidor, achada pelo id do canal. O Master não tem fonte: o volume e o mudo dele
+// são aplicados em todos os canais, e o medidor dele mostra o canal mais alto.
 class ObsAudioMixer
 {
 public:
     // Níveis de um canal, em dBFS. Atenção: chega na thread de áudio da libobs.
-    using LevelsCallback = std::function<void(int channel, double leftDb, double rightDb)>;
+    using LevelsCallback = std::function<void(AudioChannelId channel, double leftDb, double rightDb)>;
 
     explicit ObsAudioMixer(LevelsCallback onLevels);
     ~ObsAudioMixer();
@@ -33,10 +34,16 @@ public:
     QStringList load(const QList<AudioChannel> &channels, const AudioSettings &settings);
     void clear();
 
-    void setVolume(int channel, double db);
-    void setMuted(int channel, bool muted);
+    // Canal novo, ou o mesmo canal refeito (nome ou aparelho mudou). Devolve false se a fonte
+    // não pôde ser criada.
+    bool add(const AudioChannel &channel);
+    bool update(const AudioChannel &channel);
+    void remove(AudioChannelId channel);
+
+    void setVolume(AudioChannelId channel, double db);
+    void setMuted(AudioChannelId channel, bool muted);
     // Mixagens do canal (AudioMixes: bit 0 = Master, 1–5 = buses A–E): obs_source_set_audio_mixers.
-    void setMixes(int channel, uint32_t mixes);
+    void setMixes(AudioChannelId channel, uint32_t mixes);
     // Monitoramento, atraso e mono valem para todos os canais com fonte.
     // Uma saída de monitoramento que o computador não tem fica guardada, mas desligada.
     void setSettings(const AudioSettings &settings);
@@ -51,7 +58,7 @@ private:
     struct Strip
     {
         ObsAudioMixer *owner = nullptr;
-        int index = 0;
+        AudioChannelId id = NoAudioChannel;
         uint32_t outputChannel = 0;
         double volumeDb = 0.0;
         // Lidos também na thread de áudio (medidor do Master).
@@ -64,10 +71,12 @@ private:
     };
 
     static void onMeter(void *data, const float magnitude[], const float peak[], const float inputPeak[]);
-    Strip *strip(int channel) const;
+    Strip *strip(AudioChannelId channel) const;
+    uint32_t freeOutputChannel() const;
+    static void release(Strip &strip);
     void report(const Strip &strip) const;
     void reportMaster() const;
-    std::unique_ptr<Strip> createStrip(int index, const AudioChannel &channel, uint32_t outputChannel);
+    std::unique_ptr<Strip> createStrip(const AudioChannel &channel, uint32_t outputChannel);
     void apply(Strip &strip) const;
     void applyAll();
     void applyMonitorDevice();
@@ -75,7 +84,10 @@ private:
 
     LevelsCallback m_onLevels;
     std::vector<std::unique_ptr<Strip>> m_strips; // só canais com fonte
-    int m_masterIndex = -1;
+    // A lista muda na thread do Qt (canal novo ou removido) e é lida na de áudio (medidor do
+    // Master). Nunca segurado ao soltar um medidor: a libobs chama onMeter com a trava dela.
+    mutable std::mutex m_stripsLock;
+    AudioChannelId m_masterId = NoAudioChannel;
     double m_masterDb = 0.0;
     AudioSettings m_settings;
     bool m_monitoring = false; // a saída escolhida existe e a libobs aceitou

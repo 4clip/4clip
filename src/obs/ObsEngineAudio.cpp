@@ -3,6 +3,7 @@
 // fones" com ObsInputAudioTap) e medidores por input (ObsInputMeters). Fora de ObsEngine.cpp
 // para não crescer o motor.
 #include "ObsAudioTap.h"
+#include "ObsDeviceGate.h"
 #include "ObsEncoders.h"
 #include "ObsEngineParts.h"
 #include "ObsInputAudioTap.h"
@@ -12,12 +13,21 @@ namespace fourclip {
 namespace {
 
 constexpr int MeterIntervalMs = 50; // como os canais do mixer: ~20 lotes por segundo
+constexpr int ProbeIntervalMs = 100; // escuta de aparelhos: ~10 leituras por segundo
+
+// FOURCLIP_NO_DEVICES (testes e capturas): canal sem aparelho, como no loadProject.
+AudioChannel gated(AudioChannel channel)
+{
+    if (ObsDeviceGate::devicesDisabled())
+        channel.device.clear();
+    return channel;
+}
 
 } // namespace
 
 void ObsEngine::createAudio(const AudioSinkFactory &sinks)
 {
-    m_obs->audio = std::make_unique<ObsAudioMixer>([this](int channel, double left, double right) {
+    m_obs->audio = std::make_unique<ObsAudioMixer>([this](AudioChannelId channel, double left, double right) {
         QMetaObject::invokeMethod(
             this, [this, channel, left, right] { emit audioLevels(channel, left, right); }, Qt::QueuedConnection);
     });
@@ -35,6 +45,8 @@ void ObsEngine::createAudio(const AudioSinkFactory &sinks)
         });
     m_meterTimer.setInterval(MeterIntervalMs);
     connect(&m_meterTimer, &QTimer::timeout, this, &ObsEngine::publishInputLevels);
+    m_probeTimer.setInterval(ProbeIntervalMs);
+    connect(&m_probeTimer, &QTimer::timeout, this, &ObsEngine::publishProbeLevels);
 }
 
 void ObsEngine::setMeteredInputs(const QList<InputId> &inputs)
@@ -51,19 +63,60 @@ void ObsEngine::publishInputLevels()
     emit inputAudioLevels(m_obs->meters.poll([this](InputId input) { return m_obs->scenes.meteredSources(input); }));
 }
 
-void ObsEngine::setAudioVolume(int channel, double db)
+void ObsEngine::setAudioVolume(AudioChannelId channel, double db)
 {
     m_obs->audio->setVolume(channel, db);
 }
 
-void ObsEngine::setAudioMuted(int channel, bool muted)
+void ObsEngine::setAudioMuted(AudioChannelId channel, bool muted)
 {
     m_obs->audio->setMuted(channel, muted);
 }
 
-void ObsEngine::setAudioMixes(int channel, AudioMixes::Mask mixes)
+void ObsEngine::setAudioMixes(AudioChannelId channel, AudioMixes::Mask mixes)
 {
     m_obs->audio->setMixes(channel, mixes);
+}
+
+void ObsEngine::addAudioChannel(const AudioChannel &channel)
+{
+    if (!m_obs->audio->add(gated(channel)))
+        emit errorOccurred(tr("Sem dispositivo de áudio para: %1.").arg(channel.name));
+}
+
+void ObsEngine::updateAudioChannel(const AudioChannel &channel)
+{
+    if (!m_obs->audio->update(gated(channel)))
+        emit errorOccurred(tr("Sem dispositivo de áudio para: %1.").arg(channel.name));
+}
+
+void ObsEngine::removeAudioChannel(AudioChannelId channel)
+{
+    m_obs->audio->remove(channel);
+}
+
+QList<AudioInputDevice> ObsEngine::audioInputDevices() const
+{
+    return ObsDeviceGate::devicesDisabled() ? QList<AudioInputDevice>() : ObsDeviceProbe::devices();
+}
+
+void ObsEngine::startDeviceProbe(const QStringList &devices)
+{
+    if (ObsDeviceGate::devicesDisabled())
+        return;
+    m_obs->probe.start(devices);
+    m_probeTimer.start();
+}
+
+void ObsEngine::stopDeviceProbe()
+{
+    m_probeTimer.stop();
+    m_obs->probe.stop();
+}
+
+void ObsEngine::publishProbeLevels()
+{
+    emit deviceProbeLevels(m_obs->probe.poll());
 }
 
 QList<DeviceInfo> ObsEngine::audioOutputDevices() const

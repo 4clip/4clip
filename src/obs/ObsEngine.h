@@ -94,9 +94,15 @@ public:
     void startPerformanceTest(const PerformanceTestRequest &request) override;
     void cancelPerformanceTest() override;
     // Áudio: ligado em ObsEngineAudio.cpp.
-    void setAudioVolume(int channel, double db) override;
-    void setAudioMuted(int channel, bool muted) override;
-    void setAudioMixes(int channel, AudioMixes::Mask mixes) override;
+    void setAudioVolume(AudioChannelId channel, double db) override;
+    void setAudioMuted(AudioChannelId channel, bool muted) override;
+    void setAudioMixes(AudioChannelId channel, AudioMixes::Mask mixes) override;
+    void addAudioChannel(const AudioChannel &channel) override;
+    void updateAudioChannel(const AudioChannel &channel) override;
+    void removeAudioChannel(AudioChannelId channel) override;
+    QList<AudioInputDevice> audioInputDevices() const override;
+    void startDeviceProbe(const QStringList &devices) override;
+    void stopDeviceProbe() override;
     QList<DeviceInfo> audioOutputDevices() const override;
     void setAudioSettings(const AudioSettings &settings) override;
     void setAudioOutputs(const QList<AudioOutputRoute> &routes) override;
@@ -181,6 +187,7 @@ private:
     void publishSignals();
     void publishThumbnails();
     void publishInputLevels();
+    void publishProbeLevels();
 
     std::unique_ptr<Parts> m_obs;
     // Criado no primeiro teste. Depois de m_obs: sai antes do obs_shutdown. O deleter vem de
@@ -199,6 +206,7 @@ private:
     QTimer m_mediaTimer;
     QTimer m_thumbnailTimer;
     QTimer m_meterTimer; // medidores por input, só com pedido
+    QTimer m_probeTimer; // escuta de aparelhos (Novo canal de áudio), só enquanto ligada
     QVariantAnimation m_blackFade;
 };
 

@@ -30,6 +30,19 @@ QVariant AudioModel::data(const QModelIndex &index, int role) const
     case MutedRole: return strip.channel.muted;
     case MixesRole: return int(strip.channel.mixes);
     case MasterRole: return strip.channel.master;
+    case ChannelIdRole: return strip.channel.id;
+    default: return sourceData(strip, role);
+    }
+}
+
+QVariant AudioModel::sourceData(const Strip &strip, int role) const
+{
+    switch (role) {
+    case DeviceRole: return strip.channel.device;
+    case DeviceNameRole: return strip.source.deviceName;
+    case DeviceInputsRole: return strip.source.deviceInputs;
+    case DeviceBuiltInRole: return strip.source.builtIn;
+    case SourceStateRole: return int(strip.source.state);
     default: return {};
     }
 }
@@ -44,16 +57,24 @@ QHash<int, QByteArray> AudioModel::roleNames() const
         {MutedRole, "muted"},
         {MixesRole, "mixes"},
         {MasterRole, "isMaster"},
+        {ChannelIdRole, "channelId"},
+        {DeviceRole, "device"},
+        {DeviceNameRole, "deviceName"},
+        {DeviceInputsRole, "deviceInputs"},
+        {DeviceBuiltInRole, "deviceBuiltIn"},
+        {SourceStateRole, "sourceState"},
     };
 }
 
-void AudioModel::setChannels(const QList<AudioChannel> &channels)
+void AudioModel::setChannels(const QList<AudioChannel> &list)
 {
+    QList<AudioChannel> channels = list;
+    AudioChannels::assignMissingIds(channels); // quem abre o projeto já deu; testes e modelos não
     beginResetModel();
     m_strips.clear();
     m_strips.reserve(channels.size());
     for (const AudioChannel &channel : channels)
-        m_strips.append(Strip{channel});
+        m_strips.append(Strip{channel, {}});
     endResetModel();
 }
 
@@ -78,7 +99,7 @@ void AudioModel::setVolume(int row, double db)
 
     m_strips[row].channel.volumeDb = value;
     notify(row, {VolumeDbRole});
-    emit volumeChanged(row, value);
+    emit volumeChanged(idAt(row), value);
 }
 
 void AudioModel::toggleMute(int row)
@@ -93,7 +114,7 @@ void AudioModel::setMuted(int row, bool muted)
         return;
     m_strips[row].channel.muted = muted;
     notify(row, {MutedRole});
-    emit muteChanged(row, muted);
+    emit muteChanged(idAt(row), muted);
 }
 
 int AudioModel::masterRow() const
@@ -103,6 +124,71 @@ int AudioModel::masterRow() const
             return row;
     }
     return -1;
+}
+
+int AudioModel::rowOf(AudioChannelId id) const
+{
+    for (int row = 0; row < m_strips.size(); ++row) {
+        if (m_strips.at(row).channel.id == id)
+            return row;
+    }
+    return -1;
+}
+
+AudioChannelId AudioModel::idAt(int row) const
+{
+    return validRow(row) ? m_strips.at(row).channel.id : NoAudioChannel;
+}
+
+AudioChannel AudioModel::channel(int row) const
+{
+    return validRow(row) ? m_strips.at(row).channel : AudioChannel();
+}
+
+void AudioModel::insertChannel(int row, const AudioChannel &channel)
+{
+    const int first = masterRow() == 0 ? 1 : 0;
+    const int at = std::clamp(row, first, int(m_strips.size()));
+    beginInsertRows({}, at, at);
+    m_strips.insert(at, Strip{channel, {}});
+    endInsertRows();
+}
+
+void AudioModel::removeChannel(AudioChannelId id)
+{
+    const int row = rowOf(id);
+    if (!validRow(row))
+        return;
+    beginRemoveRows({}, row, row);
+    m_strips.removeAt(row);
+    endRemoveRows();
+}
+
+void AudioModel::setName(AudioChannelId id, const QString &name)
+{
+    const int row = rowOf(id);
+    if (!validRow(row) || m_strips.at(row).channel.name == name)
+        return;
+    m_strips[row].channel.name = name;
+    notify(row, {NameRole});
+}
+
+void AudioModel::setDevice(AudioChannelId id, const QString &device)
+{
+    const int row = rowOf(id);
+    if (!validRow(row) || m_strips.at(row).channel.device == device)
+        return;
+    m_strips[row].channel.device = device;
+    notify(row, {DeviceRole});
+}
+
+void AudioModel::setSource(AudioChannelId id, const Source &source)
+{
+    const int row = rowOf(id);
+    if (!validRow(row) || m_strips.at(row).source == source)
+        return;
+    m_strips[row].source = source;
+    notify(row, {DeviceNameRole, DeviceInputsRole, DeviceBuiltInRole, SourceStateRole});
 }
 
 AudioMixes::Mask AudioModel::mixes(int row) const
@@ -117,11 +203,12 @@ void AudioModel::setMixes(int row, AudioMixes::Mask mixes)
         return;
     m_strips[row].channel.mixes = valid;
     notify(row, {MixesRole});
-    emit mixesChanged(row, valid);
+    emit mixesChanged(idAt(row), valid);
 }
 
-void AudioModel::setLevels(int row, double leftDb, double rightDb)
+void AudioModel::setLevels(AudioChannelId channel, double leftDb, double rightDb)
 {
+    const int row = rowOf(channel);
     if (!validRow(row))
         return;
 
