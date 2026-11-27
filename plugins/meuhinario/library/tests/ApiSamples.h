@@ -43,7 +43,7 @@ inline QJsonObject settingJson(int id, bool hasImage, const QString &updatedAt =
         {QStringLiteral("lyric_color"), QStringLiteral("#ffffff")},
         {QStringLiteral("chorus_lyric_color"), QStringLiteral("#dfd209")},
         {QStringLiteral("path_bg_img"), hasImage ? QStringLiteral("/storage/bg.png") : QString()},
-        {QStringLiteral("font_size"), 72},
+        {QStringLiteral("font_size"), 563}, // "Letra pequena": 80 px em 1920
         {QStringLiteral("default"), id == 1},
         {QStringLiteral("present_primary_screen"), false},
         {QStringLiteral("updated_at"), updatedAt},

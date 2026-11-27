@@ -3,6 +3,8 @@
 
 #include "JsonValues.h"
 
+#include <algorithm>
+
 namespace fourclip::meuhinario::ApiJson {
 
 using namespace JsonValues;
@@ -14,6 +16,22 @@ constexpr int MaxOpacity = 100, MinBoxWidth = 30, MaxBoxWidth = 100, MaxBoxPaddi
 constexpr int MaxBorderWidth = 20, MaxBorderRadius = 100;
 constexpr int MinFontSize = 24, MaxFontSize = 2000, MinLines = 1, MaxLines = 6;
 constexpr int LowerThirdBoxWidth = 92;
+
+// `font_size` da conta não é pixel: é a escala do editor do Meu Hinário, em que 450 (o padrão,
+// "100%" na tela de configurações) vale 64 px num quadro de 1920. A saída dele (Presenter.vue)
+// converte assim e limita a 24–120 px; o PresentationSetting guarda já em pixels.
+constexpr double FontSizePerPixel = 450.0 / 64.0;
+constexpr int MinFontPixels = 24, MaxFontPixels = 120;
+
+int pixelsFromFontSize(int fontSize)
+{
+    return std::clamp(qRound(fontSize / FontSizePerPixel), MinFontPixels, MaxFontPixels);
+}
+
+int fontSizeFromPixels(int pixels)
+{
+    return qRound(pixels * FontSizePerPixel);
+}
 
 Appearance::Position positionFromJson(const QJsonValue &value, Appearance::Position fallback)
 {
@@ -148,7 +166,9 @@ PresentationSetting settingFromJson(const QJsonObject &object)
         ? PresentationSetting::Style::LowerThird : PresentationSetting::Style::Fullscreen;
     setting.lyricColor = toColor(value("lyric_color"), setting.lyricColor);
     setting.chorusColor = toColor(value("chorus_lyric_color"), setting.chorusColor);
-    setting.fontSize = toIntInRange(value("font_size"), MinFontSize, MaxFontSize, setting.fontSize);
+    const int fontSize = toIntInRange(value("font_size"), MinFontSize, MaxFontSize, 0);
+    if (fontSize > 0)
+        setting.fontSize = pixelsFromFontSize(fontSize);
     setting.linesPerSlide = toIntInRange(value("lines_per_slide"), MinLines, MaxLines, setting.linesPerSlide);
     setting.hasAppearance = value("appearance").isObject();
     setting.appearance = appearanceFromJson(value("appearance").toObject(), defaultAppearance(setting.style));
@@ -168,7 +188,7 @@ QJsonObject toJson(const PresentationSetting &setting)
         {QStringLiteral("theme_font"), lowerThird ? QStringLiteral("bottom_page") : QStringLiteral("full_page")},
         {QStringLiteral("lyric_color"), setting.lyricColor.name()},
         {QStringLiteral("chorus_lyric_color"), setting.chorusColor.name()},
-        {QStringLiteral("font_size"), setting.fontSize},
+        {QStringLiteral("font_size"), fontSizeFromPixels(setting.fontSize)},
         {QStringLiteral("lines_per_slide"), setting.linesPerSlide},
         {QStringLiteral("appearance"), setting.hasAppearance ? QJsonValue(toJson(setting.appearance)) : QJsonValue()},
         {QStringLiteral("has_background_image"), setting.hasBackgroundImage},

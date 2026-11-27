@@ -70,7 +70,7 @@ private slots:
         QCOMPARE(setting.style, PresentationSetting::Style::LowerThird);
         QVERIFY(!setting.hasAppearance);
         QVERIFY(setting.hasBackgroundImage);
-        QCOMPARE(setting.fontSize, 72);
+        QCOMPARE(setting.fontSize, 80);
         QCOMPARE(setting.appearance, ApiJson::defaultAppearance(PresentationSetting::Style::LowerThird));
         QVERIFY(setting.appearance.boxEnabled);
         QCOMPARE(setting.appearance.boxWidth, 92);
@@ -110,6 +110,30 @@ private slots:
         QCOMPARE(a.textAlign, Appearance::Align::Left);
         QVERIFY(a.textShadow);
         QCOMPARE(a.boxPadding, Appearance().boxPadding); // ausente: padrão
+    }
+
+    // O font_size da conta está na escala do editor do Meu Hinário (450 = 64 px em 1920), como o
+    // Presenter.vue converte: "Letra pequena" (563) não pode sair no teto de 120 px.
+    void fontSizeIsConvertedToPixels_data()
+    {
+        QTest::addColumn<int>("fontSize");
+        QTest::addColumn<int>("pixels");
+        QTest::newRow("padrão") << 450 << 64;
+        QTest::newRow("letra pequena") << 563 << 80;
+        QTest::newRow("letra grande") << 800 << 114;
+        QTest::newRow("teto") << 2000 << 120;
+        QTest::newRow("piso") << 24 << 24;
+    }
+
+    void fontSizeIsConvertedToPixels()
+    {
+        QFETCH(int, fontSize);
+        QFETCH(int, pixels);
+        QJsonObject json = samples::settingJson(1, false);
+        json.insert(QStringLiteral("font_size"), fontSize);
+        const PresentationSetting setting = ApiJson::settingFromJson(json);
+        QCOMPARE(setting.fontSize, pixels);
+        QCOMPARE(ApiJson::settingFromJson(ApiJson::toJson(setting)).fontSize, pixels); // cache
     }
 
     void outOfRangeValuesFallBackToDefaults()
