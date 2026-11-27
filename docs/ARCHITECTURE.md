@@ -2360,8 +2360,8 @@ Mockups: `design/mockup/Onboarding.dc.html` (cinco slides) e `OnboardingTour.dc.
   "Salvar como" recusam; o salvamento automático para). O Cmd+S fica desligado no treino. O QML só lê
   `App.training.active` para desligar os botões; o motivo ("Desligado no modo treino") vai
   para o leitor de tela, não como legenda (ela alargava os botões e cortava o relógio).
-- **QML:** `WelcomeDialog` (slides `WelcomeArt*` desenhados em QML, setas trocam, Esc fecha,
-  "Pular apresentação" vai ao último slide),
+- **QML:** `WelcomeDialog` (slides `WelcomeArt*` desenhados em QML, setas trocam, Esc e
+  "Pular apresentação" fecham),
   `TourOverlay` (véu de quatro retângulos em volta do recorte: o clique no alvo passa, o resto
   fica bloqueado; liga `ModalState.videoCovered` para as janelas nativas de vídeo não ficarem
   por cima, sem contar como diálogo: os atalhos do switcher seguem valendo; Tab circula só

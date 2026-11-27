@@ -17464,12 +17464,12 @@
 <context>
     <name>WelcomeDialog</name>
     <message>
-        <location filename="../qml/WelcomeDialog.qml" line="89"/>
+        <location filename="../qml/WelcomeDialog.qml" line="83"/>
         <source>Boas-vindas ao 4clip</source>
         <translation>Welcome to 4clip</translation>
     </message>
     <message>
-        <location filename="../qml/WelcomeDialog.qml" line="95"/>
+        <location filename="../qml/WelcomeDialog.qml" line="89"/>
         <source>%1 de %2</source>
         <translation>%1 of %2</translation>
     </message>

@@ -5,9 +5,8 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Boas-vindas (design/mockup/Onboarding): cinco slides com ilustração e texto. Setas trocam de
-// slide, Esc fecha e "Pular apresentação" vai ao último slide (onde se escolhe entre explorar e o
-// tour). Fechar marca as boas-vindas como vistas (App.onboarding); "Começar o tour"
-// pede o tour ao App.tour. Quem decide quando aparecer é o App.onboarding.
+// slide; Esc e "Pular apresentação" fecham (dá para rever em Configurações › Geral). Fechar
+// marca as boas-vindas como vistas (App.onboarding); "Começar o tour" pede o tour ao App.tour. Quem decide quando aparecer é o App.onboarding.
 Popup {
     id: dialog
 
@@ -34,11 +33,6 @@ Popup {
 
     function go(index) {
         slide = Math.max(0, Math.min(index, count - 1))
-    }
-
-    function skipToLast() {
-        go(count - 1)
-        footer.focusMain()
     }
 
     // Um botão que some com o foco (Voltar no slide 1, Explorar sozinho ao sair do último) deixa
@@ -93,7 +87,7 @@ Popup {
         WelcomeHeader {
             Layout.fillWidth: true
             counter: qsTr("%1 de %2").arg(dialog.slide + 1).arg(dialog.count)
-            onSkipRequested: dialog.skipToLast()
+            onSkipRequested: dialog.close()
         }
 
         Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: Theme.panelBorder }
