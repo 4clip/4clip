@@ -14,8 +14,9 @@ struct NewInputAudio
     // Som só no ar. Hoje todo input já segue o vídeo; o oposto ("Sempre ligado") precisa do motor
     // (fase 2 do desenho), então este padrão é só guardado por enquanto.
     bool followVideo = true;
-    // Câmeras e NDI nascem mudos: o som costuma vir da mesa, não da câmera.
-    bool muteCameras = false;
+    // Câmeras e NDI nascem mudos: o som costuma vir da mesa, não da câmera. Ligado em preset
+    // novo; preset antigo sem a chave fica com o som (AudioSettings::fromMap).
+    bool muteCameras = true;
 
     bool operator==(const NewInputAudio &) const = default;
 

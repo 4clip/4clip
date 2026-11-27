@@ -160,7 +160,8 @@ AudioSettings AudioSettings::fromMap(const QVariantMap &map)
     settings.headphonesDevice = map.value(QStringLiteral("headphonesDevice")).toString();
     settings.headphonesMix = map.value(QStringLiteral("headphonesMix"), settings.headphonesMix).toInt();
     settings.newInputs.followVideo = map.value(NewInputsFollowVideoKey, settings.newInputs.followVideo).toBool();
-    settings.newInputs.muteCameras = map.value(MuteNewCamerasKey, settings.newInputs.muteCameras).toBool();
+    // Preset salvo antes desta opção: as câmeras novas continuavam com som (o padrão de preset novo é mudo).
+    settings.newInputs.muteCameras = map.value(MuteNewCamerasKey, false).toBool();
     return settings.clamped();
 }
 

@@ -41,6 +41,7 @@ public:
         PluginStatusRole,  // input de plugin: linha curta para o cartão ("Hino 15 · 2/6")
         MissingFilesRole,  // quantos arquivos do input não existem no disco (movidos ou apagados)
         SignalRole,        // Stream: valor de InputSignal (conectando, ao vivo, sem sinal, porta em uso); None nos outros
+        AudioRole,         // InputAudio::toMap (volume da faixa, modo do som, ganho...)
     };
     Q_ENUM(Role)
 
@@ -54,6 +55,8 @@ public:
     void setInputs(QList<Input> inputs);
     void append(const Input &input);
     bool replace(const Input &input); // mesmo id; false se não existe
+    // Só o som (volume da faixa, modo): avisa só AudioRole. false se o input não existe.
+    bool setAudio(InputId id, const InputAudio &audio);
     bool remove(InputId id);
     InputId nextId() const;
     int countOfKind(InputKind::Value kind) const;

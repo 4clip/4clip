@@ -56,6 +56,10 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ AudioInputProbe              escuta dos aparelhos enquanto o popover do canal está aberto
    │    (AudioInputListModel)      (medidor, "Com som agora", reordena uma vez depois de 3 s)
    ├─ AudioChannelChecks           avisos que não bloqueiam: já usado, som duplicado, microfonia
+   ├─ InputAudioState              "som no ar" de cada input (InputSound); faixas de input do mixer
+   │    (InputAudioModel)          e o contador "2 no ar" do cabeçalho
+   ├─ InputAudioController         volume da faixa e modo do som de cada input; filtro das faixas
+   │    (InputStripFilterModel)    (por computador, QSettings mixer/inputFilter)
    ├─ BusOutputUse                 quais destinos e a gravação escolheram cada bus; trava desligar
    │                               um bus que leva o som de uma saída no ar
    ├─ SampleRateController         taxa de amostragem (deste computador; vale ao reabrir)
@@ -726,6 +730,18 @@ referência só muda os medidores do mixer.
   aparelho (até 6) nos canais de saída 40+, com `obs_source_set_audio_mixers(0)` e sem
   monitoramento: o som é medido e não vai a nenhuma mixagem. "Quais entradas" (3-4, mono) fica
   para a etapa do filtro de mapa de canais: as fontes de captura da libobs não escolhem canal.
+- **Som dos inputs no mixer** (`InputAudioState`, `App.inputSound`; `InputAudioController`,
+  `App.inputAudio`): uma faixa por input com som (`InputKind::hasAudio`), depois dos canais, e o
+  Master fixo à esquerda, fora da rolagem. "Som no ar" é uma regra só (`InputSound::state`):
+  mudo ganha; senão está no ar com volume acima do mínimo e, em "Segue o vídeo", no program ou
+  num overlay ou, em "Sempre ligado", com som no medidor; com som e sem sair é "tocando fora do
+  ar"; o resto é "parado". No program e num overlay conta uma vez. O QML só mostra o estado.
+  `InputAudio::volumeDb` (o fader da faixa, separado do ganho das Propriedades, como no vMix) e
+  `InputAudio::mode` vão no `.4clip` (`volumeDb`, `audioMode`; preset antigo: 0 dB e "Segue o
+  vídeo"); o motor recebe pelo `setInputAudio` de sempre e soma volume e ganho
+  (`ObsAudioFilters`). "Sempre ligado" fica recusado até o motor tocar os inputs fora do program
+  (etapa 3 do desenho). Preset novo: câmeras e NDI nascem mudas (`NewInputAudio::muteCameras`);
+  preset antigo sem a chave mantém o som.
 - **Saídas** (`AudioSettings::outputRoutes`): cada bus ativo com saída física e os fones (Master
   ou bus ativo) viram uma rota {mixagem, dispositivo}, mandada por `Engine::setAudioOutputs`. No
   motor, `AudioMixOutputs` (src/engine) tem por rota um `AudioRing`, uma captura (`AudioTap`) e

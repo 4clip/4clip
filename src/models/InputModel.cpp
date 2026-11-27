@@ -56,6 +56,7 @@ QVariant InputModel::data(const QModelIndex &index, int role) const
     case PluginStatusRole: return m_pluginStatus.value(input.id);
     case MissingFilesRole: return m_missingFiles.value(input.id);
     case SignalRole: return m_signals.value(input.id);
+    case AudioRole: return input.audio.toMap();
     default: return {};
     }
 }
@@ -83,6 +84,7 @@ QHash<int, QByteArray> InputModel::roleNames() const
         {PluginStatusRole, "pluginStatus"},
         {MissingFilesRole, "missingFiles"},
         {SignalRole, "signalState"},
+        {AudioRole, "audio"},
     };
 }
 
@@ -123,6 +125,19 @@ bool InputModel::replace(const Input &input)
     checkFiles(input);
     const QModelIndex changed = index(row);
     emit dataChanged(changed, changed);
+    return true;
+}
+
+bool InputModel::setAudio(InputId id, const InputAudio &audio)
+{
+    const int row = rowOf(id);
+    if (row < 0)
+        return false;
+    if (m_inputs.at(row).audio == audio)
+        return true;
+    m_inputs[row].audio = audio;
+    const QModelIndex changed = index(row);
+    emit dataChanged(changed, changed, {AudioRole});
     return true;
 }
 

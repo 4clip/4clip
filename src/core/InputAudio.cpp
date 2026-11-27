@@ -7,6 +7,10 @@ namespace fourclip {
 namespace {
 
 const QString EqualizerKey = QStringLiteral("equalizer");
+const QString VolumeKey = QStringLiteral("volumeDb");
+const QString ModeKey = QStringLiteral("audioMode");
+const QString AlwaysOnValue = QStringLiteral("alwaysOn");
+const QString FollowVideoValue = QStringLiteral("followVideo");
 const QString EqLowKey = QStringLiteral("eqLowDb");
 const QString EqMidKey = QStringLiteral("eqMidDb");
 const QString EqHighKey = QStringLiteral("eqHighDb");
@@ -22,6 +26,8 @@ QVariantMap InputAudio::toMap() const
 {
     return {
         {QStringLiteral("gainDb"), gainDb},
+        {VolumeKey, volumeDb},
+        {ModeKey, mode == Mode::AlwaysOn ? AlwaysOnValue : FollowVideoValue},
         {QStringLiteral("delayMs"), delayMs},
         {QStringLiteral("noiseGate"), noiseGate},
         {QStringLiteral("compressor"), compressor},
@@ -36,6 +42,8 @@ InputAudio InputAudio::fromMap(const QVariantMap &map)
 {
     InputAudio audio;
     audio.gainDb = map.value(QStringLiteral("gainDb"), audio.gainDb).toDouble();
+    audio.volumeDb = std::clamp(map.value(VolumeKey, 0.0).toDouble(), AudioVolume::MinDb, AudioVolume::MaxDb);
+    audio.mode = map.value(ModeKey).toString() == AlwaysOnValue ? Mode::AlwaysOn : Mode::FollowVideo;
     audio.delayMs = map.value(QStringLiteral("delayMs"), audio.delayMs).toInt();
     audio.noiseGate = map.value(QStringLiteral("noiseGate"), false).toBool();
     audio.compressor = map.value(QStringLiteral("compressor"), false).toBool();

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "AudioMixes.h"
+
 #include <QVariantMap>
 
 namespace fourclip {
@@ -8,11 +10,17 @@ namespace fourclip {
 // (câmera com áudio, vídeo, lista). Inputs sem som ignoram.
 struct InputAudio
 {
+    // Quando o som do input sai no Master.
+    enum class Mode {
+        FollowVideo, // só no program ou num overlay ligado (o som de hoje)
+        AlwaysOn,    // sempre que tocar, mesmo fora do ar (músicas, áudio solto)
+    };
+
     // Faixa de cada banda do equalizador, a mesma do basic_eq_filter da libobs.
     static constexpr double MinEqDb = -20.0;
     static constexpr double MaxEqDb = 20.0;
 
-    double gainDb = 0.0; // -24 a +24
+    double gainDb = 0.0; // -24 a +24: ajuste de origem (Propriedades)
     int delayMs = 0;     // 0 a 500, atraso para sincronizar com o vídeo
     bool noiseGate = false;
     bool compressor = false;
@@ -21,11 +29,17 @@ struct InputAudio
     double eqLowDb = 0.0;  // graves
     double eqMidDb = 0.0;  // médios
     double eqHighDb = 0.0; // agudos
+    // Por último (inicializadores posicionais antigos continuam valendo): volume da faixa do
+    // input no mixer (AudioVolume::MinDb a MaxDb), somado ao ganho, e quando o som sai.
+    double volumeDb = 0.0;
+    Mode mode = Mode::FollowVideo;
 
     bool operator==(const InputAudio &) const = default;
 
-    // Chaves: gainDb, delayMs, noiseGate, compressor, equalizer, eqLowDb, eqMidDb, eqHighDb.
-    // Sem as do equalizador (preset antigo): desligado e plano. Bandas fora da faixa são limitadas.
+    // Chaves: gainDb, volumeDb, audioMode ("followVideo" | "alwaysOn"), delayMs, noiseGate,
+    // compressor, equalizer, eqLowDb, eqMidDb, eqHighDb. Sem as do equalizador (preset antigo):
+    // desligado e plano; sem volumeDb e audioMode: 0 dB e "Segue o vídeo" (o som de antes).
+    // Valores fora da faixa são limitados.
     QVariantMap toMap() const;
     static InputAudio fromMap(const QVariantMap &map);
 };

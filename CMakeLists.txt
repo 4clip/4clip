@@ -118,6 +118,15 @@ qt_add_qml_module(fourclipui
         qml/ChannelStripHeader.qml
         qml/ChannelStripMenu.qml
         qml/MixerHeader.qml
+        qml/InputFilterButton.qml
+        qml/InputSoundModeChoice.qml
+        qml/InputSoundPopover.qml
+        qml/InputStrip.qml
+        qml/InputStripHeader.qml
+        qml/InputStripMenu.qml
+        qml/MixerGroup.qml
+        qml/MixerMaster.qml
+        qml/MixerScroll.qml
         qml/ChromaKeyPicker.qml
         qml/ChannelBuses.qml
         qml/ChannelBusesMenu.qml
@@ -472,6 +481,8 @@ qt_add_qml_module(fourclipui
         src/core/ImpactEstimate.h
         src/core/InputAudio.cpp
         src/core/InputAudio.h
+        src/core/InputSound.cpp
+        src/core/InputSound.h
         src/core/NdiSource.cpp
         src/core/NdiSource.h
         src/core/NdiSourceName.cpp
@@ -733,6 +744,10 @@ qt_add_qml_module(fourclipui
         src/models/AudioInputListModel.cpp
         src/models/AudioInputListModel.h
         src/models/AudioModel.h
+        src/models/InputAudioModel.cpp
+        src/models/InputAudioModel.h
+        src/models/InputStripFilterModel.cpp
+        src/models/InputStripFilterModel.h
         src/models/ExternalOutputModel.cpp
         src/models/ExternalOutputModel.h
         src/models/GroupModel.cpp
@@ -951,6 +966,10 @@ qt_add_qml_module(fourclipui
         src/controllers/AudioInputProbe.h
         src/controllers/AudioInputWatch.cpp
         src/controllers/AudioInputWatch.h
+        src/controllers/InputAudioController.cpp
+        src/controllers/InputAudioController.h
+        src/controllers/InputAudioState.cpp
+        src/controllers/InputAudioState.h
         src/controllers/AudioOutputGuard.h
         src/controllers/AudioRouting.cpp
         src/controllers/AudioRouting.h

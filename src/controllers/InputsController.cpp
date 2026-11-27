@@ -221,7 +221,8 @@ QVariantMap InputsController::newDraft(int kind) const
         input.settings = BrowserSource().toSettings();
     if (value == InputKind::Title) // começa como lower third, o modelo marcado no mockup AddTitle
         input.slide.layout = SlideLayout::LowerThird;
-    (m_newInputAudio ? m_newInputAudio() : NewInputAudio{}).applyTo(input);
+    // Sem a fonte dos padrões (testes, ferramentas): o input nasce com som, como antes.
+    (m_newInputAudio ? m_newInputAudio() : NewInputAudio{.followVideo = true, .muteCameras = false}).applyTo(input);
     return InputDraft::fromInput(input);
 }
 

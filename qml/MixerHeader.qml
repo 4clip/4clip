@@ -2,8 +2,9 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Cabeçalho do mixer: "ÁUDIO", o "+" de canal novo (só com rolagem, quando a faixa "+ Canal"
-// pode estar fora de vista), o "Desfazer" depois de remover um canal (8 s) e os buses ativos.
+// Cabeçalho do mixer: "ÁUDIO", quantos inputs estão com o som no ar (vermelho quando algum soa
+// sem estar no program), o "+" de canal novo (só com rolagem, quando a faixa "+ Canal" pode
+// estar fora de vista), o "Desfazer" depois de remover um canal (8 s) e os buses ativos.
 RowLayout {
     id: header
 
@@ -19,6 +20,19 @@ RowLayout {
         font.pixelSize: 11
         font.weight: Font.Bold
         font.letterSpacing: 1.2
+    }
+
+    Text {
+        visible: App.inputSound.onAirCount > 0
+        text: qsTr("%1 no ar").arg(App.inputSound.onAirCount)
+        color: App.inputSound.offScreenCount > 0 ? Theme.programLabel : Theme.textSecondary
+        font.family: Theme.sans
+        font.pixelSize: 11
+        font.weight: Font.DemiBold
+        HoverHandler { id: countHover }
+        ToolTip.visible: countHover.hovered
+        ToolTip.delay: 400
+        ToolTip.text: App.inputSound.onAirNames.join(", ")
     }
 
     TButton {

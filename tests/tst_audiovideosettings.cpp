@@ -192,7 +192,9 @@ private slots:
     void audioMissingInOldPresetUsesDefaults()
     {
         const Project loaded = loadWithAudio(QJsonValue::Undefined);
-        QCOMPARE(loaded.audio, AudioSettings{});
+        AudioSettings expected;
+        expected.newInputs.muteCameras = false; // preset antigo: câmeras novas com som, como eram
+        QCOMPARE(loaded.audio, expected);
         QCOMPARE(loaded.audio.referenceDb, AudioSettings::DefaultReferenceDb);
         QCOMPARE(loaded.audio.syncOffsetMs, 0);
         QVERIFY(!loaded.audio.mono);

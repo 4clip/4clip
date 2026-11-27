@@ -92,7 +92,8 @@ ApplicationWindow {
                     SplitView.minimumHeight: monitorsArea.minimumHeight
                     handle: SplitHandleBar { vertical: true }
 
-                    readonly property real autoMixerWidth: 300
+                    // Com faixas de input à vista, o mixer pede mais 40 px (Master, ~2 canais e ~2 inputs).
+                    readonly property real autoMixerWidth: App.inputAudio.stripFilter !== 2 ? 340 : 300
                     property real sizeAtPress: 0
 
                     function applyMixer() {
@@ -123,6 +124,7 @@ ApplicationWindow {
                     AudioMixer {
                         id: mixer
                         SplitView.minimumWidth: 200
+                        onPropertiesRequested: inputId => properties.openFor(inputId, "audio")
                     }
                 }
 

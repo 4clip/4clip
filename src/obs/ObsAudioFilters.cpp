@@ -105,7 +105,8 @@ void fillSettings(ChainSettings &chain, const InputAudio &audio)
 
 void applyTo(obs_source_t *source, const InputAudio &audio, const ChainSettings &chain)
 {
-    obs_source_set_volume(source, obs_db_to_mul(float(audio.gainDb)));
+    // Ganho (ajuste de origem) e volume da faixa no mixer, somados.
+    obs_source_set_volume(source, obs_db_to_mul(float(audio.gainDb + audio.volumeDb)));
     obs_source_set_sync_offset(source, int64_t(audio.delayMs) * NanosecondsPerMillisecond);
     setFilter(source, NoiseGate, chain.gate, audio.noiseGate);
     setFilter(source, Equalizer, chain.equalizer, audio.equalizer);

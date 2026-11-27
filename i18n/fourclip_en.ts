@@ -5742,6 +5742,40 @@
     <message>
         <location filename="../qml/InputForm.qml" line="113"/>
         <source>Este tipo não está disponível neste computador.</source>
+<context>
+    <name>InputFilterButton</name>
+    <message>
+        <location filename="../qml/InputFilterButton.qml" line="12"/>
+        <source>Todos com som</source>
+        <translation>All with sound</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputFilterButton.qml" line="12"/>
+        <source>Só os que estão no ar ou em preview</source>
+        <translation>Only those on air or in preview</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputFilterButton.qml" line="12"/>
+        <location filename="../qml/InputFilterButton.qml" line="20"/>
+        <source>Nenhum</source>
+        <translation>None</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputFilterButton.qml" line="20"/>
+        <source>Todos</source>
+        <translation>All</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputFilterButton.qml" line="20"/>
+        <source>No ar</source>
+        <translation>On air</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputFilterButton.qml" line="21"/>
+        <source>Quais faixas de input mostrar: %1</source>
+        <translation>Which input strips to show: %1</translation>
+    </message>
+</context>
         <translation>This type is not available on this computer.</translation>
     </message>
     <message>
@@ -5947,6 +5981,128 @@
     <message>
         <location filename="../qml/InputTransitionField.qml" line="24"/>
         <source>Padrão</source>
+<context>
+    <name>InputSoundModeChoice</name>
+    <message>
+        <location filename="../qml/InputSoundModeChoice.qml" line="20"/>
+        <source>QUANDO O SOM SAI</source>
+        <translation>WHEN THE SOUND GOES OUT</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSoundModeChoice.qml" line="28"/>
+        <source>Segue o vídeo: só sai quando %1 está no program ou num overlay. Sempre ligado: sai sempre que tocar, mesmo com outro vídeo na tela.</source>
+        <translation>Follows video: only goes out when %1 is in program or in an overlay. Always on: goes out whenever it plays, even with another video on screen.</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSoundModeChoice.qml" line="35"/>
+        <source>Segue o vídeo</source>
+        <translation>Follows video</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSoundModeChoice.qml" line="42"/>
+        <source>Sempre ligado</source>
+        <translation>Always on</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSoundModeChoice.qml" line="50"/>
+        <source>Tocar fora do ar chega numa próxima versão.</source>
+        <translation>Playing off air comes in a future version.</translation>
+    </message>
+</context>
+<context>
+    <name>InputSoundPopover</name>
+    <message>
+        <location filename="../qml/InputSoundPopover.qml" line="43"/>
+        <source>Som de %1</source>
+        <translation>Sound of %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSoundPopover.qml" line="64"/>
+        <source>Volume: %1 dB</source>
+        <translation>Volume: %1 dB</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSoundPopover.qml" line="75"/>
+        <source>Mais opções de áudio…</source>
+        <translation>More audio options…</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSoundPopover.qml" line="86"/>
+        <source>Pronto</source>
+        <translation>Done</translation>
+    </message>
+</context>
+<context>
+    <name>InputStrip</name>
+    <message>
+        <location filename="../qml/InputStrip.qml" line="87"/>
+        <source>Volume de %1</source>
+        <translation>Volume of %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputStrip.qml" line="98"/>
+        <location filename="../qml/InputStrip.qml" line="114"/>
+        <source>M</source>
+        <translation>M</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputStrip.qml" line="102"/>
+        <source>Tirar mudo de %1</source>
+        <translation>Unmute %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputStrip.qml" line="102"/>
+        <source>Mutar %1</source>
+        <translation>Mute %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputStrip.qml" line="115"/>
+        <source>Envio de %1: só o Master</source>
+        <translation>%1 send: Master only</translation>
+    </message>
+</context>
+<context>
+    <name>InputStripHeader</name>
+    <message>
+        <location filename="../qml/InputStripHeader.qml" line="25"/>
+        <location filename="../qml/InputStripHeader.qml" line="28"/>
+        <source>Som de %1</source>
+        <translation>Sound of %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputStripHeader.qml" line="60"/>
+        <source>Sempre ligado</source>
+        <translation>Always on</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputStripHeader.qml" line="60"/>
+        <source>Segue o vídeo</source>
+        <translation>Follows video</translation>
+    </message>
+</context>
+<context>
+    <name>InputStripMenu</name>
+    <message>
+        <location filename="../qml/InputStripMenu.qml" line="34"/>
+        <source>Segue o vídeo</source>
+        <translation>Follows video</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputStripMenu.qml" line="39"/>
+        <source>Sempre ligado</source>
+        <translation>Always on</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputStripMenu.qml" line="50"/>
+        <source>Ouvir só nos fones</source>
+        <translation>Listen only on headphones</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputStripMenu.qml" line="56"/>
+        <source>Propriedades de áudio…</source>
+        <translation>Audio properties…</translation>
+    </message>
+</context>
         <translation>Default</translation>
     </message>
     <message>
@@ -7407,22 +7563,27 @@
 <context>
     <name>MixerHeader</name>
     <message>
-        <location filename="../qml/MixerHeader.qml" line="16"/>
+        <location filename="../qml/MixerHeader.qml" line="17"/>
         <source>ÁUDIO</source>
         <translation>AUDIO</translation>
     </message>
     <message>
-        <location filename="../qml/MixerHeader.qml" line="36"/>
+        <location filename="../qml/MixerHeader.qml" line="27"/>
+        <source>%1 no ar</source>
+        <translation>%1 on air</translation>
+    </message>
+    <message>
+        <location filename="../qml/MixerHeader.qml" line="50"/>
         <source>Adicionar canal de áudio</source>
         <translation>Add audio channel</translation>
     </message>
     <message>
-        <location filename="../qml/MixerHeader.qml" line="40"/>
+        <location filename="../qml/MixerHeader.qml" line="54"/>
         <source>Adicionar canal: microfone, mesa de som ou interface</source>
         <translation>Add channel: microphone, mixing desk or interface</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/MixerHeader.qml" line="41"/>
+        <location filename="../qml/MixerHeader.qml" line="55"/>
         <source>Limite de %n canais. Remova um canal para adicionar outro.</source>
         <translation>
             <numerusform>Limit of %n channel. Remove a channel to add another.</numerusform>
@@ -7430,17 +7591,17 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/MixerHeader.qml" line="66"/>
+        <location filename="../qml/MixerHeader.qml" line="80"/>
         <source>%1 removido</source>
         <translation>%1 removed</translation>
     </message>
     <message>
-        <location filename="../qml/MixerHeader.qml" line="79"/>
+        <location filename="../qml/MixerHeader.qml" line="93"/>
         <source>Desfazer</source>
         <translation>Undo</translation>
     </message>
     <message>
-        <location filename="../qml/MixerHeader.qml" line="101"/>
+        <location filename="../qml/MixerHeader.qml" line="115"/>
         <source>Buses %1</source>
         <translation>Buses %1</translation>
     </message>

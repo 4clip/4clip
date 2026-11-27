@@ -10,6 +10,8 @@
 #include "BusOutputUse.h"
 #include "Engine.h"
 #include "HeadphonesSolo.h"
+#include "InputAudioController.h"
+#include "InputAudioState.h"
 #include "InputMeterFeed.h"
 #include "MultiviewMeters.h"
 #include "OnAirWatch.h"
@@ -42,6 +44,14 @@ void AppController::createAudio(Engine *engine)
     m_inputMeters = new InputMeterFeed(engine, m_inputs, this);
     new MultiviewMeters({m_multiview, m_switcher, m_inputMeters, m_audio}, this);
     createAudioChannels(engine);
+    createInputAudio(engine);
+}
+
+// Faixas de input no mixer: o "som no ar" de cada input e o volume e o modo do som.
+void AppController::createInputAudio(Engine *engine)
+{
+    m_inputSound = new InputAudioState({m_inputs, m_switcher, m_overlays, m_inputMeters}, this);
+    m_inputAudio = new InputAudioController({engine, m_inputs, m_inputSound->strips(), m_settings}, this);
 }
 
 // Canais do mixer criados pelo operador: aparelho de cada canal (desconectado, não encontrado),

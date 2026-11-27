@@ -1,75 +1,55 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Mixer de áudio à direita dos monitores. Rola na horizontal se houver muitos canais. A faixa
-// "+ Canal" no fim (e o "+" no cabeçalho quando há rolagem) abre o popover do canal novo; o nome
-// de cada faixa abre o mesmo popover para editar. Remover deixa "Desfazer" no cabeçalho.
+// Mixer de áudio à direita dos monitores: Master fixo à esquerda e, rolando, os CANAIS (mesa e
+// microfones; "+ Canal" no fim) e os INPUTS com som. O nome de cada faixa abre o popover dela.
+// Remover canal deixa "Desfazer" no cabeçalho, que também conta o que está no ar.
 Rectangle {
     id: root
+
+    signal propertiesRequested(int inputId)
 
     radius: Theme.radiusCard
     color: Theme.panel
     border.color: Theme.panelBorder
 
-    readonly property bool scrolling: channels.contentWidth > channels.width + 1
-
-    function openNew() {
-        channels.positionViewAtEnd()
-        popover.openNew(channels.footerItem)
-    }
-
     ColumnLayout {
         anchors.fill: parent
         anchors.margins: 12
-        spacing: 10
+        spacing: 8
 
         MixerHeader {
             Layout.fillWidth: true
-            showAdd: root.scrolling
-            onAddRequested: root.openNew()
+            showAdd: scroll.scrolling
+            onAddRequested: popover.openNew(scroll.addAnchor())
         }
 
-        ListView {
-            id: channels
+        RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            orientation: ListView.Horizontal
-            spacing: 6
-            clip: true
-            boundsBehavior: Flickable.StopAtBounds
-            model: App.audio
+            spacing: 0
 
-            readonly property bool alone: count === 1
-            readonly property real addWidth: (alone ? 64 : 44) + spacing
-            // Divide a largura (menos a faixa "+ Canal") entre os canais; abaixo de 64 px, rola.
-            readonly property real stripWidth: Math.max(64, (width - addWidth - spacing * (count - 1)) / Math.max(1, count))
-
-            delegate: ChannelStrip {
-                id: stripItem
-                width: channels.stripWidth
-                height: channels.height
-                onEditRequested: mode => popover.openEdit(stripItem, mode)
+            MixerMaster {
+                Layout.fillHeight: true
+                Layout.preferredWidth: 64
             }
-
-            footer: Item {
-                width: channels.addWidth
-                height: channels.height
-
-                AddChannelStrip {
-                    id: addStrip
-                    anchors.right: parent.right
-                    width: parent.width - channels.spacing
-                    height: parent.height
-                    alone: channels.alone
-                    onClicked: popover.openNew(addStrip)
-                }
+            Rectangle {
+                Layout.fillHeight: true
+                Layout.leftMargin: 6
+                Layout.rightMargin: 6
+                implicitWidth: 1
+                color: Theme.panelBorder
             }
-
-            ScrollBar.horizontal: ScrollBar {
-                policy: root.scrolling ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
+            MixerScroll {
+                id: scroll
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                onChannelEditRequested: (strip, mode) => popover.openEdit(strip, mode)
+                onAddRequested: anchor => popover.openNew(anchor)
+                onInputSoundRequested: strip => soundPopover.openFor(strip)
+                onPropertiesRequested: inputId => root.propertiesRequested(inputId)
             }
         }
     }
@@ -77,13 +57,11 @@ Rectangle {
     AudioChannelPopover {
         id: popover
         // Canal novo: o mixer rola até ele e a borda pisca.
-        onAdded: row => {
-            channels.positionViewAtIndex(row, ListView.Contain)
-            Qt.callLater(() => {
-                const added = channels.itemAtIndex(row) as ChannelStrip
-                if (added)
-                    added.flash()
-            })
-        }
+        onAdded: row => Qt.callLater(() => scroll.flashChannel(row))
+    }
+
+    InputSoundPopover {
+        id: soundPopover
+        onPropertiesRequested: inputId => root.propertiesRequested(inputId)
     }
 }

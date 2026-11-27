@@ -68,10 +68,11 @@ private slots:
 
     // --- Configurações ---
 
-    void defaultsKeepTodaysBehaviour()
+    // Preset novo: câmeras e NDI nascem mudas (o som costuma vir da mesa).
+    void newPresetDefaultsMuteCameras()
     {
         QVERIFY(audio->settings().newInputs.followVideo);
-        QVERIFY(!audio->settings().newInputs.muteCameras);
+        QVERIFY(audio->settings().newInputs.muteCameras);
     }
 
     void newInputDefaultsUpdateAndNotify()
@@ -125,7 +126,8 @@ private slots:
         Project loaded;
         QString error;
         QVERIFY(ProjectSerializer::fromJson(QJsonDocument(root).toJson(), &loaded, &error, nullptr));
-        QCOMPARE(loaded.audio.newInputs, NewInputAudio{});
+        // Câmeras com som, como eram antes desta opção.
+        QCOMPARE(loaded.audio.newInputs, (NewInputAudio{.followVideo = true, .muteCameras = false}));
     }
 
     void restoreDefaultsResetsNewInputDefaults()
@@ -139,6 +141,7 @@ private slots:
     void presetSwitchUsesNewPresetDefaults()
     {
         useAudioDefaults();
+        muteNewCameras(false);
         AudioSettings mutesCameras;
         mutesCameras.newInputs.muteCameras = true;
         QSignalSpy changed(audio, &AudioSettingsController::changed);
@@ -147,7 +150,9 @@ private slots:
         QCOMPARE(changed.count(), 1);
         QVERIFY(draftMuted(InputKind::Camera));
 
-        audio->reset(AudioSettings{});
+        AudioSettings keepsSound;
+        keepsSound.newInputs.muteCameras = false;
+        audio->reset(keepsSound);
         QCOMPARE(changed.count(), 2);
         QVERIFY(!draftMuted(InputKind::Camera));
     }
@@ -180,6 +185,7 @@ private slots:
     void newCameraDraftNotMutedWhenDefaultOff()
     {
         useAudioDefaults();
+        muteNewCameras(false);
         QVERIFY(!draftMuted(InputKind::Camera));
         QVERIFY(!draftMuted(InputKind::Network));
     }

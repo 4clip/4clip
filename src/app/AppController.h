@@ -22,6 +22,8 @@ class AudioChannelChecks;
 class AudioChannelsController;
 class AudioInputProbe;
 class AudioInputWatch;
+class InputAudioController;
+class InputAudioState;
 class AudioModel;
 class AudioRouting;
 class AudioSettingsController;
@@ -152,6 +154,8 @@ class AppController : public QObject
     Q_MOC_INCLUDE("AudioChannelChecks.h")
     Q_MOC_INCLUDE("AudioChannelsController.h")
     Q_MOC_INCLUDE("AudioInputProbe.h")
+    Q_MOC_INCLUDE("InputAudioController.h")
+    Q_MOC_INCLUDE("InputAudioState.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
     Q_MOC_INCLUDE("BusOutputUse.h")
     Q_MOC_INCLUDE("HeadphonesSolo.h")
@@ -246,6 +250,9 @@ Q_MOC_INCLUDE("FileDropController.h")
     Q_PROPERTY(fourclip::AudioChannelsController *audioChannels READ audioChannels CONSTANT)
     Q_PROPERTY(fourclip::AudioInputProbe *audioInputs READ audioInputs CONSTANT)
     Q_PROPERTY(fourclip::AudioChannelChecks *audioChannelChecks READ audioChannelChecks CONSTANT)
+    // Som dos inputs: "som no ar" e faixas do mixer (inputSound); volume, modo e filtro (inputAudio).
+    Q_PROPERTY(fourclip::InputAudioState *inputSound READ inputSound CONSTANT)
+    Q_PROPERTY(fourclip::InputAudioController *inputAudio READ inputAudio CONSTANT)
     // Quais destinos de transmissão e a gravação usam cada bus (Configurações › Áudio).
     Q_PROPERTY(fourclip::BusOutputUse *busOutputUse READ busOutputUse CONSTANT)
     Q_PROPERTY(fourclip::HeadphonesSolo *headphonesSolo READ headphonesSolo CONSTANT)
@@ -352,6 +359,8 @@ public:
     AudioChannelsController *audioChannels() const { return m_audioChannels; }
     AudioInputProbe *audioInputs() const { return m_audioInputs; }
     AudioChannelChecks *audioChannelChecks() const { return m_audioChannelChecks; }
+    InputAudioState *inputSound() const { return m_inputSound; }
+    InputAudioController *inputAudio() const { return m_inputAudio; }
     BusOutputUse *busOutputUse() const { return m_busOutputUse; }
     HeadphonesSolo *headphonesSolo() const { return m_headphonesSolo; }
     SampleRateController *sampleRate() const { return m_sampleRate; }
@@ -426,6 +435,7 @@ private:
     void createMidi();
     void createAudio(Engine *engine);
     void createAudioChannels(Engine *engine);
+    void createInputAudio(Engine *engine);
     void createPresetMedia(Engine *engine);
     void createInputSources(Engine *engine);
     void createOnboarding();
@@ -510,6 +520,8 @@ private:
     AudioChannelsController *m_audioChannels = nullptr;
     AudioInputProbe *m_audioInputs = nullptr;
     AudioChannelChecks *m_audioChannelChecks = nullptr;
+    InputAudioState *m_inputSound = nullptr;
+    InputAudioController *m_inputAudio = nullptr;
     BusOutputUse *m_busOutputUse = nullptr;
     HeadphonesSolo *m_headphonesSolo = nullptr;
     InputMeterFeed *m_inputMeters = nullptr; // níveis por input, para o multiview e quem vier
