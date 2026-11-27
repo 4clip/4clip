@@ -60,6 +60,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │    (InputAudioModel)          e o contador "2 no ar" do cabeçalho
    ├─ InputAudioController         volume da faixa e modo do som de cada input; filtro das faixas
    │    (InputStripFilterModel)    (por computador, QSettings mixer/inputFilter)
+   ├─ ComputerOutputController     "Som neste computador" (o Aqui do Master): o Master numa saída
+   │                               deste computador; nunca no preset (QSettings audio/computerOutput/*)
    ├─ BusOutputUse                 quais destinos e a gravação escolheram cada bus; trava desligar
    │                               um bus que leva o som de uma saída no ar
    ├─ SampleRateController         taxa de amostragem (deste computador; vale ao reabrir)
@@ -742,6 +744,13 @@ referência só muda os medidores do mixer.
   (`ObsAudioFilters`). "Sempre ligado" fica recusado até o motor tocar os inputs fora do program
   (etapa 3 do desenho). Preset novo: câmeras e NDI nascem mudas (`NewInputAudio::muteCameras`);
   preset antigo sem a chave mantém o som.
+- **Som neste computador** (`ComputerOutputController`, `App.computerOutput`): mais uma rota de
+  `Engine::setAudioOutputs` (Master → saída escolhida ou a padrão do sistema, que acompanha o
+  macOS/Windows), somada às rotas do preset por `AudioSettingsController::setExtraRoutes`. Na
+  primeira vez neste computador: ligado, a não ser que o preset tenha canal de mesa ou microfone
+  (aí desligado, com um convite). Fones no mesmo dispositivo: os fones ganham e esta saída cala.
+  Saída escolhida que some volta à padrão (conferido a cada 3 s, como as outras saídas). Toca
+  "Tudo do Master" até a mixagem própria dos inputs (etapa 3).
 - **Saídas** (`AudioSettings::outputRoutes`): cada bus ativo com saída física e os fones (Master
   ou bus ativo) viram uma rota {mixagem, dispositivo}, mandada por `Engine::setAudioOutputs`. No
   motor, `AudioMixOutputs` (src/engine) tem por rota um `AudioRing`, uma captura (`AudioTap`) e

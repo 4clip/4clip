@@ -218,9 +218,21 @@ void AudioSettingsController::keepLockedBusesActive(AudioSettings &next)
     }
 }
 
+void AudioSettingsController::setExtraRoutes(const QList<AudioOutputRoute> &routes)
+{
+    if (routes == m_extraRoutes)
+        return;
+    m_extraRoutes = routes;
+    sendOutputs();
+}
+
 void AudioSettingsController::sendOutputs()
 {
-    const QList<AudioOutputRoute> routes = m_settings.outputRoutes();
+    QList<AudioOutputRoute> routes = m_settings.outputRoutes();
+    for (const AudioOutputRoute &route : std::as_const(m_extraRoutes)) {
+        if (!routes.contains(route))
+            routes.append(route);
+    }
     if (routes == m_sentRoutes)
         return;
     m_sentRoutes = routes;

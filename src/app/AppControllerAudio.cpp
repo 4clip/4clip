@@ -8,6 +8,7 @@
 #include "AudioRouting.h"
 #include "AudioSettingsController.h"
 #include "BusOutputUse.h"
+#include "ComputerOutputController.h"
 #include "Engine.h"
 #include "HeadphonesSolo.h"
 #include "InputAudioController.h"
@@ -20,6 +21,10 @@
 #include "SampleRateController.h"
 #include "StreamingController.h"
 
+#include <QAudioDevice>
+#include <QMediaDevices>
+
+#include <algorithm>
 #include <functional>
 
 namespace fourclip {
@@ -45,6 +50,26 @@ void AppController::createAudio(Engine *engine)
     new MultiviewMeters({m_multiview, m_switcher, m_inputMeters, m_audio}, this);
     createAudioChannels(engine);
     createInputAudio(engine);
+    createComputerOutput(engine);
+}
+
+// "Som neste computador": a saída padrão vem do sistema (o mesmo id que o QtAudioSink abre).
+void AppController::createComputerOutput(Engine *engine)
+{
+    const auto systemDefault = [] {
+        const QAudioDevice device = QMediaDevices::defaultAudioOutput();
+        return DeviceInfo{QString::fromUtf8(device.id()), device.description()};
+    };
+    m_computerOutput = new ComputerOutputController({engine, m_audioSettings, m_settings, systemDefault}, this);
+    connect(m_computerOutput, &ComputerOutputController::noticeRaised, this, &AppController::showNotice);
+    // Primeira vez neste computador: com mesa ou microfone no preset, começa desligado.
+    connect(this, &AppController::projectOpened, m_computerOutput, [this] {
+        const QList<AudioChannel> channels = m_audio->channels();
+        const bool hasSource = std::any_of(channels.cbegin(), channels.cend(), [](const AudioChannel &channel) {
+            return !channel.master && !channel.device.isEmpty();
+        });
+        m_computerOutput->projectOpened(hasSource);
+    });
 }
 
 // Faixas de input no mixer: o "som no ar" de cada input e o volume e o modo do som.

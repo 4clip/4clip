@@ -22,6 +22,7 @@ class AudioChannelChecks;
 class AudioChannelsController;
 class AudioInputProbe;
 class AudioInputWatch;
+class ComputerOutputController;
 class InputAudioController;
 class InputAudioState;
 class AudioModel;
@@ -154,6 +155,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("AudioChannelChecks.h")
     Q_MOC_INCLUDE("AudioChannelsController.h")
     Q_MOC_INCLUDE("AudioInputProbe.h")
+    Q_MOC_INCLUDE("ComputerOutputController.h")
     Q_MOC_INCLUDE("InputAudioController.h")
     Q_MOC_INCLUDE("InputAudioState.h")
     Q_MOC_INCLUDE("AudioSettingsController.h")
@@ -253,6 +255,8 @@ Q_MOC_INCLUDE("FileDropController.h")
     // Som dos inputs: "som no ar" e faixas do mixer (inputSound); volume, modo e filtro (inputAudio).
     Q_PROPERTY(fourclip::InputAudioState *inputSound READ inputSound CONSTANT)
     Q_PROPERTY(fourclip::InputAudioController *inputAudio READ inputAudio CONSTANT)
+    // "Som neste computador" (o botão Aqui do Master): deste computador, nunca do preset.
+    Q_PROPERTY(fourclip::ComputerOutputController *computerOutput READ computerOutput CONSTANT)
     // Quais destinos de transmissão e a gravação usam cada bus (Configurações › Áudio).
     Q_PROPERTY(fourclip::BusOutputUse *busOutputUse READ busOutputUse CONSTANT)
     Q_PROPERTY(fourclip::HeadphonesSolo *headphonesSolo READ headphonesSolo CONSTANT)
@@ -361,6 +365,7 @@ public:
     AudioChannelChecks *audioChannelChecks() const { return m_audioChannelChecks; }
     InputAudioState *inputSound() const { return m_inputSound; }
     InputAudioController *inputAudio() const { return m_inputAudio; }
+    ComputerOutputController *computerOutput() const { return m_computerOutput; }
     BusOutputUse *busOutputUse() const { return m_busOutputUse; }
     HeadphonesSolo *headphonesSolo() const { return m_headphonesSolo; }
     SampleRateController *sampleRate() const { return m_sampleRate; }
@@ -436,6 +441,7 @@ private:
     void createAudio(Engine *engine);
     void createAudioChannels(Engine *engine);
     void createInputAudio(Engine *engine);
+    void createComputerOutput(Engine *engine);
     void createPresetMedia(Engine *engine);
     void createInputSources(Engine *engine);
     void createOnboarding();
@@ -522,6 +528,7 @@ private:
     AudioChannelChecks *m_audioChannelChecks = nullptr;
     InputAudioState *m_inputSound = nullptr;
     InputAudioController *m_inputAudio = nullptr;
+    ComputerOutputController *m_computerOutput = nullptr;
     BusOutputUse *m_busOutputUse = nullptr;
     HeadphonesSolo *m_headphonesSolo = nullptr;
     InputMeterFeed *m_inputMeters = nullptr; // níveis por input, para o multiview e quem vier

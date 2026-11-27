@@ -126,8 +126,14 @@ Rectangle {
             onClicked: App.audio.toggleMute(strip.index)
         }
 
+        // O Master não envia (ele é a soma): no lugar do envio, o "Aqui" do som neste computador.
+        ComputerOutputButton {
+            Layout.fillWidth: true
+            visible: strip.isMaster
+        }
         ChannelBuses {
             Layout.fillWidth: true
+            visible: !strip.isMaster
             row: strip.index
             channelName: strip.name
             mixes: strip.mixes

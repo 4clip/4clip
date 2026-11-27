@@ -20,6 +20,10 @@ ColumnLayout {
         description: qsTr("Para onde o som sai e quais canais do mixer vão para cada bus. O Master é o que vai para a transmissão e a gravação, a menos que você escolha outro bus.")
     }
 
+    ComputerOutputCard {
+        Layout.fillWidth: true
+    }
+
     AudioDevicesCard {
         Layout.fillWidth: true
         audio: page.audio

@@ -55,6 +55,9 @@ public:
     // em errorOccurred): abrir um preset no ar não cala a transmissão.
     void reset(const AudioSettings &settings);
     const AudioSettings &settings() const { return m_settings; }
+    // Rotas que não vêm do preset (o "Som neste computador"), mandadas junto com as dos buses e
+    // dos fones. Rota igual a uma do preset não toca duas vezes.
+    void setExtraRoutes(const QList<AudioOutputRoute> &routes);
     // A mixagem que vale para uma saída que escolheu `mix` (bus desligado: Master).
     int effectiveMix(int mix) const { return m_settings.effectiveMix(mix); }
 
@@ -100,6 +103,7 @@ private:
     BusLock m_busLock;
     AudioSettings m_settings;
     QList<AudioOutputRoute> m_sentRoutes;
+    QList<AudioOutputRoute> m_extraRoutes;
     AudioOutputGuard m_guard;
 };
 

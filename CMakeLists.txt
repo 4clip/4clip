@@ -118,6 +118,10 @@ qt_add_qml_module(fourclipui
         qml/ChannelStripHeader.qml
         qml/ChannelStripMenu.qml
         qml/MixerHeader.qml
+        qml/ComputerOutputButton.qml
+        qml/ComputerOutputCard.qml
+        qml/ComputerOutputFields.qml
+        qml/ComputerOutputPopover.qml
         qml/InputFilterButton.qml
         qml/InputSoundModeChoice.qml
         qml/InputSoundPopover.qml
@@ -967,6 +971,8 @@ qt_add_qml_module(fourclipui
         src/controllers/AudioInputProbe.h
         src/controllers/AudioInputWatch.cpp
         src/controllers/AudioInputWatch.h
+        src/controllers/ComputerOutputController.cpp
+        src/controllers/ComputerOutputController.h
         src/controllers/InputAudioController.cpp
         src/controllers/InputAudioController.h
         src/controllers/InputAudioState.cpp

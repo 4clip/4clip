@@ -4111,6 +4111,85 @@
     <name>ConfirmDialog</name>
     <message>
         <location filename="../qml/ConfirmDialog.qml" line="13"/>
+<context>
+    <name>ComputerOutputButton</name>
+    <message>
+        <location filename="../qml/ComputerOutputButton.qml" line="20"/>
+        <source>Som neste computador: ligado, %1</source>
+        <translation>Sound on this computer: on, %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputButton.qml" line="21"/>
+        <source>Som neste computador: desligado</source>
+        <translation>Sound on this computer: off</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputButton.qml" line="24"/>
+        <source>Nenhuma saída de som encontrada neste computador</source>
+        <translation>No sound output found on this computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputButton.qml" line="39"/>
+        <source>Aqui</source>
+        <translation>Here</translation>
+    </message>
+</context>
+<context>
+    <name>ComputerOutputCard</name>
+    <message>
+        <location filename="../qml/ComputerOutputCard.qml" line="6"/>
+        <source>Som neste computador</source>
+        <translation>Sound on this computer</translation>
+    </message>
+</context>
+<context>
+    <name>ComputerOutputFields</name>
+    <message>
+        <location filename="../qml/ComputerOutputFields.qml" line="15"/>
+        <source>Tocar neste computador</source>
+        <translation>Play on this computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputFields.qml" line="23"/>
+        <source>Saída do som neste computador</source>
+        <translation>Sound output on this computer</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputFields.qml" line="25"/>
+        <source>Saída padrão do sistema · agora: %1</source>
+        <translation>System default output · now: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputFields.qml" line="35"/>
+        <source>O que toca</source>
+        <translation>What plays</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputFields.qml" line="48"/>
+        <source>Só vídeos e músicas</source>
+        <translation>Only videos and music</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputFields.qml" line="53"/>
+        <source>Tudo do Master</source>
+        <translation>Everything in Master</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputFields.qml" line="59"/>
+        <source>Os microfones e a mesa também tocam aqui. Se este computador vai para o som da igreja, pode dar eco ou microfonia.</source>
+        <translation>The microphones and the mixing desk also play here. If this computer feeds the church sound system, it may echo or feed back.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputFields.qml" line="64"/>
+        <source>Os fones já tocam em %1; o som do computador fica calado para não tocar duas vezes.</source>
+        <translation>The headphones already play on %1; the computer sound stays silent so it does not play twice.</translation>
+    </message>
+    <message>
+        <location filename="../qml/ComputerOutputFields.qml" line="68"/>
+        <source>Vale só para este computador, não para o preset.</source>
+        <translation>Applies only to this computer, not to the preset.</translation>
+    </message>
+</context>
         <source>Cancelar</source>
         <translation>Cancel</translation>
     </message>
@@ -18723,6 +18802,29 @@
         <location filename="../src/plugins/external/ExternalPlugin.cpp" line="125"/>
         <source>Plugin parado</source>
         <translation>Plugin stopped</translation>
+<context>
+    <name>fourclip::ComputerOutputController</name>
+    <message>
+        <location filename="../src/controllers/ComputerOutputController.cpp" line="88"/>
+        <source>O som dos vídeos e músicas toca em %1. Se a igreja já ouve o 4clip por outro caminho (mesa, HDMI), desligue em Aqui, no Master.</source>
+        <translation>Video and music sound plays on %1. If the church already hears 4clip another way (mixing desk, HDMI), turn it off in Here, on the Master.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ComputerOutputController.cpp" line="92"/>
+        <source>Para ouvir os vídeos e músicas neste computador, ligue em Aqui, no Master.</source>
+        <translation>To hear videos and music on this computer, turn on Here, on the Master.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ComputerOutputController.cpp" line="116"/>
+        <source>%1 foi desconectado. O som do computador voltou à saída padrão.</source>
+        <translation>%1 was disconnected. The computer sound went back to the default output.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/ComputerOutputController.cpp" line="118"/>
+        <source>Som do computador agora em %1.</source>
+        <translation>Computer sound now on %1.</translation>
+    </message>
+</context>
     </message>
     <message>
         <location filename="../src/plugins/external/ExternalPlugin.cpp" line="131"/>
