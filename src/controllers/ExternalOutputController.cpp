@@ -182,6 +182,26 @@ QString ExternalOutputController::screenOutputStatus() const
     return ExternalOutputModel::statusKey(row ? row->status : Status::Off);
 }
 
+QString ExternalOutputController::screenOutputDestination() const
+{
+    const int index = ProgramScreenOutput::find(m_outputs);
+    return index >= 0 ? m_outputs[index].destination.key() : QString();
+}
+
+void ExternalOutputController::showScreenOutputOn(const QString &destinationKey)
+{
+    bool ok = false;
+    const OutputDestination destination = OutputDestination::fromKey(destinationKey, &ok);
+    if (!ok || !destination.usesWindow() || !canChoose(destination) || refusedInTraining())
+        return;
+    const ExternalOutputs next = ProgramScreenOutput::aimedAt(m_outputs, destination);
+    if (next == m_outputs)
+        return;
+    m_outputs = next;
+    qCInfo(lcOutput) << "Tela cheia do rodapé em" << destination.key();
+    refresh();
+}
+
 int ExternalOutputController::screenOutputScreen() const
 {
     const ExternalOutputRow *row = screenOutputRow();
@@ -290,9 +310,11 @@ void ExternalOutputController::notifyLists()
         m_destinations = destinationList;
         emit destinationsChanged();
     }
-    if (screenOutputStatus() != m_screenOutputStatus || screenOutputScreen() != m_screenOutputScreen) {
+    if (screenOutputStatus() != m_screenOutputStatus || screenOutputScreen() != m_screenOutputScreen
+        || screenOutputDestination() != m_screenOutputDestination) {
         m_screenOutputStatus = screenOutputStatus();
         m_screenOutputScreen = screenOutputScreen();
+        m_screenOutputDestination = screenOutputDestination();
         emit screenOutputStateChanged();
     }
     if (screenOutputActive() != m_screenOutputActive) {

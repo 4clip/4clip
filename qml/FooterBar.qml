@@ -7,6 +7,8 @@ Rectangle {
 
     signal addInputRequested()
     signal settingsRequested()
+    // Configurações › Saídas, pelo menu da tela cheia.
+    signal outputsSettingsRequested()
     // Parar no ar pede confirmação (quem abre o diálogo é a janela principal):
     // "recording", "streaming" ou "multiCorder".
     signal stopRequested(string output)
@@ -84,7 +86,11 @@ Rectangle {
         }
 
         // Como o botão Fullscreen do vMix: program em tela cheia no segundo monitor. Aceso é o
-        // pedido; a legenda diz o que está de fato na tela (status da saída do telão).
+        // pedido; a legenda diz o que está de fato na tela (status da saída do telão). O ▾ ao
+        // lado escolhe a tela (monitor, automático ou janela).
+        RowLayout {
+        spacing: 2
+
         TButton {
             id: fullscreenButton
 
@@ -113,6 +119,24 @@ Rectangle {
             subInk: trouble ? Theme.warning : App.output.fullscreenOutput ? Theme.accentText : Theme.textSecondary
             Accessible.name: App.output.fullscreenOutput ? qsTr("Desligar tela cheia no telão") : qsTr("Mostrar o program em tela cheia no telão")
             onClicked: App.output.toggleFullscreenOutput()
+        }
+        TButton {
+            implicitWidth: 32
+            leftPadding: 0
+            rightPadding: 0
+            text: "▾"
+            enabled: fullscreenButton.enabled
+            fill: App.output.fullscreenOutput ? Theme.selected : Theme.button
+            stroke: App.output.fullscreenOutput ? Theme.accent : Theme.fieldBorder
+            Accessible.name: qsTr("Escolher a tela da tela cheia")
+            onClicked: screenMenu.visible ? screenMenu.close() : screenMenu.open()
+
+            ScreenOutputMenu {
+                id: screenMenu
+                y: -height - 8
+                onSettingsRequested: root.outputsSettingsRequested()
+            }
+        }
         }
 
         // Playlist: o botão só mostra ou esconde a faixa acima do rodapé (nunca põe nada no ar).

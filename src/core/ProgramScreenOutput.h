@@ -16,6 +16,9 @@ public:
     static bool isOn(const ExternalOutputs &outputs);
     // As saídas depois de apertar o botão (iguais às de entrada se não há o que fazer).
     static ExternalOutputs switched(const ExternalOutputs &outputs, bool on);
+    // Escolher a tela pelo menu do botão: a saída do botão passa a ir para `destination` e
+    // liga. Só monitor, automático ou janela; outro destino não muda nada.
+    static ExternalOutputs aimedAt(const ExternalOutputs &outputs, const OutputDestination &destination);
 
 private:
     static int firstFree(const ExternalOutputs &outputs);

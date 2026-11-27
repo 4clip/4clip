@@ -2,6 +2,7 @@
 #include "ExternalOutputModel.h"
 #include "FakeEngine.h"
 #include "InputModel.h"
+#include "ProgramScreenOutput.h"
 #include "ScreenList.h"
 
 #include <QSignalSpy>
@@ -344,6 +345,34 @@ private slots:
         QVERIFY(screen.active);
         QVERIFY(outputs->screenOutputActive());
         QCOMPARE(status(1), QStringLiteral("fullscreen"));
+    }
+
+    // Menu do botão Tela cheia: escolher o monitor (ou a janela) liga a saída do botão nele.
+    void footerMenuSendsTheProgramToTheChosenScreen()
+    {
+        const QString laptop = OutputDestination{OutputDestination::Kind::Screen, Laptop.id}.key();
+        outputs->showScreenOutputOn(laptop);
+        QVERIFY(outputs->screenOutputActive());
+        QCOMPARE(outputs->screenOutputDestination(), laptop);
+        QCOMPARE(outputs->screenOutputScreen(), 1);
+
+        QSignalSpy state(outputs, &ExternalOutputController::screenOutputStateChanged);
+        outputs->showScreenOutputOn(QStringLiteral("window"));
+        QCOMPARE(outputs->screenOutputDestination(), QStringLiteral("window"));
+        QVERIFY(state.count() >= 1);
+        outputs->showScreenOutputOn(QStringLiteral("auto"));
+        QCOMPARE(outputs->screenOutputScreen(), 2);
+        QCOMPARE(ProgramScreenOutput::find(outputs->settings()), 0); // a mesma saída, sem criar outra
+    }
+
+    void footerMenuIgnoresMissingScreensAndEngineDestinations()
+    {
+        outputs->showScreenOutputOn(QStringLiteral("screen:Desligado#9"));
+        outputs->showScreenOutputOn(QStringLiteral("ndi"));
+        outputs->showScreenOutputOn(QStringLiteral("qualquer"));
+        QVERIFY(!outputs->screenOutputActive());
+        QVERIFY(outputs->screenOutputDestination().isEmpty() || !outputs->settings()[0].active);
+        QVERIFY(engine->engineOutputStarts.isEmpty());
     }
 
     void footerSwitchIgnoresAMultiviewOnTheScreen()

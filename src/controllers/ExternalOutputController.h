@@ -43,6 +43,8 @@ class ExternalOutputController : public QObject
     Q_PROPERTY(QString screenOutputStatus READ screenOutputStatus NOTIFY screenOutputStateChanged)
     // Número do monitor (1, 2...) onde ela abriu; 0 sem monitor.
     Q_PROPERTY(int screenOutputScreen READ screenOutputScreen NOTIFY screenOutputStateChanged)
+    // Para onde vai a saída do botão ("auto", "screen:<id>", "window"); vazio sem saída.
+    Q_PROPERTY(QString screenOutputDestination READ screenOutputDestination NOTIFY screenOutputStateChanged)
 
 public:
     // `ndiMachine`: como o NDI chama este computador (NdiMachineName), no nome das saídas NDI.
@@ -63,6 +65,10 @@ public:
     bool screenOutputShowing() const;
     QString screenOutputStatus() const;
     int screenOutputScreen() const;
+    QString screenOutputDestination() const;
+    // Menu do botão Tela cheia: manda o program para este destino (monitor, automático ou
+    // janela) e liga. Monitor desligado ou destino do motor: nada muda.
+    Q_INVOKABLE void showScreenOutputOn(const QString &destinationKey);
 
     // index de 0 a 3. Índice, chave ou input inválidos são ignorados.
     Q_INVOKABLE void setSource(int index, const QString &key);
@@ -98,6 +104,7 @@ private:
     bool m_screenOutputActive = false;
     QString m_screenOutputStatus;
     int m_screenOutputScreen = 0;
+    QString m_screenOutputDestination;
     bool m_refreshing = false;
 };
 

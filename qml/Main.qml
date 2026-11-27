@@ -158,6 +158,7 @@ ApplicationWindow {
                 Layout.fillWidth: true
                 onAddInputRequested: addDialog.openForNew(App.currentUserGroup)
                 onSettingsRequested: settings.openAt("")
+                onOutputsSettingsRequested: settings.openAt("saidas")
                 onStopRequested: output => stops.ask(output)
             }
         }

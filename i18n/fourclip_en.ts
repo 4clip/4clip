@@ -4184,97 +4184,102 @@
 <context>
     <name>FooterBar</name>
     <message>
-        <location filename="../qml/FooterBar.qml" line="32"/>
+        <location filename="../qml/FooterBar.qml" line="34"/>
         <source>+  Input</source>
         <translation>+  Input</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="40"/>
+        <location filename="../qml/FooterBar.qml" line="42"/>
         <source>Configurações</source>
         <translation>Settings</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="48"/>
+        <location filename="../qml/FooterBar.qml" line="50"/>
         <source>●  Gravar</source>
         <translation>●  Record</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="61"/>
+        <location filename="../qml/FooterBar.qml" line="63"/>
         <source>●  Transmitir</source>
         <translation>●  Stream</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="74"/>
+        <location filename="../qml/FooterBar.qml" line="76"/>
         <source>MultiCorder</source>
         <translation>MultiCorder</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="105"/>
+        <location filename="../qml/FooterBar.qml" line="111"/>
         <source>Tela cheia</source>
         <translation>Fullscreen</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="99"/>
+        <location filename="../qml/FooterBar.qml" line="105"/>
         <source>Janela (só 1 monitor)</source>
         <translation>Window (1 monitor only)</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="18"/>
+        <location filename="../qml/FooterBar.qml" line="20"/>
         <source>Desligado no modo treino</source>
         <translation>Disabled in practice mode</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="82"/>
+        <location filename="../qml/FooterBar.qml" line="84"/>
         <source>Parar o MultiCorder</source>
         <translation>Stop MultiCorder</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="82"/>
+        <location filename="../qml/FooterBar.qml" line="84"/>
         <source>Iniciar o MultiCorder</source>
         <translation>Start MultiCorder</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="96"/>
+        <location filename="../qml/FooterBar.qml" line="102"/>
         <source>Desligada</source>
         <translation>Off</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="98"/>
+        <location filename="../qml/FooterBar.qml" line="104"/>
         <source>Monitor %1 · telão</source>
         <translation>Monitor %1 · big screen</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="100"/>
+        <location filename="../qml/FooterBar.qml" line="106"/>
         <source>Numa janela</source>
         <translation>In a window</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="101"/>
+        <location filename="../qml/FooterBar.qml" line="107"/>
         <source>Não está na tela</source>
         <translation>Not on screen</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="114"/>
+        <location filename="../qml/FooterBar.qml" line="120"/>
         <source>Desligar tela cheia no telão</source>
         <translation>Turn off fullscreen on the big screen</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="114"/>
+        <location filename="../qml/FooterBar.qml" line="120"/>
         <source>Mostrar o program em tela cheia no telão</source>
         <translation>Show program fullscreen on the big screen</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="125"/>
+        <location filename="../qml/FooterBar.qml" line="131"/>
+        <source>Escolher a tela da tela cheia</source>
+        <translation>Choose the fullscreen screen</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="149"/>
         <source>Playlist ▴</source>
         <translation>Playlist ▴</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="125"/>
+        <location filename="../qml/FooterBar.qml" line="149"/>
         <source>Playlist ▾</source>
         <translation>Playlist ▾</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/FooterBar.qml" line="128"/>
+        <location filename="../qml/FooterBar.qml" line="152"/>
         <source>%n item(ns)</source>
         <translation>
             <numerusform>%n item</numerusform>
@@ -4282,37 +4287,37 @@
         </translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="129"/>
+        <location filename="../qml/FooterBar.qml" line="153"/>
         <source>Pausada · Retomar</source>
         <translation>Paused · Resume</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="131"/>
+        <location filename="../qml/FooterBar.qml" line="155"/>
         <source>▶ %1 · %2</source>
         <translation>▶ %1 · %2</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="132"/>
+        <location filename="../qml/FooterBar.qml" line="156"/>
         <source>Próximo em %1</source>
         <translation>Next in %1</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="136"/>
+        <location filename="../qml/FooterBar.qml" line="160"/>
         <source>Mostrar a faixa da Playlist</source>
         <translation>Show the Playlist strip</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="137"/>
+        <location filename="../qml/FooterBar.qml" line="161"/>
         <source>Esconder a faixa da Playlist</source>
         <translation>Hide the Playlist strip</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="148"/>
+        <location filename="../qml/FooterBar.qml" line="172"/>
         <source>Retomar a Playlist</source>
         <translation>Resume the Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="148"/>
+        <location filename="../qml/FooterBar.qml" line="172"/>
         <source>Parar a Playlist</source>
         <translation>Stop the Playlist</translation>
     </message>
@@ -4333,37 +4338,37 @@
         <translation type="vanished">Open the Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="173"/>
+        <location filename="../qml/FooterBar.qml" line="197"/>
         <source>Overlay %1</source>
         <translation>Overlay %1</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="174"/>
+        <location filename="../qml/FooterBar.qml" line="198"/>
         <source>Vazio</source>
         <translation>Empty</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="178"/>
+        <location filename="../qml/FooterBar.qml" line="202"/>
         <source>Tirar overlay %1 do ar</source>
         <translation>Take overlay %1 off air</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="178"/>
+        <location filename="../qml/FooterBar.qml" line="202"/>
         <source>Overlay %1 vazio</source>
         <translation>Overlay %1 empty</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="186"/>
+        <location filename="../qml/FooterBar.qml" line="210"/>
         <source>FTB</source>
         <translation>FTB</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="191"/>
+        <location filename="../qml/FooterBar.qml" line="215"/>
         <source>Voltar a imagem</source>
         <translation>Bring the picture back</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="191"/>
+        <location filename="../qml/FooterBar.qml" line="215"/>
         <source>Fade to black</source>
         <translation>Fade to black</translation>
     </message>
@@ -6077,22 +6082,22 @@
         <translation>4clip — %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="214"/>
+        <location filename="../qml/Main.qml" line="215"/>
         <source>Fechar o 4clip?</source>
         <translation>Close 4clip?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="215"/>
+        <location filename="../qml/Main.qml" line="216"/>
         <source>Há gravação, transmissão ou saída externa no ar. Fechar o 4clip encerra tudo agora.</source>
         <translation>Recording, streaming or an external output is on air. Closing 4clip ends everything now.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="216"/>
+        <location filename="../qml/Main.qml" line="217"/>
         <source>Continuar no ar</source>
         <translation>Stay on air</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="217"/>
+        <location filename="../qml/Main.qml" line="218"/>
         <source>Fechar o 4clip</source>
         <translation>Close 4clip</translation>
     </message>
@@ -12468,6 +12473,19 @@
         <location filename="../plugins/placar/qml/ScoreboardWindowHeader.qml" line="75"/>
         <source>Fechar janela Placar</source>
         <translation>Close Scoreboard window</translation>
+    </message>
+</context>
+<context>
+    <name>ScreenOutputMenu</name>
+    <message>
+        <location filename="../qml/ScreenOutputMenu.qml" line="39"/>
+        <source>Mostrar o program em</source>
+        <translation>Show the program on</translation>
+    </message>
+    <message>
+        <location filename="../qml/ScreenOutputMenu.qml" line="79"/>
+        <source>Saídas e multiview…</source>
+        <translation>Outputs and multiview…</translation>
     </message>
 </context>
 <context>

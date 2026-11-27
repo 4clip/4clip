@@ -29,6 +29,20 @@ ExternalOutputs ProgramScreenOutput::switched(const ExternalOutputs &outputs, bo
     return result;
 }
 
+ExternalOutputs ProgramScreenOutput::aimedAt(const ExternalOutputs &outputs, const OutputDestination &destination)
+{
+    if (!destination.usesWindow())
+        return outputs;
+    ExternalOutputs result = outputs;
+    int index = find(outputs);
+    if (index < 0)
+        index = firstFree(outputs);
+    if (index < 0)
+        return outputs;
+    result[index] = {OutputSource::program(), destination, true};
+    return result;
+}
+
 // Uma saída desligada que já vai para um monitor ou janela primeiro: assim o NDI ou a câmera
 // virtual que o operador configurou continua como estava.
 int ProgramScreenOutput::firstFree(const ExternalOutputs &outputs)

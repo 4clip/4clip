@@ -80,6 +80,7 @@ qt_add_qml_module(fourclipui
         qml/UpdateNote.qml
         qml/UpdateNotes.qml
         qml/UpdateTexts.qml
+        qml/ScreenOutputMenu.qml
         qml/SettingsAboutPage.qml
         qml/TopBar.qml
         qml/BrandMark.qml
