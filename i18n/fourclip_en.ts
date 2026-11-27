@@ -361,8 +361,8 @@
     <name>AddInputFooter</name>
     <message>
         <location filename="../qml/AddInputFooter.qml" line="21"/>
-        <source>Overlays com fundo transparente funcionam melhor como Overlay 1–4, por cima da câmera.</source>
-        <translation>Pages with a transparent background work best as Overlay 1–4, on top of the camera.</translation>
+        <source>Overlays com fundo transparente funcionam melhor como Overlay 1–3, por cima da câmera.</source>
+        <translation>Pages with a transparent background work best as Overlay 1–3, on top of the camera.</translation>
     </message>
     <message>
         <location filename="../qml/AddInputFooter.qml" line="22"/>
@@ -528,6 +528,11 @@
 </context>
 <context>
     <name>ApiFunctions</name>
+    <message>
+        <location filename="../src/api/ApiFunctions.cpp" line="147"/>
+        <source>O overlay %1 não existe: o 4clip tem os overlays 1 a %2.</source>
+        <translation>Overlay %1 doesn&apos;t exist: 4clip has overlays 1 to %2.</translation>
+    </message>
     <message>
         <location filename="../src/api/ApiFunctions.cpp" line="73"/>
         <source>Função desconhecida: %1</source>
@@ -14057,8 +14062,8 @@
     </message>
     <message>
         <location filename="../qml/SlideLayoutChoice.qml" line="15"/>
-        <source>Lower third ocupa só uma faixa embaixo: use como Overlay 1–4 para aparecer por cima de qualquer câmera.</source>
-        <translation>A lower third only takes a band at the bottom: use it as Overlay 1–4 to show over any camera.</translation>
+        <source>Lower third ocupa só uma faixa embaixo: use como Overlay 1–3 para aparecer por cima de qualquer câmera.</source>
+        <translation>A lower third only takes a band at the bottom: use it as Overlay 1–3 to show over any camera.</translation>
     </message>
     <message>
         <location filename="../qml/SlideLayoutChoice.qml" line="22"/>
@@ -17352,8 +17357,8 @@
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="92"/>
-        <source>Quando um overlay (1 a 4) entra na tela.</source>
-        <translation>When an overlay (1 to 4) comes on screen.</translation>
+        <source>Quando um overlay (1 a 3) entra na tela.</source>
+        <translation>When an overlay (1 to 3) comes on screen.</translation>
     </message>
     <message>
         <location filename="../src/webhooks/WebhookEvents.cpp" line="94"/>
@@ -18397,8 +18402,8 @@
     </message>
     <message>
         <location filename="../qml/WelcomeSlideTexts.qml" line="23"/>
-        <source>4 canais de overlay, ligados com um clique</source>
-        <translation>4 overlay channels, turned on with one click</translation>
+        <source>3 canais de overlay, ligados com um clique</source>
+        <translation>3 overlay channels, turned on with one click</translation>
     </message>
     <message>
         <location filename="../qml/WelcomeSlideTexts.qml" line="24"/>

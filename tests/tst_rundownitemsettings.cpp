@@ -168,7 +168,7 @@ private slots:
         Rundown start = twoBlocks();
         start.items[0].fixedMinute = 18 * 60;
         start.items[0].airLimitMs = 5 * Minute;
-        start.items[1].overlays = {Speaker, NoInput, NoInput, Logo};
+        start.items[1].overlays = {Speaker, NoInput, Logo};
         start.blocks[0].endMinute = 20 * 60 + 30;
         QCOMPARE(Rundown::fromMap(start.toMap()), start);
 
@@ -343,7 +343,7 @@ private slots:
     void overlaysEnterWithItemAndLeaveWithIt()
     {
         Rundown start = plain(3);
-        start.items[1].overlays = {Speaker, NoInput, NoInput, NoInput};
+        start.items[1].overlays = {Speaker, NoInput, NoInput};
         rundown->reset(start);
         takeAndFinish(1);
         QCOMPARE(overlays->channels().at(0), NoInput);
@@ -360,10 +360,10 @@ private slots:
     void sharedOverlayStaysBetweenItemsAndOtherChannelsAreLeftAlone()
     {
         Rundown start = plain(3);
-        start.items[0].overlays = {Speaker, NoInput, NoInput, NoInput};
-        start.items[1].overlays = {Speaker, NoInput, NoInput, NoInput};
+        start.items[0].overlays = {Speaker, NoInput, NoInput};
+        start.items[1].overlays = {Speaker, NoInput, NoInput};
         rundown->reset(start);
-        overlays->toggle(3, Logo); // logo do operador no OV4
+        overlays->toggle(2, Logo); // logo do operador no OV3
         takeAndFinish(1);
         engine->overlayCalls.clear();
 
@@ -371,13 +371,13 @@ private slots:
         QVERIFY(engine->overlayCalls.isEmpty()); // não pisca
         takeAndFinish(3);
         QCOMPARE(overlays->channels().at(0), NoInput);
-        QCOMPARE(overlays->channels().at(3), Logo);
+        QCOMPARE(overlays->channels().at(2), Logo);
     }
 
     void overlayChangedByOperatorIsNotTurnedOff()
     {
         Rundown start = plain(2);
-        start.items[0].overlays = {Speaker, NoInput, NoInput, NoInput};
+        start.items[0].overlays = {Speaker, NoInput, NoInput};
         rundown->reset(start);
         takeAndFinish(1);
         overlays->toggle(0, Logo); // o operador trocou o OV1
@@ -397,7 +397,7 @@ private slots:
 
         // Preset aberto com o item já no program: nada liga.
         Rundown withOverlay = plain(2);
-        withOverlay.items[0].overlays = {NoInput, Logo, NoInput, NoInput};
+        withOverlay.items[0].overlays = {NoInput, Logo, NoInput};
         rundown->reset(withOverlay);
         QVERIFY(engine->overlayCalls.isEmpty());
     }
@@ -406,14 +406,14 @@ private slots:
     {
         rundown->reset(plain(2));
         details()->setItemOverlay(1, 0, 1);  // o próprio input
-        details()->setItemOverlay(1, 4, Speaker); // canal que não existe
+        details()->setItemOverlay(1, OverlayChannelCount, Speaker); // canal que não existe
         details()->setItemOverlay(1, 0, 77); // input que não existe
         QVERIFY(!rundown->rundown().items.first().hasOverlays());
 
         details()->setItemOverlay(1, 2, Speaker);
         QCOMPARE(role(0, RundownModel::OverlayCountRole).toInt(), 1);
         const QVariantList shown = details()->item(1).value(QStringLiteral("overlays")).toList();
-        QCOMPARE(shown, (QVariantList{NoInput, NoInput, Speaker, NoInput}));
+        QCOMPARE(shown, (QVariantList{NoInput, NoInput, Speaker}));
 
         const QVariantList choices = details()->overlayChoices(1);
         QCOMPARE(choices.size(), 6); // os 7 inputs menos o do item
@@ -427,7 +427,7 @@ private slots:
     void deletedOverlayInputLeavesItem()
     {
         Rundown start = plain(2);
-        start.items[0].overlays = {Speaker, NoInput, NoInput, NoInput};
+        start.items[0].overlays = {Speaker, NoInput, NoInput};
         rundown->reset(start);
         QVERIFY(inputs->remove(Speaker));
         QCOMPARE(order(), (QList<RundownItemId>{1, 2}));

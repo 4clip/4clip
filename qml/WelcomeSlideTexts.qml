@@ -20,7 +20,7 @@ QtObject {
           title: qsTr("Inputs, overlays e transições"),
           body: qsTr("Cada fonte é um input: câmera, vídeo, imagem, slides, título, stream. Os overlays entram por cima do que está no ar, como o nome do pregador ou o logo."),
           points: [qsTr("Organize os inputs em abas: Câmeras, Louvor, Palavra, Avisos"),
-                   qsTr("4 canais de overlay, ligados com um clique"),
+                   qsTr("3 canais de overlay, ligados com um clique"),
                    qsTr("Fade, Merge, Wipe e Stinger com vídeo da igreja")] },
         { kicker: qsTr("TRANSMITIR E GRAVAR"),
           title: qsTr("Transmita e grave ao mesmo tempo"),

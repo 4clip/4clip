@@ -135,6 +135,22 @@ void ApiFunctions::addOverlayFunctions()
             overlays->clear(each);
         return ApiResult::success();
     });
+    addRetiredOverlayFunctions();
+}
+
+// Integrações feitas quando havia 4 canais: o OverlayInput4 recusa com o motivo, não "desconhecida".
+void ApiFunctions::addRetiredOverlayFunctions()
+{
+    for (int number = OverlayChannelCount + 1; number <= LegacyOverlayChannelCount; ++number) {
+        const QString name = QStringLiteral("OverlayInput%1").arg(number);
+        const auto refuse = [number](const ApiParams &) {
+            return ApiResult::failure(tr("O overlay %1 não existe: o 4clip tem os overlays 1 a %2.")
+                                          .arg(number)
+                                          .arg(OverlayChannelCount));
+        };
+        for (const QString &suffix : {QString(), QStringLiteral("In"), QStringLiteral("Out")})
+            add(name + suffix, ApiPermission::Inputs, refuse);
+    }
 }
 
 void ApiFunctions::addOutputFunctions()

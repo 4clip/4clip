@@ -9,13 +9,12 @@
 #include <QVariantList>
 #include <QtQml/qqmlregistration.h>
 
-#include <array>
 
 namespace fourclip {
 
 class InputModel;
 
-// Overlays 1–4: inputs desenhados por cima do program (lower thirds, logo, letra).
+// Overlays 1–3: inputs desenhados por cima do program (lower thirds, logo, letra).
 class OverlayController : public QObject
 {
     Q_OBJECT
@@ -27,7 +26,7 @@ class OverlayController : public QObject
     Q_PROPERTY(int channelCount READ channelCount CONSTANT)
 
 public:
-    using Channels = std::array<InputId, OverlayChannelCount>;
+    using Channels = OverlayChannels;
 
     OverlayController(Engine *engine, const InputModel *inputs, QObject *parent = nullptr);
 
@@ -48,12 +47,12 @@ signals:
     void channelsChanged();
 
 private:
-    static bool validChannel(int channel) { return channel >= 0 && channel < OverlayChannelCount; }
+    static bool validChannel(int channel) { return isOverlayChannel(channel); }
     QVariantList channelsForQml() const;
 
     QPointer<Engine> m_engine;
     const InputModel *m_inputs = nullptr;
-    Channels m_channels{NoInput, NoInput, NoInput, NoInput};
+    Channels m_channels = noOverlays();
 };
 
 } // namespace fourclip

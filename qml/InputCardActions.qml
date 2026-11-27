@@ -3,7 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-// Botões do rodapé do cartão: overlays 1–4, mudo e Cut (direto para o program).
+// Botões do rodapé do cartão: overlays 1–3, mudo e Cut (direto para o program).
 RowLayout {
     id: actions
 
@@ -15,7 +15,7 @@ RowLayout {
     spacing: 3
 
     Repeater {
-        model: 4
+        model: App.overlays.channelCount
 
         delegate: TButton {
             required property int index

@@ -11,7 +11,7 @@ const starting: FourclipState = {
 };
 
 describe('reduceFourclipState', () => {
-  it('aplica o state completo e mantém os quatro overlays', () => {
+  it('aplica o state completo e mantém os três overlays', () => {
     const next = reduceFourclipState(emptyFourclipState, {
       type: 'state',
       state: {
@@ -31,7 +31,7 @@ describe('reduceFourclipState', () => {
       },
     });
     expect(next).toMatchObject({ ftb: true, recording: true, multiCorder: true, replay: false });
-    expect(next.overlays).toHaveLength(4);
+    expect(next.overlays).toHaveLength(3);
     expect(next.inputs.map((input) => input.state)).toEqual(['program', 'preview']);
     expect(next.audio.channels[0].volumeDb).toBe(-1.9);
     expect(next.transitions[0].durationMs).toBe(500);

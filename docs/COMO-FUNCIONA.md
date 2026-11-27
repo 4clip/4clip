@@ -29,7 +29,7 @@ gravação, telão e transmissão para a internet.
 
 | Área | Recursos |
 |---|---|
-| Corte | Preview/program, transições, T-bar, FTB, overlays 1 a 4 |
+| Corte | Preview/program, transições, T-bar, FTB, overlays 1 a 3 |
 | Inputs | Câmera, mídia, títulos, Navegador, Stream (SRT, RTMP, HLS), NDI |
 | Áudio | Mixer com buses A a E |
 | Saídas | Saídas externas 1 a 4 (monitor, janela, NDI, SDI ou câmera virtual), multiview |

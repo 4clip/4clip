@@ -188,12 +188,12 @@ private slots:
 
     void overlayInReplacesOtherInputOnChannel()
     {
-        overlays->toggle(3, Lyrics);
-        setTriggers(Hymn, {overlayIn(Trigger::When::OnAir, 3, Logo)});
+        overlays->toggle(2, Lyrics);
+        setTriggers(Hymn, {overlayIn(Trigger::When::OnAir, 2, Logo)});
 
         switcher->cutDirect(Hymn);
 
-        QCOMPARE(overlays->channels()[3], Logo);
+        QCOMPARE(overlays->channels()[2], Logo);
     }
 
     void overlayOutClearsChannel()

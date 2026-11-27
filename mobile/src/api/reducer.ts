@@ -8,11 +8,12 @@ import type {
   FourclipState,
   Transition,
 } from './protocol';
+import { OVERLAY_CHANNEL_COUNT } from './protocol';
 
 export const emptyFourclipState: FourclipState = {
   program: null,
   preview: null,
-  overlays: [null, null, null, null],
+  overlays: Array(OVERLAY_CHANNEL_COUNT).fill(null),
   ftb: false,
   recording: false,
   streaming: false,
@@ -31,9 +32,10 @@ function record(value: unknown): UnknownRecord {
   return value !== null && typeof value === 'object' ? (value as UnknownRecord) : {};
 }
 
-function fourOverlays(value: unknown): FourclipState['overlays'] {
-  const overlays = Array.isArray(value) ? value.slice(0, 4) : [];
-  while (overlays.length < 4) overlays.push(null);
+// Lista mais longa (4clip antigo, com 4 canais) é cortada; mais curta, completada com vazios.
+function overlayChannels(value: unknown): FourclipState['overlays'] {
+  const overlays = Array.isArray(value) ? value.slice(0, OVERLAY_CHANNEL_COUNT) : [];
+  while (overlays.length < OVERLAY_CHANNEL_COUNT) overlays.push(null);
   return overlays as FourclipState['overlays'];
 }
 
@@ -58,7 +60,7 @@ function applyFullState(state: FourclipState, raw: unknown): FourclipState {
   const inputs = Array.isArray(next.inputs) ? (next.inputs as FourclipInput[]) : [];
   const program = (next.program as FourclipInput | null | undefined) ?? null;
   const preview = (next.preview as FourclipInput | null | undefined) ?? null;
-  const overlays = fourOverlays(next.overlays);
+  const overlays = overlayChannels(next.overlays);
   return {
     ...state,
     program,
@@ -117,7 +119,7 @@ export function reduceFourclipState(state: FourclipState, message: unknown): Fou
       next = { ...state, preview: (data.input as FourclipInput | null | undefined) ?? null };
       break;
     case 'overlays':
-      next = { ...state, overlays: fourOverlays(data.overlays) };
+      next = { ...state, overlays: overlayChannels(data.overlays) };
       break;
     case 'ftb':
       next = { ...state, ftb: Boolean(data.active) };

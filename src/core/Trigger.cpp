@@ -1,5 +1,7 @@
 #include "Trigger.h"
 
+#include "OverlayChannels.h"
+
 #include <QString>
 
 #include <array>
@@ -53,6 +55,13 @@ bool hasTarget(Trigger::Action action, const QString &pluginAction, const QStrin
     return true;
 }
 
+// Gatilho de overlay num canal que não existe mais (o OV4 dos presets antigos) sai ao abrir.
+bool channelExists(Trigger::Action action, int channel)
+{
+    const bool usesChannel = action == Trigger::Action::OverlayIn || action == Trigger::Action::OverlayOut;
+    return !usesChannel || isOverlayChannel(channel);
+}
+
 } // namespace
 
 QVariantList Trigger::toList(const QList<Trigger> &triggers)
@@ -82,10 +91,11 @@ QList<Trigger> Trigger::fromList(const QVariantList &list)
             continue;
         const QString pluginAction = map.value(QStringLiteral("pluginAction")).toString();
         const QString webhook = map.value(QStringLiteral("webhook")).toString();
-        if (!hasTarget(*action, pluginAction, webhook))
+        const int channel = map.value(QStringLiteral("channel"), 0).toInt();
+        if (!hasTarget(*action, pluginAction, webhook) || !channelExists(*action, channel))
             continue;
-        triggers.append({*when, *action, map.value(QStringLiteral("channel"), 0).toInt(),
-                         map.value(QStringLiteral("input"), NoInput).toInt(), pluginAction, webhook});
+        triggers.append({*when, *action, channel, map.value(QStringLiteral("input"), NoInput).toInt(), pluginAction,
+                         webhook});
     }
     return triggers;
 }

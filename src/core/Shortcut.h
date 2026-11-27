@@ -19,7 +19,7 @@ struct Shortcut
         PreviewInput,   // input da posição `number` da grade (ou `input`) vai para o preview
         CutInput,       // input da posição `number` (ou `input`) direto para o ar
         TakeInput,      // input `input` (ou posição) vai ao ar com Quick Play
-        OverlayToggle,  // overlay `number` (1–4) liga/desliga com o input do preview (ou `input`)
+        OverlayToggle,  // overlay `number` (1–3) liga/desliga com o input do preview (ou `input`)
         NextItem,       // próximo item/página do que está no ar (lista, slides)
         PreviousItem,
         FirstItem,      // volta ao primeiro item/página/tela do que está no ar ("Reiniciar")
@@ -37,7 +37,7 @@ struct Shortcut
     // MIDI ("midi:note:1:60:APC mini mk2", veja MidiMessage).
     QString keys;
     Action action = Action::Cut;
-    int number = 0;            // posição na grade (1…) ou canal de overlay (1–4)
+    int number = 0;            // posição na grade (1…) ou canal de overlay (1–3)
     InputId input = NoInput;   // input específico (só em atalhos do preset)
     QString transition;        // nome, para Action::Transition
     bool presetScoped = false; // true: guardado no preset
@@ -61,7 +61,7 @@ struct Shortcut
     static QList<Shortcut> fromList(const QVariantList &list, bool presetScoped);
 
     // Atalhos de fábrica (gerais), no Mac: Espaço = CUT, Enter = Quick Play, 1–9 = preview,
-    // ⌘1–9 = direto no ar, ⌃1–4 = overlays, → / ← = próximo/anterior item, B = FTB,
+    // ⌘1–9 = direto no ar, ⌃1–3 = overlays, → / ← = próximo/anterior item, B = FTB,
     // ⌘⇧R = gravar, ⌘⇧L = transmitir, ? = lista dos atalhos, F9 = salvar replay. O MultiCorder
     // não tem tecla de fábrica.
     static QList<Shortcut> defaults();

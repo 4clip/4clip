@@ -4,6 +4,7 @@
 #include "AudioMixes.h"
 #include "AudioSettings.h"
 #include "Input.h"
+#include "OverlayChannels.h"
 #include "OutputSettings.h"
 #include "Playlist.h"
 #include "PresetParts.h"
@@ -20,12 +21,8 @@
 #include <QList>
 #include <QString>
 
-#include <array>
 
 namespace fourclip {
-
-inline constexpr int OverlayChannelCount = 4;
-static_assert(RundownOverlayChannels == OverlayChannelCount, "itens da Programação ligam os mesmos canais");
 
 struct VideoFormat
 {
@@ -84,7 +81,7 @@ struct Project
 
     InputId program = NoInput;
     InputId preview = NoInput;
-    std::array<InputId, OverlayChannelCount> overlays{NoInput, NoInput, NoInput, NoInput};
+    OverlayChannels overlays = noOverlays();
 };
 
 } // namespace fourclip

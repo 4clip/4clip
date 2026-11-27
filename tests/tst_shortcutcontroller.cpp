@@ -353,6 +353,9 @@ private slots:
         QVariantMap far = base;
         far.insert(QStringLiteral("number"), 15);
         QVERIFY(shortcuts->add(far).isEmpty());
+        QVariantMap retired = base; // o OV4 dos presets antigos
+        retired.insert(QStringLiteral("number"), LegacyOverlayChannelCount);
+        QVERIFY(shortcuts->add(retired).isEmpty());
         QVariantMap ok = base;
         ok.insert(QStringLiteral("number"), 2);
         QVERIFY(!shortcuts->add(ok).isEmpty());

@@ -8,6 +8,8 @@
 #include <QTemporaryDir>
 #include <QTest>
 
+#include <algorithm>
+
 using namespace fourclip;
 
 // Arquivo .4clip: ida e volta sem perder nada, versões, tipos desconhecidos e mídias faltando.
@@ -16,6 +18,40 @@ class TestProjectSerializer : public QObject
     Q_OBJECT
 
 private:
+    static QJsonObject withItemOverlays(QJsonObject rundown, const QJsonArray &overlays)
+    {
+        QJsonArray items = rundown.value(QStringLiteral("items")).toArray();
+        QJsonObject first = items.at(0).toObject();
+        first.insert(QStringLiteral("overlays"), overlays);
+        items.replace(0, first);
+        rundown.insert(QStringLiteral("items"), items);
+        return rundown;
+    }
+
+    // Um gatilho no canal 4 (índice 3, que não existe mais) e outro no último canal de hoje.
+    static QJsonArray withFirstInputTriggers(QJsonArray inputs, InputId input)
+    {
+        const auto overlayIn = [input](int channel) {
+            return QJsonObject{{QStringLiteral("when"), QStringLiteral("onAir")},
+                               {QStringLiteral("action"), QStringLiteral("overlayIn")},
+                               {QStringLiteral("channel"), channel},
+                               {QStringLiteral("input"), input}};
+        };
+        QJsonObject first = inputs.at(0).toObject();
+        first.insert(QStringLiteral("triggers"), QJsonArray{overlayIn(LegacyOverlayChannelCount - 1),
+                                                            overlayIn(OverlayChannelCount - 1)});
+        inputs.replace(0, first);
+        return inputs;
+    }
+
+    static QJsonObject overlayShortcut(int number)
+    {
+        return {{QStringLiteral("id"), QStringLiteral("overlay-%1").arg(number)},
+                {QStringLiteral("keys"), QStringLiteral("Meta+%1").arg(number)},
+                {QStringLiteral("action"), QStringLiteral("overlayToggle")},
+                {QStringLiteral("number"), number}};
+    }
+
     static Project richProject()
     {
         Project project = makeDemoProject();
@@ -398,6 +434,38 @@ private slots:
         QCOMPARE(cue.key, withCue.cue.key);
         QCOMPARE(cue.label, withCue.cue.label);
         QCOMPARE(cue.params.value(QStringLiteral("hymn")).toInt(), 123);
+    }
+
+    // Presets de quando havia 4 canais: o overlay 4 abre desligado, e o OV4 dos itens da
+    // Programação, dos gatilhos e dos atalhos do preset some sem derrubar o resto.
+    void legacyFourthOverlayIsDroppedOnLoad()
+    {
+        Project original = makeDemoProject();
+        const InputId logo = original.inputs.last().id;
+        RundownItem item;
+        item.id = 1;
+        item.input = original.inputs.first().id;
+        original.rundown.items = {item};
+        QJsonObject root = rootOf(original);
+        root.insert(QStringLiteral("overlays"), QJsonArray{NoInput, NoInput, NoInput, logo});
+        root.insert(QStringLiteral("rundown"), withItemOverlays(root.value(QStringLiteral("rundown")).toObject(),
+                                                                QJsonArray{NoInput, NoInput, NoInput, logo}));
+        root.insert(QStringLiteral("inputs"),
+                    withFirstInputTriggers(root.value(QStringLiteral("inputs")).toArray(), logo));
+        root.insert(PresetParts::ShortcutsName, QJsonArray{overlayShortcut(4), overlayShortcut(3)});
+
+        Project back;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(QJsonDocument(root).toJson(), &back, &error));
+        QCOMPARE(int(back.overlays.size()), OverlayChannelCount);
+        QVERIFY(std::find(back.overlays.cbegin(), back.overlays.cend(), logo) == back.overlays.cend());
+        const RundownOverlays &itemOverlays = back.rundown.items.constFirst().overlays;
+        QVERIFY(std::find(itemOverlays.cbegin(), itemOverlays.cend(), logo) == itemOverlays.cend());
+        const QList<Trigger> &triggers = back.inputs.constFirst().triggers;
+        QCOMPARE(triggers.size(), 1);
+        QCOMPARE(triggers.constFirst().channel, OverlayChannelCount - 1);
+        QCOMPARE(back.shortcuts.size(), 1);
+        QCOMPARE(back.shortcuts.constFirst().number, OverlayChannelCount);
     }
 
     void unknownPartNamesAreIgnored()

@@ -11,9 +11,9 @@ namespace fourclip {
 
 // Saída final da libobs, por canais:
 //   canal 0      transição ativa (program e transições)
-//   canais 1–4   overlays 1–4
-//   canal 5      preto do FTB (fica por cima de tudo)
-//   canal 6      trilha do stinger (cena com o item em escala 0: só som; ObsStinger)
+//   canais 1–3   overlays 1–3 (OverlayChannelCount)
+//   canal 4      preto do FTB (fica por cima de tudo)
+//   canal 5      trilha do stinger (cena com o item em escala 0: só som; ObsStinger)
 // As transições vêm de ObsTransitionSet (o fim delas também é avisado por ele).
 class ObsProgramBus
 {

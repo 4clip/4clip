@@ -83,10 +83,10 @@ private slots:
 
     void resetDropsUnknownInputs()
     {
-        overlays->reset({5, 999, NoInput, 9});
+        overlays->reset({5, 999, 9});
         QCOMPARE(overlays->channels()[0], 5);
         QCOMPARE(overlays->channels()[1], NoInput);
-        QCOMPARE(overlays->channels()[3], 9);
+        QCOMPARE(overlays->channels()[2], 9);
         QCOMPARE(engine->overlayCalls.size(), OverlayChannelCount);
     }
 };

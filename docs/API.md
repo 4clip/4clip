@@ -238,7 +238,7 @@ Eventos causados pela função (ex.: `program`) podem chegar antes do `result`.
     "wsPort": 4600,
     "program":  {"id": 1, "number": 1, "name": "Câmera Púlpito"},
     "preview":  {"id": 4, "number": 4, "name": "Boas-vindas"},
-    "overlays": [null, {"id": 9, "number": 9, "name": "Logo da igreja"}, null, null],
+    "overlays": [null, {"id": 9, "number": 9, "name": "Logo da igreja"}, null],
     "ftb": false,
     "recording": true,
     "streaming": false,
@@ -384,7 +384,7 @@ permissão `read`):
 |---|---|
 | `program` | `{"input": {...} \| null}` |
 | `preview` | `{"input": {...} \| null}` |
-| `overlays` | `{"overlays": [4 itens: {...} \| null]}` |
+| `overlays` | `{"overlays": [3 itens: {...} \| null]}` |
 | `ftb` | `{"active": true \| false}` (Fade to Black) |
 | `recording` | `{"active": true \| false}` |
 | `streaming` | `{"active": true \| false}` |
@@ -624,10 +624,11 @@ program por engano.
 | `SetTransitionDuration1` … `SetTransitionDuration4` | `value` (ms) | `inputs` | Troca a duração do botão, ajustada a 100–10000 ms. Num botão Cut, falha. |
 | `PreviewInput` | `input` | `inputs` | Põe o input no preview. |
 | `CutDirect` | `input` | `inputs` | Põe o input direto no program, sem mexer no preview. |
-| `OverlayInput1` … `OverlayInput4` | `input` (opcional; padrão: o do preview) | `inputs` | Liga o input no overlay; se ele já está lá, desliga. |
-| `OverlayInput1In` … `OverlayInput4In` | `input` (opcional; padrão: o do preview) | `inputs` | Liga o input no overlay (se já está, nada muda). |
-| `OverlayInput1Out` … `OverlayInput4Out` | | `inputs` | Desliga o overlay. |
-| `OverlayInputAllOff` | | `inputs` | Desliga os quatro overlays. |
+| `OverlayInput1` … `OverlayInput3` | `input` (opcional; padrão: o do preview) | `inputs` | Liga o input no overlay; se ele já está lá, desliga. |
+| `OverlayInput1In` … `OverlayInput3In` | `input` (opcional; padrão: o do preview) | `inputs` | Liga o input no overlay (se já está, nada muda). |
+| `OverlayInput1Out` … `OverlayInput3Out` | | `inputs` | Desliga o overlay. |
+| `OverlayInputAllOff` | | `inputs` | Desliga todos os overlays. |
+| `OverlayInput4`, `OverlayInput4In`, `OverlayInput4Out` | | `inputs` | Sempre falham com `"O overlay 4 não existe: o 4clip tem os overlays 1 a 3."` (versões até a 0.2.3 tinham 4 canais, como o vMix). |
 | `FadeToBlack` | | `inputs` | Liga/desliga o Fade to Black. |
 | `StartRecording` | | `broadcast` | Começa a gravar (se já grava, nada muda). Falha se a gravação não está configurada. |
 | `StopRecording` | | `broadcast` | Para a gravação, **sem pedir confirmação** ao operador. |

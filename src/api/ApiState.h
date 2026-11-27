@@ -19,7 +19,7 @@ class ApiState : public QObject
 public:
     explicit ApiState(ApiTargets targets, QObject *parent = nullptr);
 
-    // {project, host, httpPort, wsPort, program, preview, overlays[4], ftb, recording, streaming,
+    // {project, host, httpPort, wsPort, program, preview, overlays[OverlayChannelCount], ftb, recording, streaming,
     //  multiCorder, replay, inputs:[{id, number, name, kind, state, signal?, reason?}], audio, transitions,
     //  e os estados de plugins ativos ("hymnal")} (multiCorder, replay, audio e transitions só
     //  com os controladores; audio em ApiAudioState, transitions em ApiTransitionState)

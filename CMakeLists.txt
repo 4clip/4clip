@@ -561,6 +561,7 @@ qt_add_qml_module(fourclipui
         src/core/RundownTimeline.cpp
         src/core/RundownTimeline.h
         src/core/Rundown.cpp
+        src/core/OverlayChannels.h
         src/core/Rundown.h
         src/core/MultiCorderSettings.cpp
         src/core/MultiCorderSettings.h

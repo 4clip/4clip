@@ -10,7 +10,7 @@ export function createInitialState() {
     wsPort: null,
     program: inputs[0],
     preview: inputs[2],
-    overlays: [null, null, null, null],
+    overlays: [null, null, null],
     ftb: false,
     recording: false,
     streaming: false,

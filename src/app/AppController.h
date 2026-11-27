@@ -118,7 +118,7 @@ class WorkspaceController;
 //   App.preferences  preferências deste computador (pasta de mídia, fechar, repouso, tema)
 //   App.switcher  preview, program, transições, FTB
 //   App.transitions  os 4 botões de transição (Configurações › Transições)
-//   App.overlays  overlays 1–4
+//   App.overlays  overlays 1–3
 //   App.output    gravação, transmissão, tela cheia
 //   App.multiCorder / App.replay  MultiCorder (ISO por input) e replay (últimos segundos)
 //   App.updates   atualização do próprio 4clip (procurar, baixar fora do ar, instalar ao fechar)

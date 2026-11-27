@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-// O que vai para o ar: program + transição em andamento + overlays 1–4 + FTB.
+// O que vai para o ar: program + transição em andamento + overlays 1–3 + FTB.
 // Usado no monitor de program e na saída em tela cheia.
 Item {
     id: root

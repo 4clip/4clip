@@ -93,6 +93,7 @@ private:
     void add(const QString &name, ApiPermission permission, Function function);
     void addSwitcherFunctions();
     void addOverlayFunctions();
+    void addRetiredOverlayFunctions();
     void addOutputFunctions();
     void addMediaFunctions();
     void addCaptureFunctions();

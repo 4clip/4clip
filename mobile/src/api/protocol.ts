@@ -53,10 +53,14 @@ export interface Transition {
   durationMs: number;
 }
 
+/** Canais de overlay do 4clip (OV1–OV3; versões até a 0.2.3 mandavam 4). */
+export const OVERLAY_CHANNEL_COUNT = 3;
+
 export interface FourclipState {
   program: FourclipInput | null;
   preview: FourclipInput | null;
-  overlays: [FourclipInput | null, FourclipInput | null, FourclipInput | null, FourclipInput | null];
+  /** Um por canal (OVERLAY_CHANNEL_COUNT); `null` quando o canal está vazio. */
+  overlays: (FourclipInput | null)[];
   ftb: boolean;
   recording: boolean;
   streaming: boolean;

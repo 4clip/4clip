@@ -18,7 +18,7 @@ RowLayout {
     Text {
         Layout.fillWidth: true
         text: footer.form.problem.length > 0 ? footer.form.problem
-            : footer.form.kind === InputKind.Browser ? qsTr("Overlays com fundo transparente funcionam melhor como Overlay 1–4, por cima da câmera.")
+            : footer.form.kind === InputKind.Browser ? qsTr("Overlays com fundo transparente funcionam melhor como Overlay 1–3, por cima da câmera.")
             : qsTr("Dê um nome que o voluntário reconheça na hora, como “Câmera Púlpito”.")
         color: footer.form.problem.length > 0 ? Theme.warning : Theme.textSecondary
         font.family: Theme.sans

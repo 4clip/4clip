@@ -128,7 +128,7 @@ private slots:
     {
         QVERIFY(run(QStringLiteral("cUT")).ok);
         QCOMPARE(switcher->programId(), 4);
-        QVERIFY(functions->names().contains(QStringLiteral("overlayinput4out")));
+        QVERIFY(functions->names().contains(QStringLiteral("overlayinput3out")));
     }
 
     void unknownFunctionFails()
@@ -246,10 +246,26 @@ private slots:
     void overlayAllOff()
     {
         run(QStringLiteral("OverlayInput1In"), {{QStringLiteral("input"), QStringLiteral("5")}});
-        run(QStringLiteral("OverlayInput4In"), {{QStringLiteral("input"), QStringLiteral("9")}});
+        run(QStringLiteral("OverlayInput3In"), {{QStringLiteral("input"), QStringLiteral("9")}});
         QVERIFY(run(QStringLiteral("OverlayInputAllOff")).ok);
         for (InputId channel : overlays->channels())
             QCOMPARE(channel, NoInput);
+    }
+
+    // O 4clip tem 3 canais; integrações feitas com 4 recebem o motivo, não "função desconhecida".
+    void fourthOverlayIsRefusedWithReason()
+    {
+        for (const QString &name : {QStringLiteral("OverlayInput4"), QStringLiteral("OverlayInput4In"),
+                                    QStringLiteral("OverlayInput4Out")}) {
+            const ApiResult result = runWithInput(name, QStringLiteral("9"));
+            QVERIFY2(!result.ok, qPrintable(name));
+            QVERIFY2(!result.isForbidden(), qPrintable(name));
+            QVERIFY2(result.error.contains(QStringLiteral("overlay 4")), qPrintable(result.error));
+            QVERIFY2(!result.error.contains(QStringLiteral("desconhecida")), qPrintable(result.error));
+        }
+        for (InputId channel : overlays->channels())
+            QCOMPARE(channel, NoInput);
+        QVERIFY(!run(QStringLiteral("OverlayInput5In")).error.isEmpty());
     }
 
     void fadeToBlackToggles()

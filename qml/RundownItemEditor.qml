@@ -73,7 +73,7 @@ RundownEditorFrame {
         info: qsTr("Ligam no canal quando este item vai ao ar e desligam quando ele sai. Escolher aqui não muda nada no ar agora.")
 
         Repeater {
-            model: 4 // os canais OV1–OV4 do switcher
+            model: App.overlays.channelCount // os mesmos canais do switcher
 
             delegate: RowLayout {
                 id: overlayRow

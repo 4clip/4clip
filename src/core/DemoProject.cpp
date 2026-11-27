@@ -87,7 +87,7 @@ Project makeDemoProject()
 
     project.program = 1;
     project.preview = 4;
-    project.overlays = {NoInput, 9, NoInput, NoInput}; // logo no canto; o Pregador entra como overlay pelo operador
+    project.overlays = {NoInput, 9, NoInput}; // logo no canto; o Pregador entra como overlay pelo operador
 
     return project;
 }

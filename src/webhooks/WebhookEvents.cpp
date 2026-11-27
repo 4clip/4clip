@@ -89,7 +89,7 @@ const QList<WebhookEventInfo> Events {
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando um input Stream não consegue receber: a porta em que ele espera o sinal está em uso por outro programa."),
         R"({"input":{"id":13,"number":7,"name":"Celular · SRT","type":"stream"},"reason":"port_in_use","port":9000})"),
     event("overlay.on", "overlay", QT_TRANSLATE_NOOP("WebhookEvents", "Overlay ligado"),
-        QT_TRANSLATE_NOOP("WebhookEvents", "Quando um overlay (1 a 4) entra na tela."),
+        QT_TRANSLATE_NOOP("WebhookEvents", "Quando um overlay (1 a 3) entra na tela."),
         R"({"overlay":1,"input":{"id":10,"number":8,"name":"Lower third pregador","type":"title"}})"),
     event("overlay.off", "overlay", QT_TRANSLATE_NOOP("WebhookEvents", "Overlay desligado"),
         QT_TRANSLATE_NOOP("WebhookEvents", "Quando um overlay sai da tela."),

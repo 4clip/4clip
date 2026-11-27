@@ -59,7 +59,7 @@ private slots:
         overlays = new OverlayController(engine, inputs, this);
         library = new InputsController(engine, inputs, switcher, overlays, this);
         switcher->reset(1, 4);
-        overlays->reset({5, 9, NoInput, NoInput});
+        overlays->reset({5, 9, NoInput});
     }
 
     void cleanup()

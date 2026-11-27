@@ -10,15 +10,6 @@
 
 namespace fourclip {
 
-namespace {
-
-bool validChannel(int channel)
-{
-    return channel >= 0 && channel < OverlayChannelCount;
-}
-
-} // namespace
-
 TriggerController::TriggerController(InputModel *inputs, SwitcherController *switcher, OverlayController *overlays,
                                      OutputController *output, QObject *parent)
     : QObject(parent)
@@ -102,7 +93,7 @@ void TriggerController::sendWebhook(const Trigger &trigger, InputId owner)
 // OverlayController só tem toggle: chamar apenas quando o input ainda não está no canal.
 void TriggerController::showOverlay(int channel, InputId input)
 {
-    if (!validChannel(channel) || !m_inputs->contains(input))
+    if (!isOverlayChannel(channel) || !m_inputs->contains(input))
         return;
     if (m_overlays->channels()[std::size_t(channel)] == input)
         return;
@@ -112,7 +103,7 @@ void TriggerController::showOverlay(int channel, InputId input)
 
 void TriggerController::clearOverlay(int channel)
 {
-    if (!validChannel(channel))
+    if (!isOverlayChannel(channel))
         return;
     qCInfo(lcSwitcher) << "Gatilho: overlay" << channel + 1 << "desliga";
     m_overlays->clear(channel);

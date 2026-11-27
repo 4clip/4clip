@@ -21,7 +21,7 @@ No Windows e no Linux, troque ⌘ por Ctrl e ⌃ por Meta (tecla Windows).
 | Enter | Quick Play | o preview vai ao ar com a transição padrão (o 1º botão de transição) ou com a transição própria do input |
 | 1 … 9 | Input no preview | 1º … 9º input da grade |
 | ⌘1 … ⌘9 | Input direto no ar | 1º … 9º input da grade |
-| ⌃1 … ⌃4 | Overlay liga/desliga | overlay 1 … 4, com o input do preview |
+| ⌃1 … ⌃3 | Overlay liga/desliga | overlay 1 … 3, com o input do preview |
 | → / ← | Próximo / anterior item ou página | o que está no ar (lista, slides) |
 | Home | Reiniciar (primeiro item ou página) | o que está no ar: lista, slides ou a primeira tela do Hinário |
 | B | FTB (tela preta) | aperte de novo para voltar |

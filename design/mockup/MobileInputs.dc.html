@@ -142,7 +142,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
   </main>
 
   <section aria-label="Overlays e FTB" style="flex: 0 0 auto; display: flex; gap: 6px; padding: 8px 12px; border-top: 1px solid #23262E; background: #101216">
-    <sc-for list="{{overlays}}" as="ov" hint-placeholder-count="4">
+    <sc-for list="{{overlays}}" as="ov" hint-placeholder-count="3">
       <button onClick="{{ov.toggle}}" aria-pressed="{{ov.on}}" aria-label="{{ov.label}}" style="flex: 1 1 0; min-width: 0; height: 48px; padding: 0 6px; border-radius: 8px; border: 1px solid {{ov.bd}}; background: {{ov.bg}}; color: #E6E8EC; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1px; text-align: left">
         <span style="font-size: 11px; font-weight: 700">OV {{ov.n}}</span>
         <span style="width: 100%; font-size: 10.5px; color: {{ov.sub}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ov.name}}</span>
@@ -265,8 +265,8 @@ class Component extends DCLogic {
       };
     });
 
-    const ovAssign = { 1: 5, 2: 9, 3: 7, 4: null };
-    const overlays = [1, 2, 3, 4].map((n) => {
+    const ovAssign = { 1: 5, 2: 9, 3: 7 };
+    const overlays = [1, 2, 3].map((n) => {
       const id = ovAssign[n];
       const on = !!id && !!s.ovOn[n];
       const name = id ? byId[id].name : 'Vazio';

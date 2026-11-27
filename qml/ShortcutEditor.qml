@@ -107,7 +107,7 @@ Rectangle {
                 Accessible.name: qsTr("Função do atalho")
                 onActivated: {
                     editor.action = currentValue
-                    // Posição da grade (até 20) não é canal de overlay (1–4).
+                    // Posição da grade (até 20) não é canal de overlay (1–3).
                     if (editor.isOverlay && editor.number > App.overlays.channelCount)
                         editor.number = 1
                 }

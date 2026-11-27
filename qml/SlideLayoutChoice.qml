@@ -12,7 +12,7 @@ FormField {
     readonly property string current: form ? form.value("slideLayout", "fullScreen") : "fullScreen"
 
     label: qsTr("Modelo")
-    info: qsTr("Lower third ocupa só uma faixa embaixo: use como Overlay 1–4 para aparecer por cima de qualquer câmera.")
+    info: qsTr("Lower third ocupa só uma faixa embaixo: use como Overlay 1–3 para aparecer por cima de qualquer câmera.")
 
     RowLayout {
         Layout.fillWidth: true

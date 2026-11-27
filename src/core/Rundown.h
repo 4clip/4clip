@@ -1,12 +1,12 @@
 #pragma once
 
 #include "InputId.h"
+#include "OverlayChannels.h"
 
 #include <QList>
 #include <QString>
 #include <QVariantMap>
 
-#include <array>
 #include <utility>
 
 namespace fourclip {
@@ -18,11 +18,11 @@ constexpr RundownItemId NoRundownItem = 0;
 constexpr RundownBlockId NoBlock = 0;
 // Bloco ou item sem hora marcada.
 constexpr int NoFixedMinute = -1;
-// Canais de overlay que um item pode ligar (os mesmos OV1–4 do switcher; Project.h confere).
-constexpr int RundownOverlayChannels = 4;
+// Canais de overlay que um item pode ligar (os mesmos OV1–OV3 do switcher).
+constexpr int RundownOverlayChannels = OverlayChannelCount;
 // Input de cada canal que o item liga ao ir ao ar; NoInput: o item não mexe no canal.
-using RundownOverlays = std::array<InputId, RundownOverlayChannels>;
-constexpr RundownOverlays NoRundownOverlays{NoInput, NoInput, NoInput, NoInput};
+using RundownOverlays = OverlayChannels;
+constexpr RundownOverlays NoRundownOverlays = noOverlays();
 
 // Pedido ao plugin dono do input antes de o item ir ao ar (ex.: abrir o hino 15 no input
 // Hinário). Vazio (sem ação) na maioria dos itens.

@@ -1,5 +1,7 @@
 #include "Shortcut.h"
 
+#include "OverlayChannels.h"
+
 #include <QVariantMap>
 
 #include <array>
@@ -11,7 +13,6 @@ namespace {
 
 constexpr int GridShortcuts = 9;
 const QString PluginKeyPrefix = QStringLiteral("plugin:");
-constexpr int OverlayShortcuts = 4;
 
 const std::array<std::pair<Shortcut::Action, QLatin1String>, 17> ActionNames{{
     {Shortcut::Action::Cut, QLatin1String("cut")},
@@ -41,6 +42,12 @@ Shortcut make(const QString &id, const QString &keys, Shortcut::Action action, i
     shortcut.action = action;
     shortcut.number = number;
     return shortcut;
+}
+
+// O canal no atalho é o número da tela (1…). Atalho do OV4 dos presets antigos não abre.
+bool overlayChannelExists(const Shortcut &shortcut)
+{
+    return shortcut.action != Shortcut::Action::OverlayToggle || isOverlayChannel(shortcut.number - 1);
 }
 
 } // namespace
@@ -133,7 +140,7 @@ QList<Shortcut> Shortcut::fromList(const QVariantList &list, bool presetScoped)
         shortcut.presetScoped = presetScoped;
         if (shortcut.id.isEmpty() || shortcut.keys.isEmpty())
             continue;
-        if (usesPluginAction(shortcut.action) && shortcut.pluginAction.isEmpty())
+        if ((usesPluginAction(shortcut.action) && shortcut.pluginAction.isEmpty()) || !overlayChannelExists(shortcut))
             continue;
         shortcuts.append(shortcut);
     }
@@ -152,7 +159,7 @@ QList<Shortcut> Shortcut::defaults()
         // ele chega como "!", "@"... e muda com o layout do teclado.
         list.append(make(QStringLiteral("cut-%1").arg(n), QStringLiteral("Ctrl+%1").arg(n), Action::CutInput, n));
     }
-    for (int n = 1; n <= OverlayShortcuts; ++n)
+    for (int n = 1; n <= OverlayChannelCount; ++n)
         // ⌃+número ("Meta" no texto portável é a tecla Control no Mac).
         list.append(make(QStringLiteral("overlay-%1").arg(n), QStringLiteral("Meta+%1").arg(n), Action::OverlayToggle, n));
     list.append({

@@ -191,7 +191,7 @@ QList<AssistantAction> ActionCatalog::overlayActions()
                               QStringLiteral("Desliga o overlay %1.").arg(channel)));
     }
     actions.append(action(QStringLiteral("OverlayInputAllOff"), tr("Tirar todos os overlays"), ActionRisk::OnAir,
-                          QStringLiteral("Desliga os quatro overlays.")));
+                          QStringLiteral("Desliga todos os overlays.")));
     return actions;
 }
 

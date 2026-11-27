@@ -2,9 +2,9 @@ import { refreshTallies } from './state.mjs';
 
 export const INPUT_FUNCTIONS = new Set([
   'cut', 'fade', 'quickplay', 'transition', 'previewinput', 'cutdirect',
-  'overlayinput1', 'overlayinput2', 'overlayinput3', 'overlayinput4',
-  'overlayinput1in', 'overlayinput2in', 'overlayinput3in', 'overlayinput4in',
-  'overlayinput1out', 'overlayinput2out', 'overlayinput3out', 'overlayinput4out',
+  'overlayinput1', 'overlayinput2', 'overlayinput3',
+  'overlayinput1in', 'overlayinput2in', 'overlayinput3in',
+  'overlayinput1out', 'overlayinput2out', 'overlayinput3out',
   'overlayinputalloff', 'fadetoblack', 'nextitem', 'previousitem',
   ...[1, 2, 3, 4].flatMap((number) => [
     `transition${number}`, `stinger${number}`,
@@ -110,7 +110,7 @@ function setOverlay(context, index, input) {
 
 function overlaysOff(state, emit) {
   if (state.overlays.every((input) => input === null)) return success();
-  state.overlays = [null, null, null, null];
+  state.overlays = state.overlays.map(() => null);
   refreshTallies(state);
   emit('overlays', { overlays: state.overlays });
   return success();

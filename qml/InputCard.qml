@@ -6,7 +6,7 @@ import QtQuick.Layouts
 // Cartão de input da grade. Clique na miniatura: manda para o preview; duplo clique: leva ao ar.
 // Cmd/Ctrl-clique e Shift-clique só selecionam (não mexem no preview); arrastar a miniatura leva
 // o cartão (ou a seleção) para outra posição ou para uma aba. Quem decide é a grade (InputGrid).
-// "Cut": manda direto para o program. 1–4: liga ou desliga como overlay.
+// "Cut": manda direto para o program. 1–3: liga ou desliga como overlay.
 Rectangle {
     id: card
 
