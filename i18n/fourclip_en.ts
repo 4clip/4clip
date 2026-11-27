@@ -5653,22 +5653,22 @@
 <context>
     <name>InputCard</name>
     <message>
-        <location filename="../qml/InputCard.qml" line="92"/>
+        <location filename="../qml/InputCard.qml" line="93"/>
         <source>Mandar %1 ao preview</source>
         <translation>Send %1 to preview</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="93"/>
+        <location filename="../qml/InputCard.qml" line="94"/>
         <source>Duplo clique leva ao ar. Cmd ou Shift-clique seleciona; arraste para reordenar ou para uma aba.</source>
         <translation>Double-click puts it on air. Cmd- or Shift-click selects; drag to reorder or onto a tab.</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="169"/>
+        <location filename="../qml/InputCard.qml" line="173"/>
         <source>PROGRAM</source>
         <translation>PROGRAM</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="169"/>
+        <location filename="../qml/InputCard.qml" line="173"/>
         <source>PREVIEW</source>
         <translation>PREVIEW</translation>
     </message>
@@ -5676,37 +5676,46 @@
 <context>
     <name>InputCardActions</name>
     <message>
-        <location filename="../qml/InputCardActions.qml" line="54"/>
-        <source>Opções de %1</source>
-        <translation>Options for %1</translation>
+    <message>
+        <location filename="../qml/InputCard.qml" line="173"/>
+        <source>SOM NO AR</source>
+        <translation>SOUND ON AIR</translation>
     </message>
     <message>
-        <location filename="../qml/InputCardActions.qml" line="33"/>
+        <location filename="../qml/InputCard.qml" line="175"/>
+        <source>O som de %1 está saindo sem o vídeo estar no ar</source>
+        <translation>The sound of %1 is going out without the video being on air</translation>
+    </message>
+        <location filename="../qml/InputCardActions.qml" line="37"/>
         <source>Tirar %1 do overlay %2</source>
         <translation>Remove %1 from overlay %2</translation>
     </message>
     <message>
-        <location filename="../qml/InputCardActions.qml" line="33"/>
+        <location filename="../qml/InputCardActions.qml" line="37"/>
         <source>Colocar %1 no overlay %2</source>
         <translation>Put %1 on overlay %2</translation>
     </message>
     <message>
-        <location filename="../qml/InputCardActions.qml" line="50"/>
         <source>Tirar mudo de %1</source>
         <translation>Unmute %1</translation>
     </message>
     <message>
-        <location filename="../qml/InputCardActions.qml" line="50"/>
+        <location filename="../qml/InputCardActions.qml" line="52"/>
+        <location filename="../qml/InputCardActions.qml" line="53"/>
+        <source>Opções de %1</source>
+        <translation>Options for %1</translation>
+    </message>
+    <message>
         <source>Mutar %1</source>
         <translation>Mute %1</translation>
     </message>
     <message>
-        <location filename="../qml/InputCardActions.qml" line="60"/>
+        <location filename="../qml/InputCardActions.qml" line="76"/>
         <source>Cut</source>
         <translation>Cut</translation>
     </message>
     <message>
-        <location filename="../qml/InputCardActions.qml" line="65"/>
+        <location filename="../qml/InputCardActions.qml" line="81"/>
         <source>Cortar %1 direto para o program</source>
         <translation>Cut %1 straight to program</translation>
     </message>
@@ -5728,6 +5737,59 @@
     <name>InputCatalog</name>
     <message>
         <location filename="../src/core/InputCatalog.cpp" line="22"/>
+<context>
+    <name>InputCardMuteButton</name>
+    <message>
+        <location filename="../qml/InputCardMuteButton.qml" line="17"/>
+        <source>O som está no ar</source>
+        <translation>The sound is on air</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardMuteButton.qml" line="18"/>
+        <source>Tocando fora do ar</source>
+        <translation>Playing off air</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardMuteButton.qml" line="19"/>
+        <source>Mudo</source>
+        <translation>Muted</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardMuteButton.qml" line="21"/>
+        <source>Sem som agora</source>
+        <translation>No sound now</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardMuteButton.qml" line="26"/>
+        <source>Som de %1: no ar</source>
+        <translation>Sound of %1: on air</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardMuteButton.qml" line="27"/>
+        <source>Som de %1: tocando, mas não sai. Entra quando %1 for ao ar.</source>
+        <translation>Sound of %1: playing, but not going out. It comes in when %1 goes on air.</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardMuteButton.qml" line="28"/>
+        <source>%1 está mudo</source>
+        <translation>%1 is muted</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardMuteButton.qml" line="30"/>
+        <source>Som de %1: parado</source>
+        <translation>Sound of %1: stopped</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardMuteButton.qml" line="42"/>
+        <source>Tirar mudo de %1</source>
+        <translation>Unmute %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardMuteButton.qml" line="42"/>
+        <source>Mutar %1</source>
+        <translation>Mute %1</translation>
+    </message>
+</context>
         <source>Câmeras e captura</source>
         <translation>Cameras and capture</translation>
     </message>

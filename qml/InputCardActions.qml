@@ -61,18 +61,10 @@ RowLayout {
         }
     }
 
-    TButton {
-        implicitWidth: 22
-        implicitHeight: 20
-        leftPadding: 0
-        rightPadding: 0
-        textSize: 10
-        text: actions.muted ? "×" : "♪"
-        fill: actions.muted ? Theme.dangerBg : Theme.button
-        stroke: actions.muted ? Theme.dangerBorder : Theme.fieldBorder
-        ink: actions.muted ? Theme.dangerText : Theme.textButton
-        Accessible.name: (actions.muted ? qsTr("Tirar mudo de %1") : qsTr("Mutar %1")).arg(actions.name)
-        onClicked: App.inputLibrary.toggleMute(actions.inputId)
+    InputCardMuteButton {
+        inputId: actions.inputId
+        name: actions.name
+        muted: actions.muted
     }
 
     TButton {

@@ -122,6 +122,8 @@ qt_add_qml_module(fourclipui
         qml/ComputerOutputCard.qml
         qml/ComputerOutputFields.qml
         qml/ComputerOutputPopover.qml
+        qml/InputCardMuteButton.qml
+        qml/InputCardSoundMeter.qml
         qml/InputFilterButton.qml
         qml/InputSoundModeChoice.qml
         qml/InputSoundPopover.qml

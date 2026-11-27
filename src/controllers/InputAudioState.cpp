@@ -25,7 +25,11 @@ InputAudioState::InputAudioState(Parts parts, QObject *parent)
     connect(parts.switcher, &SwitcherController::programIdChanged, this, &InputAudioState::refresh);
     connect(parts.switcher, &SwitcherController::previewIdChanged, this, &InputAudioState::refresh);
     connect(parts.overlays, &OverlayController::channelsChanged, this, &InputAudioState::refresh);
-    connect(parts.meters, &InputMeterFeed::levelsChanged, this, &InputAudioState::refresh);
+    connect(parts.meters, &InputMeterFeed::levelsChanged, this, [this] {
+        ++m_levelsRevision;
+        emit levelsChanged();
+        refresh();
+    });
     requestMeters();
     refresh();
 }
@@ -39,6 +43,16 @@ InputSound::State InputAudioState::state(InputId input) const
 bool InputAudioState::isOffScreen(InputId input) const
 {
     return InputSound::isOffScreen(state(input), contextOf(input));
+}
+
+double InputAudioState::levelLeftOf(int inputId) const
+{
+    return m_meters->level(inputId).leftDb;
+}
+
+double InputAudioState::levelRightOf(int inputId) const
+{
+    return m_meters->level(inputId).rightDb;
 }
 
 // O medidor de todo input com faixa: sem ele não dá para dizer "tocando".
@@ -64,6 +78,7 @@ void InputAudioState::refresh()
     }
     if (states != m_states) {
         m_states = states;
+        ++m_revision;
         emit statesChanged();
     }
     if (onAir == m_onAir && offScreen == m_offScreen)

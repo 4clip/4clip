@@ -162,13 +162,28 @@ Rectangle {
             }
         }
 
+        // Som saindo sem o vídeo no program: "SOM NO AR" no lugar do PREVIEW (a borda verde já diz).
+        readonly property bool soundOffScreen: App.inputSound.revision >= 0 && App.inputSound.offScreenOf(card.inputId)
+
         Tag {
-            visible: card.isProgram || card.isPreview
+            visible: card.isProgram || card.isPreview || thumb.soundOffScreen
             anchors.right: parent.right
             anchors.top: parent.top
             anchors.margins: 6
-            label: card.isProgram ? qsTr("PROGRAM") : qsTr("PREVIEW")
-            fill: card.isProgram ? Theme.programLabel : Theme.previewLabel
+            label: card.isProgram ? qsTr("PROGRAM") : thumb.soundOffScreen ? qsTr("SOM NO AR") : qsTr("PREVIEW")
+            fill: card.isProgram || thumb.soundOffScreen ? Theme.programLabel : Theme.previewLabel
+            Accessible.name: thumb.soundOffScreen ? qsTr("O som de %1 está saindo sem o vídeo estar no ar").arg(card.name) : label
+        }
+
+        InputCardSoundMeter {
+            visible: App.inputLibrary.hasAudio(card.kind) && soundState !== InputSound.Muted
+            anchors.right: parent.right
+            anchors.rightMargin: 4
+            anchors.top: parent.top
+            anchors.topMargin: 30
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: card.sequenceCount > 0 || card.mediaDuration > 0 ? 6 + 22 + 4 : 6
+            inputId: card.inputId
         }
 
         InputCardBadges {
