@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(4clip
-    VERSION 0.2.2
+    VERSION 0.2.3
     DESCRIPTION "Switcher de vídeo ao vivo para igrejas"
     LANGUAGES CXX)
 
