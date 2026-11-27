@@ -13,6 +13,8 @@ Popup {
     width: 260
     height: Math.min(360, list.contentHeight + 2 * padding + hint.height)
     closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutside
+    // Nunca sai da janela (com a faixa vazia, o menu abre do "Adicionar" perto da borda).
+    margins: 8
 
     // Ofertas de plugin lidas de novo a cada abertura (a fila do Hinário pode ter mudado).
     property int offersRevision: 0

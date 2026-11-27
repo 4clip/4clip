@@ -244,9 +244,12 @@ Item {
     RundownAddMenu {
         id: addMenu
 
+        // Alinha pela direita do botão (o "+ Adicionar" do cabeçalho); sem espaço à esquerda
+        // (o "Adicionar" da faixa vazia), pela esquerda. As margens mantêm o menu na janela.
         function openBelow(anchorItem: Item) {
             parent = anchorItem
-            x = anchorItem.width - width
+            const rightAligned = anchorItem.width - width
+            x = anchorItem.mapToItem(null, rightAligned, 0).x < margins ? 0 : rightAligned
             y = anchorItem.height + 4
             open()
         }
