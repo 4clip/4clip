@@ -25,6 +25,7 @@ Rectangle {
     required property string pluginStatus
     required property int missingFiles
     required property int signalState
+    required property var audio // InputAudio::toMap (modo do som, volume da faixa)
 
     // Marcado com Cmd/Shift-clique (a grade guarda a seleção).
     property bool selected: false
@@ -118,6 +119,7 @@ Rectangle {
             // Plugin tem os próprios botões (PluginCardActions); a posição dele vai para a barra
             // sob os monitores.
             count: card.kind === InputKind.Plugin ? 0 : card.sequenceCount
+            positionBottomMargin: card.media.timeline === true ? 6 + 22 + 4 : 6
         }
 
         // Input de plugin: estado e botões do plugin (ex.: Hinário).
@@ -130,10 +132,18 @@ Rectangle {
             }
         }
 
-        InputCardMedia {
-            anchors.fill: parent
+        // Acima do InputCardPointer (z): o ▶ recebe o clique; o resto da barra passa para ele.
+        InputCardTransport {
+            z: 1
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            inputId: card.inputId
+            name: card.name
             status: card.media
-            barColor: card.isProgram ? Theme.program : Theme.accent
+            alwaysOn: card.audio.audioMode === "alwaysOn"
+            muted: card.muted
+            missingFile: card.missingFiles > 0
         }
 
         // Realce discreto da seleção: um véu na cor de destaque.
@@ -182,7 +192,7 @@ Rectangle {
             anchors.top: parent.top
             anchors.topMargin: 30
             anchors.bottom: parent.bottom
-            anchors.bottomMargin: card.sequenceCount > 0 || card.mediaDuration > 0 ? 6 + 22 + 4 : 6
+            anchors.bottomMargin: card.media.timeline === true ? 22 + 4 : 6
             inputId: card.inputId
         }
 
@@ -190,7 +200,9 @@ Rectangle {
             anchors.left: parent.left
             anchors.bottom: parent.bottom
             anchors.margins: 6
-            anchors.bottomMargin: card.sequenceCount > 0 && card.kind !== InputKind.Plugin ? 6 + 18 + 4 : 6
+            // Acima da barra de mídia (Vídeo, Lista) e da posição da Lista/Slides.
+            anchors.bottomMargin: card.media.timeline === true ? 6 + 22 + 4 + (card.sequenceCount > 0 ? 18 + 4 : 0)
+                                : card.sequenceCount > 0 && card.kind !== InputKind.Plugin ? 6 + 18 + 4 : 6
             missingFiles: card.missingFiles
             signalState: card.signalState
         }

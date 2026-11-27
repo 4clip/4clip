@@ -5653,24 +5653,34 @@
 <context>
     <name>InputCard</name>
     <message>
-        <location filename="../qml/InputCard.qml" line="93"/>
+        <location filename="../qml/InputCard.qml" line="94"/>
         <source>Mandar %1 ao preview</source>
         <translation>Send %1 to preview</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="94"/>
+        <location filename="../qml/InputCard.qml" line="95"/>
         <source>Duplo clique leva ao ar. Cmd ou Shift-clique seleciona; arraste para reordenar ou para uma aba.</source>
         <translation>Double-click puts it on air. Cmd- or Shift-click selects; drag to reorder or onto a tab.</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="173"/>
+        <location filename="../qml/InputCard.qml" line="183"/>
         <source>PROGRAM</source>
         <translation>PROGRAM</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="173"/>
+        <location filename="../qml/InputCard.qml" line="183"/>
         <source>PREVIEW</source>
         <translation>PREVIEW</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCard.qml" line="183"/>
+        <source>SOM NO AR</source>
+        <translation>SOUND ON AIR</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCard.qml" line="185"/>
+        <source>O som de %1 está saindo sem o vídeo estar no ar</source>
+        <translation>The sound of %1 is going out without the video being on air</translation>
     </message>
 </context>
 <context>
@@ -5731,6 +5741,49 @@
         <location filename="../qml/InputCardBadges.qml" line="27"/>
         <source>⚠ %1 ARQUIVOS FALTANDO</source>
         <translation>⚠ %1 FILES MISSING</translation>
+    </message>
+</context>
+<context>
+    <name>InputCardTransport</name>
+    <message>
+        <location filename="../qml/InputCardTransport.qml" line="24"/>
+        <source>Arquivo não encontrado</source>
+        <translation>File not found</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardTransport.qml" line="26"/>
+        <source>Toca mudo.</source>
+        <translation>Plays muted.</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardTransport.qml" line="28"/>
+        <source>Toca e o som sai agora: na transmissão e no som da igreja.</source>
+        <translation>Plays and the sound goes out now: to the stream and the church sound system.</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardTransport.qml" line="29"/>
+        <source>Toca aqui sem ir ao ar. O som só sai quando %1 estiver no ar.</source>
+        <translation>Plays here without going on air. The sound only goes out when %1 is on air.</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardTransport.qml" line="54"/>
+        <source>Pausar %1</source>
+        <translation>Pause %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardTransport.qml" line="54"/>
+        <source>Tocar %1</source>
+        <translation>Play %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardTransport.qml" line="96"/>
+        <source>O som entra quando %1 for ao ar.</source>
+        <translation>The sound comes in when %1 goes on air.</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputCardTransport.qml" line="107"/>
+        <source>%1 de %2</source>
+        <translation>%1 of %2</translation>
     </message>
 </context>
 <context>

@@ -10,6 +10,8 @@ Item {
     property int inputId: -1
     property int index: -1
     property int count: 0
+    // Distância da posição ("2/5") até a base: sobe acima da barra de mídia do cartão.
+    property int positionBottomMargin: 6
     readonly property bool hovered: hover.hovered
 
     visible: count > 0
@@ -110,6 +112,7 @@ Item {
         anchors.left: parent.left
         anchors.bottom: parent.bottom
         anchors.margins: 6
+        anchors.bottomMargin: controls.positionBottomMargin
         width: position.implicitWidth + 10
         height: 18
         radius: 4

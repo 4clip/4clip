@@ -150,6 +150,7 @@ QVariantMap MediaController::status(int inputId) const
         {QStringLiteral("durationMs"), m.durationMs},
         {QStringLiteral("progress"), seekable ? double(position) / m.durationMs : 0.0},
         {QStringLiteral("elapsedText"), seekable ? MediaTime::format(position) : QString()},
+        {QStringLiteral("durationText"), seekable ? MediaTime::format(m.durationMs) : QString()},
         {QStringLiteral("remainingText"),
          seekable ? QStringLiteral("-") + MediaTime::format(m.durationMs - position) : QString()},
         {QStringLiteral("itemNumber"), m.itemCount > 0 ? m.itemIndex + 1 : 0},
