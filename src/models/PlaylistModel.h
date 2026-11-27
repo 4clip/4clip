@@ -24,8 +24,12 @@ public:
         InputIdRole = Qt::UserRole + 1,
         NumberRole,   // número do input na grade
         NameRole,
-        DurationRole, // texto "0:10"
+        DurationRole, // texto "0:10" (o tempo do item; em Auto vale sem a duração do vídeo)
         CurrentRole,  // o item que a Playlist pôs no ar
+        AutoRole,     // fica o tempo do vídeo
+        VideoRole,    // o input é um vídeo (pode ficar em Auto)
+        MediaDurationRole, // duração do vídeo, "2:14"; vazio enquanto o motor não informa
+        DurationMsRole,    // o tempo do item em ms, para marcar o tempo escolhido no menu
     };
 
     explicit PlaylistModel(const InputModel *inputs, QObject *parent = nullptr);
@@ -36,16 +40,18 @@ public:
 
     // Outra Playlist inteira (abrir preset): a única troca com reset.
     void setEntries(const QList<PlaylistEntry> &entries);
-    void append(const PlaylistEntry &entry);
+    void insert(int row, const PlaylistEntry &entry);
     void remove(int row);
     void move(int from, int to);
-    void setDuration(int row, int durationMs);
+    // Tempo e Auto do item `row` (o input não muda).
+    void setEntry(int row, const PlaylistEntry &entry);
     // -1: nenhum (Playlist parada).
     void setCurrent(int row);
 
 private:
     void emitRoles(int row, const QList<int> &roles);
     void refreshInputs();
+    void refreshMedia();
 
     const InputModel *m_inputs = nullptr;
     QList<PlaylistEntry> m_entries;

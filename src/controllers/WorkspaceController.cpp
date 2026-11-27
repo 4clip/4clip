@@ -14,7 +14,23 @@ void WorkspaceController::reset(const WorkspaceLayout &layout)
     WorkspaceLayout clean;
     clean.topFraction = WorkspaceLayout::clampTop(layout.topFraction);
     clean.mixerFraction = WorkspaceLayout::clampMixer(layout.mixerFraction);
+    clean.playlistDock = layout.playlistDock;
     apply(clean);
+}
+
+void WorkspaceController::setPlaylistDock(const QString &dock)
+{
+    WorkspaceLayout layout = m_layout;
+    layout.playlistDock = WorkspaceLayout::dockFromName(dock);
+    apply(layout);
+}
+
+void WorkspaceController::togglePlaylistDock()
+{
+    using Dock = WorkspaceLayout::PlaylistDock;
+    WorkspaceLayout layout = m_layout;
+    layout.playlistDock = layout.playlistDock == Dock::Hidden ? Dock::Open : Dock::Hidden;
+    apply(layout);
 }
 
 void WorkspaceController::setTopFraction(double fraction)

@@ -108,8 +108,6 @@ qt_add_qml_module(fourclipui
         qml/GroupTabs.qml
         qml/InputCard.qml
         qml/FooterBar.qml
-        qml/FooterPlaylist.qml
-        qml/FooterPlaylistRow.qml
         qml/MultiviewCell.qml
         qml/MultiviewClock.qml
         qml/MultiviewEditor.qml
@@ -168,8 +166,17 @@ qt_add_qml_module(fourclipui
         qml/GroupChips.qml
         qml/ModalState.qml
         qml/ModalTracker.qml
+        qml/PlaylistAddTarget.qml
+        qml/PlaylistDock.qml
+        qml/PlaylistDockCard.qml
+        qml/PlaylistDockCompact.qml
+        qml/PlaylistDockControls.qml
+        qml/PlaylistDockTrack.qml
         qml/PlaylistForm.qml
         qml/PlaylistRow.qml
+        qml/PlaylistItemMenu.qml
+        qml/PlaylistMainButton.qml
+        qml/PlaylistStatus.qml
         qml/InfoTip.qml
         qml/TTabBar.qml
         qml/TSliderRow.qml
@@ -919,6 +926,8 @@ qt_add_qml_module(fourclipui
         src/controllers/PerformanceTestController.h
         src/controllers/PerformanceTestStore.cpp
         src/controllers/PerformanceTestStore.h
+        src/controllers/PlaylistClock.cpp
+        src/controllers/PlaylistClock.h
         src/controllers/PlaylistController.cpp
         src/controllers/PlaylistController.h
         src/controllers/SwitcherController.cpp

@@ -21,6 +21,28 @@ private slots:
     }
 
     // Tela grande como a do print: os monitores pela largura pediriam quase tudo.
+    // A faixa da Playlist começa escondida, o botão do rodapé alterna e o preset guarda o modo.
+    void playlistDockTogglesAndIsSaved()
+    {
+        WorkspaceController controller;
+        QCOMPARE(controller.playlistDock(), QStringLiteral("hidden"));
+        controller.togglePlaylistDock();
+        QCOMPARE(controller.playlistDock(), QStringLiteral("open"));
+        controller.setPlaylistDock(QStringLiteral("compact"));
+        QCOMPARE(controller.playlistDock(), QStringLiteral("compact"));
+        controller.togglePlaylistDock();
+        QCOMPARE(controller.playlistDock(), QStringLiteral("hidden"));
+        controller.setPlaylistDock(QStringLiteral("gigante"));
+        QCOMPARE(controller.playlistDock(), QStringLiteral("hidden"));
+
+        WorkspaceLayout layout;
+        layout.playlistDock = WorkspaceLayout::PlaylistDock::Compact;
+        QCOMPARE(WorkspaceLayout::fromMap(layout.toMap()), layout);
+        QCOMPARE(WorkspaceLayout::fromMap({}).playlistDock, WorkspaceLayout::PlaylistDock::Hidden);
+        controller.reset(layout);
+        QCOMPARE(controller.playlistDock(), QStringLiteral("compact"));
+    }
+
     void autoKeepsRoomForTheInputGrid()
     {
         WorkspaceController workspace;

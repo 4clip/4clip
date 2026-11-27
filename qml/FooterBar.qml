@@ -115,25 +115,38 @@ Rectangle {
             onClicked: App.output.toggleFullscreenOutput()
         }
 
-        // Playlist do vMix: inputs que vão ao ar sozinhos. Aceso enquanto toca; o painel edita.
-        TButton {
-            id: playlistButton
-            text: qsTr("Playlist")
-            alignLeft: App.playlist.running
-            leftPadding: App.playlist.running ? 12 : 14
-            subtitle: App.playlist.running && App.playlist.currentIndex >= 0
-                      ? qsTr("%1/%2 · %3").arg(App.playlist.currentIndex + 1).arg(App.playlist.count)
-                            .arg(App.playlist.remainingText)
-                      : ""
-            fill: App.playlist.running ? Theme.selected : Theme.button
-            stroke: App.playlist.running ? Theme.accent : Theme.fieldBorder
-            subInk: Theme.accentText
-            Accessible.name: App.playlist.running ? qsTr("Playlist tocando, abrir") : qsTr("Abrir a Playlist")
-            onClicked: playlistPanel.visible ? playlistPanel.close() : playlistPanel.open()
+        // Playlist: o botão só mostra ou esconde a faixa acima do rodapé (nunca põe nada no ar).
+        // Tocando, diz o que está no ar e o que vem; o pedaço colado para ou retoma.
+        RowLayout {
+            spacing: 2
 
-            FooterPlaylist {
-                id: playlistPanel
-                y: -height - 8
+            TButton {
+                id: playlistButton
+                text: App.workspace.playlistDock === "hidden" ? qsTr("Playlist ▴") : qsTr("Playlist ▾")
+                alignLeft: true
+                leftPadding: 12
+                subtitle: !App.playlist.running ? (App.playlist.count > 0 ? qsTr("%n item(ns)", "", App.playlist.count) : "")
+                          : App.playlist.paused ? qsTr("Pausada · Retomar")
+                          : App.playlist.currentName.length > 0
+                            ? qsTr("▶ %1 · %2").arg(App.playlist.currentName).arg(App.playlist.remainingText)
+                            : qsTr("Próximo em %1").arg(App.playlist.remainingText)
+                fill: App.playlist.paused ? Theme.warningBg : App.playlist.running ? Theme.selected : Theme.button
+                stroke: App.playlist.paused ? Theme.warning : App.playlist.running ? Theme.accent : Theme.fieldBorder
+                subInk: App.playlist.paused ? Theme.warningText : Theme.accentText
+                Accessible.name: App.workspace.playlistDock === "hidden" ? qsTr("Mostrar a faixa da Playlist")
+                                                                        : qsTr("Esconder a faixa da Playlist")
+                onClicked: App.workspace.togglePlaylistDock()
+            }
+            TButton {
+                visible: App.playlist.running
+                implicitWidth: 36
+                leftPadding: 0
+                rightPadding: 0
+                text: App.playlist.paused ? "▶" : "■"
+                fill: App.playlist.paused ? Theme.warningBg : Theme.selected
+                stroke: App.playlist.paused ? Theme.warning : Theme.accent
+                Accessible.name: App.playlist.paused ? qsTr("Retomar a Playlist") : qsTr("Parar a Playlist")
+                onClicked: App.playlist.paused ? App.playlist.resume() : App.playlist.stop()
             }
         }
 

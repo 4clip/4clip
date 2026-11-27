@@ -18,6 +18,8 @@ class WorkspaceController : public QObject
     // < 0 = automático.
     Q_PROPERTY(double topFraction READ topFraction NOTIFY changed)
     Q_PROPERTY(double mixerFraction READ mixerFraction NOTIFY changed)
+    // Faixa da Playlist: "hidden", "open" ou "compact".
+    Q_PROPERTY(QString playlistDock READ playlistDock WRITE setPlaylistDock NOTIFY changed)
 
 public:
     explicit WorkspaceController(QObject *parent = nullptr);
@@ -27,6 +29,10 @@ public:
 
     double topFraction() const { return m_layout.topFraction; }
     double mixerFraction() const { return m_layout.mixerFraction; }
+    QString playlistDock() const { return WorkspaceLayout::dockName(m_layout.playlistDock); }
+    void setPlaylistDock(const QString &dock);
+    // Botão Playlist do rodapé: mostra a faixa (aberta) ou esconde.
+    Q_INVOKABLE void togglePlaylistDock();
 
     // Proporções vindas do arraste; ficam dentro dos limites.
     Q_INVOKABLE void setTopFraction(double fraction);

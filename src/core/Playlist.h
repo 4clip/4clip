@@ -13,8 +13,13 @@ struct PlaylistEntry
 {
     InputId input = NoInput;
     int durationMs = 0;
+    // "Auto": fica no ar o tempo do vídeo. Sem a duração do arquivo, vale durationMs.
+    bool autoDuration = false;
 
     bool operator==(const PlaylistEntry &) const = default;
+
+    // Tempo deste item: o do vídeo em Auto (quando conhecido), senão durationMs.
+    int effectiveDurationMs(int mediaDurationMs) const;
 };
 
 // Playlist do rodapé (a Playlist do vMix): uma sequência de inputs que vai ao ar sozinha, cada
@@ -48,7 +53,7 @@ struct Playlist
     // "10" (segundos), "1:30" ou "1:02:00" -> ms dentro dos limites; -1 se não é um tempo.
     static int parseDurationMs(const QString &text);
 
-    // Chaves: entries [{input, durationMs}], transition, loop.
+    // Chaves: entries [{input, durationMs, auto}], transition, loop. "auto" só aparece ligado.
     QVariantMap toMap() const;
     // Lê sem confiar no arquivo: tempos fora dos limites são ajustados e itens além de
     // MaxEntries ficam de fora. Inputs que não existem saem no PlaylistController.

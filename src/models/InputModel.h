@@ -73,6 +73,8 @@ public:
     bool move(InputId id, int toRow);
     const QList<Input> &inputs() const { return m_inputs; }
     const Input *find(InputId id) const;
+    // Duração da mídia informada pelo motor; 0 sem mídia ou desconhecida.
+    int mediaDurationMs(InputId id) const { return m_media.value(id).durationMs; }
     int rowOf(InputId id) const;
     bool contains(InputId id) const { return rowOf(id) >= 0; }
     Q_INVOKABLE int countInGroup(const QString &groupKey) const;

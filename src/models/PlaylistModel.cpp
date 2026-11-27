@@ -1,7 +1,10 @@
 #include "PlaylistModel.h"
 
+#include "InputKind.h"
 #include "InputModel.h"
 #include "RundownTime.h"
+
+#include <algorithm>
 
 namespace fourclip {
 
@@ -15,6 +18,8 @@ PlaylistModel::PlaylistModel(const InputModel *inputs, QObject *parent)
             [this](const QModelIndex &, const QModelIndex &, const QList<int> &roles) {
                 if (roles.isEmpty() || roles.contains(InputModel::NameRole) || roles.contains(InputModel::NumberRole))
                     refreshInputs();
+                if (roles.isEmpty() || roles.contains(InputModel::MediaDurationRole))
+                    refreshMedia();
             });
     connect(inputs, &QAbstractItemModel::rowsMoved, this, &PlaylistModel::refreshInputs);
 }
@@ -38,6 +43,16 @@ QVariant PlaylistModel::data(const QModelIndex &index, int role) const
     }
     case DurationRole: return RundownTime::formatDuration(entry.durationMs);
     case CurrentRole: return index.row() == m_current;
+    case AutoRole: return entry.autoDuration;
+    case VideoRole: {
+        const Input *input = m_inputs->find(entry.input);
+        return input && input->kind == InputKind::Video;
+    }
+    case MediaDurationRole: {
+        const int ms = m_inputs->mediaDurationMs(entry.input);
+        return ms > 0 ? RundownTime::formatDuration(ms) : QString();
+    }
+    case DurationMsRole: return entry.durationMs;
     default: return {};
     }
 }
@@ -50,6 +65,10 @@ QHash<int, QByteArray> PlaylistModel::roleNames() const
         {NameRole, "name"},
         {DurationRole, "duration"},
         {CurrentRole, "current"},
+        {AutoRole, "autoTime"},
+        {VideoRole, "video"},
+        {MediaDurationRole, "mediaDuration"},
+        {DurationMsRole, "durationMs"},
     };
 }
 
@@ -61,11 +80,13 @@ void PlaylistModel::setEntries(const QList<PlaylistEntry> &entries)
     endResetModel();
 }
 
-void PlaylistModel::append(const PlaylistEntry &entry)
+void PlaylistModel::insert(int row, const PlaylistEntry &entry)
 {
-    const int row = int(m_entries.size());
+    row = std::clamp(row, 0, int(m_entries.size()));
     beginInsertRows({}, row, row);
-    m_entries.append(entry);
+    m_entries.insert(row, entry);
+    if (m_current >= row)
+        ++m_current;
     endInsertRows();
 }
 
@@ -93,12 +114,13 @@ void PlaylistModel::move(int from, int to)
     endMoveRows();
 }
 
-void PlaylistModel::setDuration(int row, int durationMs)
+void PlaylistModel::setEntry(int row, const PlaylistEntry &entry)
 {
-    if (row < 0 || row >= m_entries.size() || m_entries.at(row).durationMs == durationMs)
+    if (row < 0 || row >= m_entries.size() || m_entries.at(row) == entry)
         return;
-    m_entries[row].durationMs = durationMs;
-    emitRoles(row, {DurationRole});
+    m_entries[row].durationMs = entry.durationMs;
+    m_entries[row].autoDuration = entry.autoDuration;
+    emitRoles(row, {DurationRole, AutoRole, DurationMsRole});
 }
 
 void PlaylistModel::setCurrent(int row)
@@ -124,6 +146,13 @@ void PlaylistModel::refreshInputs()
     if (m_entries.isEmpty())
         return;
     emit dataChanged(index(0), index(int(m_entries.size()) - 1), {NumberRole, NameRole});
+}
+
+void PlaylistModel::refreshMedia()
+{
+    if (m_entries.isEmpty())
+        return;
+    emit dataChanged(index(0), index(int(m_entries.size()) - 1), {MediaDurationRole});
 }
 
 } // namespace fourclip

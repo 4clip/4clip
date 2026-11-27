@@ -20,8 +20,13 @@ struct WorkspaceLayout
     static constexpr double AutoMinGridFraction = 0.38;
     static constexpr double AutoMinGridPixels = 260.0;
 
+    // Faixa da Playlist acima do rodapé: escondida, aberta (com os cartões) ou compacta (uma
+    // linha só com os controles e o que está no ar).
+    enum class PlaylistDock { Hidden, Open, Compact };
+
     double topFraction = Auto;
     double mixerFraction = Auto;
+    PlaylistDock playlistDock = PlaylistDock::Hidden;
 
     bool operator==(const WorkspaceLayout &) const = default;
 
@@ -32,7 +37,11 @@ struct WorkspaceLayout
     static double clampTop(double fraction);
     static double clampMixer(double fraction);
 
-    // Chaves: topFraction, mixerFraction (ausente ou < 0 = automático).
+    static QString dockName(PlaylistDock dock);
+    // "hidden", "open" ou "compact"; o que não for um desses é Hidden.
+    static PlaylistDock dockFromName(const QString &name);
+
+    // Chaves: topFraction, mixerFraction (ausente ou < 0 = automático), playlistDock.
     QVariantMap toMap() const;
     static WorkspaceLayout fromMap(const QVariantMap &map);
 };

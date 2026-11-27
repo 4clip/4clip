@@ -12,19 +12,30 @@ constexpr int MsPerSecond = 1000;
 
 QVariantMap entryToMap(const PlaylistEntry &entry)
 {
-    return {
+    QVariantMap map{
         {QStringLiteral("input"), entry.input},
         {QStringLiteral("durationMs"), entry.durationMs},
     };
+    if (entry.autoDuration)
+        map.insert(QStringLiteral("auto"), true);
+    return map;
 }
 
 PlaylistEntry entryFromMap(const QVariantMap &map)
 {
     const int duration = map.value(QStringLiteral("durationMs"), Playlist::DefaultDurationMs).toInt();
-    return {map.value(QStringLiteral("input"), NoInput).toInt(), Playlist::clampDuration(duration)};
+    return {map.value(QStringLiteral("input"), NoInput).toInt(), Playlist::clampDuration(duration),
+            map.value(QStringLiteral("auto"), false).toBool()};
 }
 
 } // namespace
+
+int PlaylistEntry::effectiveDurationMs(int mediaDurationMs) const
+{
+    if (autoDuration && mediaDurationMs > 0)
+        return Playlist::clampDuration(mediaDurationMs);
+    return durationMs;
+}
 
 int Playlist::nextIndex(int index) const
 {

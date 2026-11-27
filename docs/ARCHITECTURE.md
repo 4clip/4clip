@@ -76,7 +76,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │     RundownProblem, RundownSchedule, RundownAirTimer, RundownOverlayCues, RundownDetails;
    │     RundownCues: pedidos de plugin, implementado por PluginRundownCues)
    ├─ PlaylistController           Playlist do rodapé (a do vMix): inputs ao ar sozinhos, cada um
-   │    (Playlist, PlaylistModel)  pelo seu tempo, com a transição escolhida
+   │    (Playlist, PlaylistModel,  pelo seu tempo, com a transição escolhida; pausa quando o
+   │     PlaylistClock)            operador leva outro input ao ar
    ├─ ColorPickerController        conta-gotas do chroma key: quadro cru do input (sem os filtros
    │    (FrameColor, FrameView)    da aba Imagem) e a cor média em volta do clique
    ├─ PerformanceStats             FPS, render, CPU, GPU
@@ -458,16 +459,33 @@ tira o item. Testes: `tst_rundowncueitems`, `tst_projectserializer`, `tst_plugin
 
 ## Playlist do rodapé
 
-A `Playlist` fica no `Project` (`playlist` no `.4clip`): itens `{input, durationMs}` (1 s a 1 h,
-10 s por padrão), a transição entre eles (nome de um botão de transição, `Cut` ou vazio para o
-Quick Play) e "Repetir". O `PlaylistController` toca: o tempo de cada item conta desde o começo
-da transição dele; item cujo input já está no program só conta o tempo; se o operador está no
-meio de uma transição na hora da troca, a Playlist espera ela acabar; input apagado sai da lista
-e a lista vazia para. Tirar da lista o item que está no ar deixa `currentIndex` em -1 (nenhuma
-linha acesa: o que está no ar não é mais item da lista) e, no fim do tempo, entra o que vinha
-depois dele. A grade continua livre: um corte do operador não para a Playlist. O painel
-(`FooterPlaylist.qml`) abre por cima do botão Playlist, que fica aceso e mostra "2/5 · 0:07"
-enquanto toca (o mockup Main só tem o botão).
+A `Playlist` fica no `Project` (`playlist` no `.4clip`): itens `{input, durationMs, auto}` (1 s a
+1 h, 10 s por padrão; `auto` = fica o tempo do vídeo, `PlaylistEntry::effectiveDurationMs`, e sem
+a duração do arquivo vale `durationMs`), a transição entre eles (nome de um botão de transição,
+`Cut` ou vazio para o Quick Play) e "Repetir". O `PlaylistController` toca: o tempo de cada item
+conta desde o começo da transição dele (`PlaylistClock`, que pausa sem perder o que falta); item
+cujo input já está no program só conta o tempo; se o operador está no meio de uma transição na
+hora da troca, a Playlist espera ela acabar; input apagado sai da lista e a lista vazia para.
+Tirar da lista o item que está no ar deixa `currentIndex` em -1 (nenhum cartão aceso) e, no fim
+do tempo, entra o que vinha depois dele; o último item tirado volta com `restoreRemoved`.
+
+Segurança (desde a 0.2.4, ao contrário do vMix): quando o program passa a ser um input que a
+Playlist não levou ao ar (corte, take da Programação, atalho, API, a transição do operador que ela
+esperava), ela **pausa** (`pausedByCut`) em vez de tirar do ar o que o operador escolheu no fim
+do tempo. Retomar leva ao ar o próximo item. O preview nunca pausa. Pausar à mão congela o tempo
+do item no ar e Retomar continua de onde parou.
+
+A tela é uma faixa fixa acima do rodapé (`PlaylistDock.qml`), que nunca fecha sozinha: comando à
+esquerda (`PlaylistDockControls`) e os itens em cartões com miniatura (`PlaylistDockTrack`,
+`PlaylistDockCard`), com NO AR (contagem e barra), PRÓXIMO, PAUSADA, PRIMEIRO e ÚLTIMO. Inputs
+entram arrastados da grade (as mesmas chaves `fourclip/input/<id>` das abas) ou pelo alvo "+
+Adicionar" no fim; os cartões se reordenam arrastando (`fourclip/playlist-row/<posição>`). O
+tempo sai de um menu com tempos prontos, Auto para vídeo e "Outro…" (`PlaylistItemMenu`). O modo
+da faixa (`hidden`, `open`, `compact`) fica no preset (`WorkspaceLayout::playlistDock`); sem
+altura para ela aberta sem tirar o mínimo da grade, ela fica compacta sozinha (uma linha com os
+controles e o que está no ar). O botão Playlist do rodapé só mostra ou esconde a faixa (nunca
+põe nada no ar); tocando, mostra o item no ar e o tempo, com Parar/Retomar colado. Protótipo da
+faixa: artefato "4clip — Playlist nova".
 
 ## Abas inteligentes
 

@@ -1,4 +1,5 @@
 #include "FakeEngine.h"
+#include "InputKind.h"
 #include "InputModel.h"
 #include "Playlist.h"
 #include "PlaylistController.h"
@@ -143,7 +144,7 @@ private slots:
         QVERIFY(playlist->setDuration(0, QStringLiteral("1:30")));
         QCOMPARE(role(0, PlaylistModel::DurationRole).toString(), QStringLiteral("1:30"));
         QCOMPARE(data.count(), 1);
-        QCOMPARE(data.first().at(2).value<QList<int>>(), QList<int>{PlaylistModel::DurationRole});
+        QCOMPARE(data.first().at(2).value<QList<int>>(), (QList<int>{PlaylistModel::DurationRole, PlaylistModel::AutoRole, PlaylistModel::DurationMsRole}));
         QVERIFY(!playlist->setDuration(0, QStringLiteral("muito")));
         QVERIFY(!playlist->setDuration(5, QStringLiteral("10")));
         QCOMPARE(playlist->playlist().entries.first().durationMs, 90000);
@@ -290,9 +291,223 @@ private slots:
         playlist->next();
         QCOMPARE(engine->startedTransitions.size(), transitions); // esperando
         QCOMPARE(playlist->remainingMs(), 0);
+        // A transição do operador levou o 5 ao ar: a Playlist pausa em vez de tirá-lo do ar.
         engine->finish();
+        QCOMPARE(switcher->programId(), 5);
+        QVERIFY(playlist->pausedByCut());
+        playlist->resume();
         QCOMPARE(switcher->programId(), 3);
         QCOMPARE(playlist->currentIndex(), 1);
+    }
+
+    // --- Faixa nova: pausa, inserir, tocar daqui, Auto, desfazer ------------------------
+
+    // Antes desta regra a Playlist tirava do ar o que o operador escolheu, no fim do tempo.
+    void operatorCutPausesAndResumeAirsTheNextItem()
+    {
+        fill({2, 3, 4});
+        playlist->setTransition(Playlist::cutName());
+        playlist->start();
+        QSignalSpy paused(playlist, &PlaylistController::pausedChanged);
+        switcher->cutDirect(5);
+        QVERIFY(playlist->paused());
+        QVERIFY(playlist->pausedByCut());
+        QCOMPARE(playlist->cutInputName(), QStringLiteral("Input 5"));
+        QCOMPARE(paused.count(), 1);
+        playlist->next(); // pular também sai da pausa
+        QVERIFY(!playlist->paused());
+        QCOMPARE(switcher->programId(), 3);
+        switcher->cutDirect(1);
+        QVERIFY(playlist->pausedByCut());
+        playlist->resume();
+        QCOMPARE(switcher->programId(), 4);
+        QCOMPARE(playlist->currentIndex(), 2);
+    }
+
+    void previewAndItsOwnTransitionDoNotPause()
+    {
+        fill({2, 3});
+        playlist->start();
+        switcher->selectPreview(5);
+        engine->finish(); // a transição da própria Playlist termina com o input dela no ar
+        QCOMPARE(switcher->programId(), 2);
+        QVERIFY(!playlist->paused());
+    }
+
+    void manualPauseFreezesTheTimeAndResumeContinues()
+    {
+        fill({2, 3});
+        playlist->setDuration(0, QStringLiteral("2"));
+        playlist->setTransition(Playlist::cutName());
+        playlist->start();
+        playlist->pause();
+        QVERIFY(playlist->paused());
+        QVERIFY(!playlist->pausedByCut());
+        const int left = playlist->remainingMs();
+        QTest::qWait(400);
+        QCOMPARE(playlist->remainingMs(), left);
+        QCOMPARE(playlist->currentIndex(), 0);
+        playlist->resume();
+        QVERIFY(!playlist->paused());
+        QCOMPARE(playlist->currentIndex(), 0); // o mesmo item, com o que faltava
+        QTRY_COMPARE_WITH_TIMEOUT(playlist->currentIndex(), 1, 3000);
+    }
+
+    void insertInputsAtAPositionKeepsTheOrder()
+    {
+        fill({1, 2});
+        playlist->setTransition(Playlist::cutName());
+        playlist->startAt(1); // input 2 no ar
+        playlist->insertInputs({4, 99, 5}, 1);
+        QCOMPARE(playlist->count(), 4);
+        QCOMPARE(role(1, PlaylistModel::InputIdRole).toInt(), 4);
+        QCOMPARE(role(2, PlaylistModel::InputIdRole).toInt(), 5);
+        QCOMPARE(playlist->currentIndex(), 3); // o item no ar continua o mesmo
+        QVERIFY(role(3, PlaylistModel::CurrentRole).toBool());
+        playlist->insertInputs({3}, -1);
+        QCOMPARE(role(4, PlaylistModel::InputIdRole).toInt(), 3);
+    }
+
+    void startAtStartsOrJumps()
+    {
+        fill({2, 3, 4});
+        playlist->setTransition(Playlist::cutName());
+        playlist->startAt(2);
+        QVERIFY(playlist->running());
+        QCOMPARE(switcher->programId(), 4);
+        QCOMPARE(playlist->nextIndex(), 0);
+        playlist->startAt(1);
+        QCOMPARE(switcher->programId(), 3);
+        playlist->startAt(9); // fora da lista: nada muda
+        QCOMPARE(playlist->currentIndex(), 1);
+        playlist->setLoop(false);
+        playlist->startAt(2);
+        QCOMPARE(playlist->nextIndex(), -1);
+    }
+
+    void videoEntersInAutoAndLastsTheVideo()
+    {
+        Input video = input(5);
+        video.kind = InputKind::Video;
+        inputs->replace(video);
+        inputs->setMediaStatus(5, 0, 1500, 0);
+        playlist->insertInputs({5, 2}, -1);
+        QVERIFY(role(0, PlaylistModel::AutoRole).toBool());
+        QVERIFY(role(0, PlaylistModel::VideoRole).toBool());
+        QCOMPARE(role(0, PlaylistModel::MediaDurationRole).toString(), QStringLiteral("0:01"));
+        QVERIFY(!role(1, PlaylistModel::AutoRole).toBool());
+        playlist->setAuto(1, true); // não é vídeo: continua com o tempo
+        QVERIFY(!role(1, PlaylistModel::AutoRole).toBool());
+        playlist->setTransition(Playlist::cutName());
+        playlist->start();
+        QVERIFY(playlist->remainingMs() <= 1500);
+        QTRY_COMPARE_WITH_TIMEOUT(playlist->currentIndex(), 1, 3000);
+    }
+
+    void autoWithoutTheVideoLengthUsesTheItemTime()
+    {
+        PlaylistEntry entry{5, 7000, true};
+        QCOMPARE(entry.effectiveDurationMs(0), 7000);
+        QCOMPARE(entry.effectiveDurationMs(134000), 134000);
+        entry.autoDuration = false;
+        QCOMPARE(entry.effectiveDurationMs(134000), 7000);
+        Playlist value;
+        value.entries = {entry, {2, 3000, true}};
+        QCOMPARE(Playlist::fromMap(value.toMap()), value);
+    }
+
+    void applyDurationToAllCopiesTheTime()
+    {
+        fill({1, 2, 3});
+        playlist->setDuration(1, QStringLiteral("30"));
+        playlist->applyDurationToAll(1);
+        for (int row = 0; row < 3; ++row)
+            QCOMPARE(role(row, PlaylistModel::DurationRole).toString(), QStringLiteral("0:30"));
+    }
+
+    // --- Achados da revisão (cada um falhava antes da correção) ---------------------------
+
+    void manualPauseWhileWaitingForTheOperatorDoesNotGetStuck()
+    {
+        fill({2, 3});
+        playlist->setTransition(Playlist::cutName());
+        playlist->start();
+        switcher->selectPreview(5);
+        switcher->runTransition(QStringLiteral("Fade")); // transição do operador
+        playlist->next(); // a vez do item 1 chega no meio dela
+        playlist->pause();
+        engine->finish();
+        playlist->resume();
+        QCOMPARE(switcher->programId(), 3);
+        QCOMPARE(playlist->currentIndex(), 1);
+    }
+
+    void operatorCutDuringAManualPauseIsRespected()
+    {
+        fill({2, 3, 4});
+        playlist->setDuration(0, QStringLiteral("1"));
+        playlist->setTransition(Playlist::cutName());
+        playlist->start();
+        playlist->pause();
+        switcher->cutDirect(5);
+        QVERIFY(playlist->pausedByCut());
+        QTest::qWait(1300); // o tempo do item 0 teria acabado
+        QCOMPARE(switcher->programId(), 5);
+        playlist->resume();
+        QCOMPARE(switcher->programId(), 3);
+    }
+
+    void undoOfTheItemOnAirLightsItAgain()
+    {
+        fill({2, 3, 4});
+        playlist->setTransition(Playlist::cutName());
+        playlist->startAt(1);
+        playlist->remove(1);
+        QCOMPARE(playlist->currentIndex(), -1);
+        playlist->restoreRemoved();
+        QCOMPARE(playlist->currentIndex(), 1);
+        playlist->next();
+        QCOMPARE(switcher->programId(), 4); // segue para o seguinte, não repete o mesmo
+    }
+
+    void chosenItemSurvivesAnOperatorCut()
+    {
+        fill({2, 3, 4, 1});
+        playlist->setTransition(Playlist::cutName());
+        playlist->start();
+        switcher->selectPreview(5);
+        switcher->quickPlay(); // o operador começa uma transição para o 5
+        playlist->startAt(3); // e pede para tocar daqui: espera a transição
+        engine->finish();
+        QVERIFY(playlist->pausedByCut());
+        playlist->resume();
+        QCOMPARE(switcher->programId(), 1);
+        QCOMPARE(playlist->currentIndex(), 3);
+    }
+
+    void deletedInputDoesNotReplaceTheUndo()
+    {
+        fill({1, 2, 3});
+        playlist->remove(0); // input 1, por engano
+        inputs->remove(3); // outro input apagado na grade
+        QVERIFY(playlist->canRestore());
+        playlist->restoreRemoved();
+        QCOMPARE(role(0, PlaylistModel::InputIdRole).toInt(), 1);
+    }
+
+    void restoreRemovedPutsTheItemBack()
+    {
+        fill({1, 2, 3});
+        playlist->setDuration(1, QStringLiteral("25"));
+        QSignalSpy removed(playlist, &PlaylistController::removedChanged);
+        playlist->remove(1);
+        QVERIFY(playlist->canRestore());
+        playlist->restoreRemoved();
+        QVERIFY(!playlist->canRestore());
+        QCOMPARE(removed.count(), 2);
+        QCOMPARE(playlist->count(), 3);
+        QCOMPARE(role(1, PlaylistModel::InputIdRole).toInt(), 2);
+        QCOMPARE(role(1, PlaylistModel::DurationRole).toString(), QStringLiteral("0:25"));
     }
 
     void stopKeepsWhatIsOnAir()

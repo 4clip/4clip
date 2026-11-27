@@ -35,9 +35,30 @@ double WorkspaceLayout::clampMixer(double fraction)
     return clampOrAuto(fraction, MinMixerFraction, MaxMixerFraction);
 }
 
+QString WorkspaceLayout::dockName(PlaylistDock dock)
+{
+    switch (dock) {
+    case PlaylistDock::Open: return QStringLiteral("open");
+    case PlaylistDock::Compact: return QStringLiteral("compact");
+    case PlaylistDock::Hidden: break;
+    }
+    return QStringLiteral("hidden");
+}
+
+WorkspaceLayout::PlaylistDock WorkspaceLayout::dockFromName(const QString &name)
+{
+    if (name == dockName(PlaylistDock::Open))
+        return PlaylistDock::Open;
+    if (name == dockName(PlaylistDock::Compact))
+        return PlaylistDock::Compact;
+    return PlaylistDock::Hidden;
+}
+
 QVariantMap WorkspaceLayout::toMap() const
 {
-    return {{QStringLiteral("topFraction"), topFraction}, {QStringLiteral("mixerFraction"), mixerFraction}};
+    return {{QStringLiteral("topFraction"), topFraction},
+            {QStringLiteral("mixerFraction"), mixerFraction},
+            {QStringLiteral("playlistDock"), dockName(playlistDock)}};
 }
 
 WorkspaceLayout WorkspaceLayout::fromMap(const QVariantMap &map)
@@ -45,6 +66,7 @@ WorkspaceLayout WorkspaceLayout::fromMap(const QVariantMap &map)
     WorkspaceLayout layout;
     layout.topFraction = clampTop(map.value(QStringLiteral("topFraction"), Auto).toDouble());
     layout.mixerFraction = clampMixer(map.value(QStringLiteral("mixerFraction"), Auto).toDouble());
+    layout.playlistDock = dockFromName(map.value(QStringLiteral("playlistDock")).toString());
     return layout;
 }
 

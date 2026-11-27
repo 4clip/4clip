@@ -4264,57 +4264,106 @@
         <translation>Show program fullscreen on the big screen</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="121"/>
-        <source>Playlist</source>
-        <translation>Playlist</translation>
+        <location filename="../qml/FooterBar.qml" line="125"/>
+        <source>Playlist ▴</source>
+        <translation>Playlist ▴</translation>
     </message>
     <message>
         <location filename="../qml/FooterBar.qml" line="125"/>
+        <source>Playlist ▾</source>
+        <translation>Playlist ▾</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/FooterBar.qml" line="128"/>
+        <source>%n item(ns)</source>
+        <translation>
+            <numerusform>%n item</numerusform>
+            <numerusform>%n items</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="129"/>
+        <source>Pausada · Retomar</source>
+        <translation>Paused · Resume</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="131"/>
+        <source>▶ %1 · %2</source>
+        <translation>▶ %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="132"/>
+        <source>Próximo em %1</source>
+        <translation>Next in %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="136"/>
+        <source>Mostrar a faixa da Playlist</source>
+        <translation>Show the Playlist strip</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="137"/>
+        <source>Esconder a faixa da Playlist</source>
+        <translation>Hide the Playlist strip</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="148"/>
+        <source>Retomar a Playlist</source>
+        <translation>Resume the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/FooterBar.qml" line="148"/>
+        <source>Parar a Playlist</source>
+        <translation>Stop the Playlist</translation>
+    </message>
+    <message>
+        <source>Playlist</source>
+        <translation type="vanished">Playlist</translation>
+    </message>
+    <message>
         <source>%1/%2 · %3</source>
-        <translation>%1/%2 · %3</translation>
+        <translation type="vanished">%1/%2 · %3</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="131"/>
         <source>Playlist tocando, abrir</source>
-        <translation>Playlist playing, open</translation>
+        <translation type="vanished">Playlist playing, open</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="131"/>
         <source>Abrir a Playlist</source>
-        <translation>Open the Playlist</translation>
+        <translation type="vanished">Open the Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="160"/>
+        <location filename="../qml/FooterBar.qml" line="173"/>
         <source>Overlay %1</source>
         <translation>Overlay %1</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="161"/>
+        <location filename="../qml/FooterBar.qml" line="174"/>
         <source>Vazio</source>
         <translation>Empty</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="165"/>
+        <location filename="../qml/FooterBar.qml" line="178"/>
         <source>Tirar overlay %1 do ar</source>
         <translation>Take overlay %1 off air</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="165"/>
+        <location filename="../qml/FooterBar.qml" line="178"/>
         <source>Overlay %1 vazio</source>
         <translation>Overlay %1 empty</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="173"/>
+        <location filename="../qml/FooterBar.qml" line="186"/>
         <source>FTB</source>
         <translation>FTB</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="178"/>
+        <location filename="../qml/FooterBar.qml" line="191"/>
         <source>Voltar a imagem</source>
         <translation>Bring the picture back</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="178"/>
+        <location filename="../qml/FooterBar.qml" line="191"/>
         <source>Fade to black</source>
         <translation>Fade to black</translation>
     </message>
@@ -4322,107 +4371,87 @@
 <context>
     <name>FooterPlaylist</name>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="16"/>
         <source>Quick Play (a do input)</source>
-        <translation>Quick Play (the input&apos;s)</translation>
+        <translation type="vanished">Quick Play (the input&apos;s)</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="17"/>
         <source>Corte seco</source>
-        <translation>Hard cut</translation>
+        <translation type="vanished">Hard cut</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="44"/>
         <source>Playlist</source>
-        <translation>Playlist</translation>
+        <translation type="vanished">Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="51"/>
         <source>Os inputs vão ao ar sozinhos, na ordem da lista, cada um pelo seu tempo. A grade continua livre enquanto a Playlist toca.</source>
-        <translation>Inputs go on air by themselves, in list order, each for its own time. The grid stays free while the Playlist plays.</translation>
+        <translation type="vanished">Inputs go on air by themselves, in list order, each for its own time. The grid stays free while the Playlist plays.</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="57"/>
         <source>Item %1 de %2 · troca em %3</source>
-        <translation>Item %1 of %2 · next in %3</translation>
+        <translation type="vanished">Item %1 of %2 · next in %3</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="73"/>
         <source>Transição</source>
-        <translation>Transition</translation>
+        <translation type="vanished">Transition</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="78"/>
         <source>Transição entre os itens da Playlist</source>
-        <translation>Transition between Playlist items</translation>
+        <translation type="vanished">Transition between Playlist items</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="86"/>
         <source>Repetir</source>
-        <translation>Repeat</translation>
+        <translation type="vanished">Repeat</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="112"/>
         <source>Adicione os inputs na ordem em que vão ao ar.</source>
-        <translation>Add the inputs in the order they go on air.</translation>
+        <translation type="vanished">Add the inputs in the order they go on air.</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="129"/>
         <source>+ Adicionar input</source>
-        <translation>+ Add input</translation>
+        <translation type="vanished">+ Add input</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="131"/>
         <source>Adicionar input à Playlist</source>
-        <translation>Add input to the Playlist</translation>
+        <translation type="vanished">Add input to the Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="136"/>
         <source>Próximo</source>
-        <translation>Next</translation>
+        <translation type="vanished">Next</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="138"/>
         <source>Pular para o próximo item da Playlist</source>
-        <translation>Skip to the next Playlist item</translation>
+        <translation type="vanished">Skip to the next Playlist item</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="143"/>
         <source>Parar</source>
-        <translation>Stop</translation>
+        <translation type="vanished">Stop</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylist.qml" line="143"/>
         <source>Iniciar</source>
-        <translation>Start</translation>
+        <translation type="vanished">Start</translation>
     </message>
 </context>
 <context>
     <name>FooterPlaylistRow</name>
     <message>
-        <location filename="../qml/FooterPlaylistRow.qml" line="43"/>
         <source>Input %1</source>
-        <translation>Input %1</translation>
+        <translation type="vanished">Input %1</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylistRow.qml" line="61"/>
         <source>Tempo de %1 na Playlist</source>
-        <translation>Time of %1 in the Playlist</translation>
+        <translation type="vanished">Time of %1 in the Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylistRow.qml" line="75"/>
         <source>Subir %1 na Playlist</source>
-        <translation>Move %1 up in the Playlist</translation>
+        <translation type="vanished">Move %1 up in the Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylistRow.qml" line="81"/>
         <source>Descer %1 na Playlist</source>
-        <translation>Move %1 down in the Playlist</translation>
+        <translation type="vanished">Move %1 down in the Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterPlaylistRow.qml" line="86"/>
         <source>Tirar %1 da Playlist</source>
-        <translation>Remove %1 from the Playlist</translation>
+        <translation type="vanished">Remove %1 from the Playlist</translation>
     </message>
 </context>
 <context>
@@ -6048,22 +6077,22 @@
         <translation>4clip — %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="204"/>
+        <location filename="../qml/Main.qml" line="214"/>
         <source>Fechar o 4clip?</source>
         <translation>Close 4clip?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="205"/>
+        <location filename="../qml/Main.qml" line="215"/>
         <source>Há gravação, transmissão ou saída externa no ar. Fechar o 4clip encerra tudo agora.</source>
         <translation>Recording, streaming or an external output is on air. Closing 4clip ends everything now.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="206"/>
+        <location filename="../qml/Main.qml" line="216"/>
         <source>Continuar no ar</source>
         <translation>Stay on air</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="207"/>
+        <location filename="../qml/Main.qml" line="217"/>
         <source>Fechar o 4clip</source>
         <translation>Close 4clip</translation>
     </message>
@@ -8488,6 +8517,234 @@
     </message>
 </context>
 <context>
+    <name>PlaylistAddTarget</name>
+    <message>
+        <location filename="../qml/PlaylistAddTarget.qml" line="36"/>
+        <source>Soltar aqui</source>
+        <translation>Drop here</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistAddTarget.qml" line="36"/>
+        <source>+ Adicionar</source>
+        <translation>+ Add</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistAddTarget.qml" line="37"/>
+        <source>ou arraste da grade</source>
+        <translation>or drag from the grid</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistAddTarget.qml" line="39"/>
+        <source>Adicionar inputs à Playlist</source>
+        <translation>Add inputs to the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistAddTarget.qml" line="82"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistAddTarget.qml" line="86"/>
+        <source>Adicionar %1 à Playlist</source>
+        <translation>Add %1 to the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistAddTarget.qml" line="93"/>
+        <source>Pronto</source>
+        <translation>Done</translation>
+    </message>
+</context>
+<context>
+    <name>PlaylistDock</name>
+    <message>
+        <location filename="../qml/PlaylistDock.qml" line="89"/>
+        <source>Item tirado da Playlist</source>
+        <translation>Item removed from the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDock.qml" line="96"/>
+        <source>Desfazer</source>
+        <translation>Undo</translation>
+    </message>
+</context>
+<context>
+    <name>PlaylistDockCard</name>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="37"/>
+        <source>PAUSADA</source>
+        <translation>PAUSED</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="38"/>
+        <source>NO AR · %1</source>
+        <translation>ON AIR · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="39"/>
+        <source>PRÓXIMO</source>
+        <translation>NEXT</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="40"/>
+        <source>PRIMEIRO</source>
+        <translation>FIRST</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="41"/>
+        <source>ÚLTIMO</source>
+        <translation>LAST</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="54"/>
+        <source>%1 %2, %3</source>
+        <translation>%1 %2, %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="55"/>
+        <source>%1 %2</source>
+        <translation>%1 %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="130"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="148"/>
+        <source>Auto · %1</source>
+        <translation>Auto · %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="149"/>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="152"/>
+        <source>Tempo de %1: %2. Abrir as opções</source>
+        <translation>Time of %1: %2. Open the options</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="153"/>
+        <source>Auto, até o vídeo acabar</source>
+        <translation>Auto, until the video ends</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCard.qml" line="166"/>
+        <source>Opções de %1 na Playlist</source>
+        <translation>Options for %1 in the Playlist</translation>
+    </message>
+</context>
+<context>
+    <name>PlaylistDockCompact</name>
+    <message>
+        <location filename="../qml/PlaylistDockCompact.qml" line="24"/>
+        <source>Retomar a Playlist</source>
+        <translation>Resume the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCompact.qml" line="24"/>
+        <source>Pausar a Playlist</source>
+        <translation>Pause the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCompact.qml" line="34"/>
+        <source>Pular para o próximo item da Playlist</source>
+        <translation>Skip to the next Playlist item</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCompact.qml" line="46"/>
+        <source>No ar: %1 · %2  →  depois: %3</source>
+        <translation>On air: %1 · %2  →  then: %3</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCompact.qml" line="47"/>
+        <source>No ar: %1 · %2</source>
+        <translation>On air: %1 · %2</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCompact.qml" line="60"/>
+        <source>▴ Ver a lista</source>
+        <translation>▴ Show the list</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockCompact.qml" line="61"/>
+        <source>Abrir a faixa da Playlist com a lista</source>
+        <translation>Open the Playlist strip with the list</translation>
+    </message>
+</context>
+<context>
+    <name>PlaylistDockControls</name>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="12"/>
+        <source>Quick Play (a do input)</source>
+        <translation>Quick Play (the input&apos;s)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="13"/>
+        <source>Corte seco</source>
+        <translation>Hard cut</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="23"/>
+        <source>Playlist</source>
+        <translation>Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="30"/>
+        <source>Inputs que vão ao ar sozinhos, um depois do outro, cada um pelo seu tempo. Se você levar outro input ao ar, a Playlist pausa. Para o roteiro do culto, use a Programação.</source>
+        <translation>Inputs that go on air by themselves, one after another, each for its own time. If you take another input to air, the Playlist pauses. For the service running order, use the Rundown.</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="42"/>
+        <source>Compactar a faixa da Playlist</source>
+        <translation>Collapse the Playlist strip</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="62"/>
+        <source>Retomar a Playlist</source>
+        <translation>Resume the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="62"/>
+        <source>Pausar a Playlist</source>
+        <translation>Pause the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="72"/>
+        <source>Pular para o próximo item da Playlist</source>
+        <translation>Skip to the next Playlist item</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="88"/>
+        <source>Transição entre os itens da Playlist</source>
+        <translation>Transition between Playlist items</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="92"/>
+        <source>Repetir</source>
+        <translation>Repeat</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="99"/>
+        <source>Repetir: depois do último item, volta ao primeiro</source>
+        <translation>Repeat: after the last item, go back to the first</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistDockControls.qml" line="100"/>
+        <source>Repetir a Playlist</source>
+        <translation>Repeat the Playlist</translation>
+    </message>
+</context>
+<context>
+    <name>PlaylistDockTrack</name>
+    <message>
+        <location filename="../qml/PlaylistDockTrack.qml" line="97"/>
+        <source>Item %1</source>
+        <translation>Item %1</translation>
+    </message>
+</context>
+<context>
     <name>PlaylistForm</name>
     <message>
         <location filename="../qml/PlaylistForm.qml" line="14"/>
@@ -8544,6 +8801,87 @@
     </message>
 </context>
 <context>
+    <name>PlaylistItemMenu</name>
+    <message>
+        <location filename="../qml/PlaylistItemMenu.qml" line="38"/>
+        <source>%1 s</source>
+        <translation>%1 s</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistItemMenu.qml" line="38"/>
+        <source>%1 min</source>
+        <translation>%1 min</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistItemMenu.qml" line="48"/>
+        <source>Auto (até o vídeo acabar)</source>
+        <translation>Auto (until the video ends)</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistItemMenu.qml" line="64"/>
+        <source>Outro: 45 ou 1:30</source>
+        <translation>Other: 45 or 1:30</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistItemMenu.qml" line="65"/>
+        <source>Outro tempo para o item</source>
+        <translation>Other time for the item</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistItemMenu.qml" line="80"/>
+        <source>Use 45 ou 1:30</source>
+        <translation>Use 45 or 1:30</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistItemMenu.qml" line="91"/>
+        <source>Usar este tempo em todos</source>
+        <translation>Use this time for all</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistItemMenu.qml" line="98"/>
+        <source>Tocar a partir daqui</source>
+        <translation>Play from here</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistItemMenu.qml" line="105"/>
+        <source>Tirar da Playlist</source>
+        <translation>Remove from the Playlist</translation>
+    </message>
+</context>
+<context>
+    <name>PlaylistMainButton</name>
+    <message>
+        <location filename="../qml/PlaylistMainButton.qml" line="8"/>
+        <source>▶ Iniciar</source>
+        <translation>▶ Start</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistMainButton.qml" line="8"/>
+        <source>▶ Retomar</source>
+        <translation>▶ Resume</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistMainButton.qml" line="8"/>
+        <source>■ Parar</source>
+        <translation>■ Stop</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistMainButton.qml" line="13"/>
+        <source>Iniciar a Playlist</source>
+        <translation>Start the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistMainButton.qml" line="14"/>
+        <source>Retomar a Playlist</source>
+        <translation>Resume the Playlist</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistMainButton.qml" line="14"/>
+        <source>Parar a Playlist</source>
+        <translation>Stop the Playlist</translation>
+    </message>
+</context>
+<context>
     <name>PlaylistRow</name>
     <message>
         <location filename="../qml/PlaylistRow.qml" line="19"/>
@@ -8589,6 +8927,42 @@
         <location filename="../qml/PlaylistRow.qml" line="102"/>
         <source>Remover da lista</source>
         <translation>Remove from list</translation>
+    </message>
+</context>
+<context>
+    <name>PlaylistStatus</name>
+    <message>
+        <location filename="../qml/PlaylistStatus.qml" line="7"/>
+        <source>Lista vazia</source>
+        <translation>Empty list</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/PlaylistStatus.qml" line="9"/>
+        <source>%n item(ns) · parada</source>
+        <translation>
+            <numerusform>%n item · stopped</numerusform>
+            <numerusform>%n items · stopped</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistStatus.qml" line="11"/>
+        <source>Pausada: você cortou para %1</source>
+        <translation>Paused: you cut to %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistStatus.qml" line="13"/>
+        <source>Pausada por você</source>
+        <translation>Paused by you</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistStatus.qml" line="15"/>
+        <source>Próximo em %1</source>
+        <translation>Next in %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/PlaylistStatus.qml" line="16"/>
+        <source>Item %1 de %2 · troca em %3</source>
+        <translation>Item %1 of %2 · next in %3</translation>
     </message>
 </context>
 <context>

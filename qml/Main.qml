@@ -144,7 +144,17 @@ ApplicationWindow {
                 }
             }
 
+            PlaylistDock {
+                Layout.fillWidth: true
+                Layout.preferredHeight: implicitHeight
+                // Aberta, a faixa não pode tirar da grade o mínimo dela nem dos monitores. A conta
+                // usa só o que não depende da faixa (topo da divisão e altura do rodapé).
+                roomForOpen: window.height - verticalSplit.y - footerBar.height - openHeight
+                             >= monitorsArea.minimumHeight + inputsPanel.SplitView.minimumHeight + 64
+            }
+
             FooterBar {
+                id: footerBar
                 Layout.fillWidth: true
                 onAddInputRequested: addDialog.openForNew(App.currentUserGroup)
                 onSettingsRequested: settings.openAt("")
@@ -265,7 +275,7 @@ ApplicationWindow {
     //   --open=presets   --open=save-preset   --open=main (só a janela, sem a tela de presets)
     //   --open=template:<chave> (preset novo do modelo; tratado pelo próprio PresetsHome)
     //   --open=confirm-stop[:recording|streaming|multiCorder] (confirmação de parar)   --open=multicorder (liga o MultiCorder)   --open=confirm-close (fechar com algo no ar)   --open=about (Sobre o 4clip)   --open=shortcuts (cola dos atalhos)   --open=group:<chave da aba>   --open=rundown
-    //   --open=playlist (painel da Playlist do rodapé; aberto pelo próprio FooterPlaylist)
+    //   --open=playlist (faixa da Playlist aberta)   --open=playlist-demo (com os inputs 4 a 7 tocando; os dois tratados pelo PlaylistDock)
     //   --open=transicoes:<1-4> (Configurações › Transições com esse botão em edição)
     //   --open=webhook-new (Configurações › Webhooks com o diálogo Novo webhook)
     //   --open=plugin-store[:<id>] (Configurações › Plugins na aba Loja, ou na página do plugin)
