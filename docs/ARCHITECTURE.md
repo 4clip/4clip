@@ -508,6 +508,18 @@ quadro, ignora respostas velhas e devolve a média 5×5 em volta do clique (`Fra
 `ImageTab` aplica a cor no rascunho, como se fosse digitada. A tela é o `ChromaKeyPicker.qml`
 (quadro parado em `FrameView`).
 
+## Monitores com painel aberto (miniatura grande)
+
+As telas nativas do preview e do program (`VideoSurface`) ficam por cima de tudo o que o QML
+desenha; com um painel ou diálogo aberto (`ModalState.videoSuspended`) elas se suspendem e a
+`ThumbnailView` ocupa o monitor. Essa miniatura tinha 320×180 fixos: ampliada no monitor, a letra
+do Hinário (e qualquer imagem) ficava borrada enquanto as Propriedades estavam abertas, e um projeto
+de outra proporção saía deformado. Agora o tamanho vem de `ThumbnailSizes` (engine, puro, teste
+`tst_thumbnailsizes`): preview e program com lado maior de 1280 px, cartões com 320, os dois na
+proporção do projeto (`ObsThumbnails::setCanvas` refaz as texturas quando o formato muda). As
+miniaturas dos monitores só são desenhadas enquanto aparecem (o `ThumbnailView` assina a chave só
+visível), então o custo maior fica restrito a quando há um painel aberto.
+
 ## Luma key (fundo preto)
 
 Letra clara sobre fundo **preto** (comum nas configurações do Meu Hinário) não sai com o chroma

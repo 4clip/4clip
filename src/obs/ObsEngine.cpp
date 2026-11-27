@@ -23,7 +23,6 @@ constexpr int TransitionWaitIntervalMs = 10; // o vídeo do stinger abrindo: con
 constexpr int StatsIntervalMs = 1000;
 constexpr double UnknownGpu = -1.0;
 constexpr int ThumbnailIntervalMs = 100; // 10 quadros por segundo bastam para a grade
-const QSize ThumbnailSize(320, 180);
 constexpr int FadeToBlackMs = 500;
 constexpr int MediaPollIntervalMs = 250; // tempo restante e barra de progresso fluidos o bastante
 
@@ -89,7 +88,7 @@ bool ObsEngine::initialize(const Options &options, QString *error)
         [this](const QString &message) { emit errorOccurred(message); });
     // Callbacks da libobs chegam em outras threads: tudo volta para a thread do Qt.
     createTransitions();
-    m_obs->thumbnails = std::make_unique<ObsThumbnails>(ThumbnailSize);
+    m_obs->thumbnails = std::make_unique<ObsThumbnails>(QSize(m_format.width, m_format.height));
     createAudio(options.audioSinks);
     createRecorder();
 
@@ -230,6 +229,8 @@ bool ObsEngine::resetVideo(const VideoFormat &format)
         return false;
     }
     m_obs->bus->setFormat(m_format);
+    if (m_obs->thumbnails)
+        m_obs->thumbnails->setCanvas({m_format.width, m_format.height});
     return true;
 }
 

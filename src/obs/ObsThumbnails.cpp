@@ -1,6 +1,7 @@
 #include "ObsThumbnails.h"
 
 #include "Engine.h"
+#include "ThumbnailSizes.h"
 
 #include <graphics/vec4.h>
 
@@ -22,9 +23,19 @@ public:
 
 } // namespace
 
-ObsThumbnails::ObsThumbnails(QSize size)
-    : m_size(size)
+ObsThumbnails::ObsThumbnails(QSize canvas)
+    : m_canvas(canvas)
 {
+}
+
+void ObsThumbnails::setCanvas(QSize canvas)
+{
+    if (canvas == m_canvas)
+        return;
+    m_canvas = canvas;
+    const QList<int> current = keys();
+    setKeys({}); // as texturas antigas têm o tamanho velho
+    setKeys(current);
 }
 
 ObsThumbnails::~ObsThumbnails()
@@ -47,7 +58,7 @@ void ObsThumbnails::setKeys(const QList<int> &keys)
     }
     for (int key : wanted) {
         if (m_slots.count(key) == 0)
-            m_slots.emplace(key, createSlot());
+            m_slots.emplace(key, createSlot(key));
     }
 }
 
@@ -72,12 +83,13 @@ QList<QPair<int, QImage>> ObsThumbnails::capture(const SourceForKey &sourceFor)
     return frames;
 }
 
-ObsThumbnails::Slot ObsThumbnails::createSlot() const
+ObsThumbnails::Slot ObsThumbnails::createSlot(int key) const
 {
     Slot slot;
+    slot.size = ThumbnailSizes::forKey(key, m_canvas);
     slot.render = gs_texrender_create(GS_BGRA, GS_ZS_NONE);
-    slot.stage = gs_stagesurface_create(static_cast<uint32_t>(m_size.width()), static_cast<uint32_t>(m_size.height()),
-                                        GS_BGRA);
+    slot.stage = gs_stagesurface_create(static_cast<uint32_t>(slot.size.width()),
+                                        static_cast<uint32_t>(slot.size.height()), GS_BGRA);
     return slot;
 }
 
@@ -98,7 +110,7 @@ QImage ObsThumbnails::read(Slot &slot) const
     if (!gs_stagesurface_map(slot.stage, &data, &lineSize))
         return {};
     // BGRA em memória = QImage::Format_RGB32 no little-endian (o alfa é ignorado).
-    QImage image = QImage(data, m_size.width(), m_size.height(), static_cast<qsizetype>(lineSize),
+    QImage image = QImage(data, slot.size.width(), slot.size.height(), static_cast<qsizetype>(lineSize),
                           QImage::Format_RGB32)
                        .copy();
     gs_stagesurface_unmap(slot.stage);
@@ -112,8 +124,8 @@ void ObsThumbnails::render(Slot &slot, int key, obs_source_t *source) const
         return;
 
     gs_texrender_reset(slot.render);
-    if (!gs_texrender_begin(slot.render, static_cast<uint32_t>(m_size.width()),
-                            static_cast<uint32_t>(m_size.height())))
+    if (!gs_texrender_begin(slot.render, static_cast<uint32_t>(slot.size.width()),
+                            static_cast<uint32_t>(slot.size.height())))
         return;
 
     vec4 black;

@@ -24,12 +24,15 @@ public:
     // desenha a saída final e não consulta esta função.
     using SourceForKey = std::function<obs_source_t *(int key)>;
 
-    explicit ObsThumbnails(QSize size);
+    // Tamanho de cada chave pela proporção do projeto (ThumbnailSizes): cartões pequenos, preview e
+    // program grandes. Trocar o canvas refaz as texturas.
+    explicit ObsThumbnails(QSize canvas);
     ~ObsThumbnails();
     ObsThumbnails(const ObsThumbnails &) = delete;
     ObsThumbnails &operator=(const ObsThumbnails &) = delete;
 
     void setKeys(const QList<int> &keys);
+    void setCanvas(QSize canvas);
     bool isEmpty() const { return m_slots.empty(); }
     QList<int> keys() const;
 
@@ -40,15 +43,16 @@ private:
     {
         gs_texrender_t *render = nullptr;
         gs_stagesurf_t *stage = nullptr;
+        QSize size;
         bool staged = false;
     };
 
-    Slot createSlot() const;
+    Slot createSlot(int key) const;
     static void destroySlot(Slot &slot);
     QImage read(Slot &slot) const;
     void render(Slot &slot, int key, obs_source_t *source) const;
 
-    QSize m_size;
+    QSize m_canvas;
     std::map<int, Slot> m_slots;
 };
 

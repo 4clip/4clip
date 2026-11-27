@@ -648,6 +648,8 @@ qt_add_qml_module(fourclipui
         src/engine/ListenerPortProbe.h
         src/engine/MasterBusFeed.cpp
         src/engine/MasterBusFeed.h
+        src/engine/ThumbnailSizes.cpp
+        src/engine/ThumbnailSizes.h
         src/engine/NdiSourceInfo.h
         src/engine/PluginOutputs.cpp
         src/engine/PluginOutputs.h
