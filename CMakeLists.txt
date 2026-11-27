@@ -384,6 +384,7 @@ qt_add_qml_module(fourclipui
         qml/RundownTimeField.qml
         qml/RundownToggle.qml
         qml/ImageTab.qml
+        qml/LumaKeyCard.qml
         qml/PositionTab.qml
         qml/FrameFitChoice.qml
         qml/AudioTab.qml

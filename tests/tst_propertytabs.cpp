@@ -32,6 +32,7 @@ private:
         input.name = QStringLiteral("Câmera");
         input.image.brightness = 0.25;
         input.image.chroma = {true, QColor(0x00, 0x00, 0xFF), 40, 12};
+        input.image.luma = {true, 20, 5};
         input.placement = {0.5, -0.5, 0.25, 15.0, {10, 20, 30, 40}};
         input.audio = {6.0, 120, true, false, true, -3.0, 2.5, 4.0};
         input.layers = {{9, {0.3, 0.62, 0.62, 0.0, {}}}};
@@ -86,6 +87,7 @@ private slots:
 
         QVERIFY(input.image.isNeutralColor());
         QVERIFY(!input.image.chroma.enabled);
+        QVERIFY(!input.image.luma.enabled);
         QVERIFY(input.placement.isIdentity());
         QCOMPARE(input.audio, InputAudio());
         QVERIFY(input.layers.isEmpty());

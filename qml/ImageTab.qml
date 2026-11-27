@@ -2,10 +2,10 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 
-// Aba do painel de propriedades. Imagem: correção de cor e chroma key.
+// Aba do painel de propriedades. Imagem: correção de cor, chroma key e luma key (LumaKeyCard).
 // Edita o rascunho `form` (InputDraftState); o painel aplica ao vivo.
 // Chaves em `image` (ImageAdjust::toMap): brightness, contrast, saturation, hue, gamma e o
-// submapa chroma {enabled, color, tolerance, smoothness}.
+// submapas chroma {enabled, color, tolerance, smoothness} e luma {enabled, threshold, smoothness}.
 ColumnLayout {
     id: root
 
@@ -227,5 +227,9 @@ ColumnLayout {
                 }
             }
         }
+    }
+
+    LumaKeyCard {
+        form: root.form
     }
 }

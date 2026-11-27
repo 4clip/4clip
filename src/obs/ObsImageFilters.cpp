@@ -10,8 +10,15 @@ namespace {
 // Nomes fixos: achar o filtro de novo a cada apply, sem duplicar.
 constexpr const char *ColorFilterName = "4clip · cor";
 constexpr const char *ChromaFilterName = "4clip · chroma";
+constexpr const char *LumaFilterName = "4clip · luma";
 constexpr const char *ColorFilterId = "color_filter_v2";
 constexpr const char *ChromaFilterId = "chroma_key_filter_v2";
+constexpr const char *LumaFilterId = "luma_key_filter_v2";
+
+// O luma_key_filter_v2 trabalha em frações (0 a 1); o domínio, em por cento. Some o que está
+// abaixo de luma_min (com a rampa de luma_min_smooth); luma_max no teto não corta o branco.
+constexpr double LumaFractionFromPercent = 0.01;
+constexpr double LumaKeepsWhite = 1.0;
 
 // O chroma_key_filter_v2 trabalha em milésimos (1 a 1000); o domínio, em por cento.
 constexpr int ChromaPerMilleFromPercent = 10;
@@ -60,6 +67,14 @@ void fillChroma(obs_data_t *settings, const ChromaKey &chroma)
     obs_data_set_int(settings, "smoothness", obsPerMille(chroma.smoothness));
 }
 
+void fillLuma(obs_data_t *settings, const LumaKey &luma)
+{
+    obs_data_set_double(settings, "luma_min", luma.threshold * LumaFractionFromPercent);
+    obs_data_set_double(settings, "luma_min_smooth", luma.smoothness * LumaFractionFromPercent);
+    obs_data_set_double(settings, "luma_max", LumaKeepsWhite);
+    obs_data_set_double(settings, "luma_max_smooth", 0.0);
+}
+
 // Devolve o filtro com esse nome, criando-o (no fim da cadeia) na primeira vez.
 OBSSourceAutoRelease ensureFilter(obs_source_t *content, const char *id, const char *name)
 {
@@ -87,12 +102,17 @@ void apply(obs_source_t *content, const ImageAdjust &image)
 {
     if (!content)
         return;
-    // Ordem fixa na cadeia: o chroma recorta a cor original, antes da correção de cor.
+    // Ordem fixa na cadeia: chroma e luma recortam a imagem original, antes da correção de cor.
     OBSSourceAutoRelease chroma = ensureFilter(content, ChromaFilterId, ChromaFilterName);
+    OBSSourceAutoRelease luma = ensureFilter(content, LumaFilterId, LumaFilterName);
     OBSSourceAutoRelease color = ensureFilter(content, ColorFilterId, ColorFilterName);
     OBSDataAutoRelease chromaSettings = obs_data_create();
     fillChroma(chromaSettings, image.chroma);
     update(chroma, chromaSettings, image.chroma.enabled);
+
+    OBSDataAutoRelease lumaSettings = obs_data_create();
+    fillLuma(lumaSettings, image.luma);
+    update(luma, lumaSettings, image.luma.enabled);
 
     OBSDataAutoRelease colorSettings = obs_data_create();
     fillColor(colorSettings, image);

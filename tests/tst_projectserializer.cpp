@@ -23,6 +23,7 @@ private:
         Input &camera = project.inputs[0];
         camera.image.contrast = 1.3;
         camera.image.chroma.enabled = true;
+        camera.image.luma = {true, 25, 10};
         camera.placement = {0.5, 0.2, -0.1, 10.0, {1, 2, 3, 4}};
         camera.audio = {3.0, 80, true, true};
         camera.layers = {{9, {}}};

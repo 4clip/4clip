@@ -10,6 +10,15 @@ double number(const QVariantMap &map, const char *key, double fallback)
     return value.isValid() ? value.toDouble() : fallback;
 }
 
+LumaKey lumaFrom(const QVariantMap &map)
+{
+    LumaKey luma;
+    luma.enabled = map.value(QStringLiteral("enabled"), false).toBool();
+    luma.threshold = int(number(map, "threshold", luma.threshold));
+    luma.smoothness = int(number(map, "smoothness", luma.smoothness));
+    return luma;
+}
+
 } // namespace
 
 bool ImageAdjust::isNeutralColor() const
@@ -34,6 +43,12 @@ QVariantMap ImageAdjust::toMap() const
              {QStringLiteral("tolerance"), chroma.tolerance},
              {QStringLiteral("smoothness"), chroma.smoothness},
          }},
+        {QStringLiteral("luma"),
+         QVariantMap{
+             {QStringLiteral("enabled"), luma.enabled},
+             {QStringLiteral("threshold"), luma.threshold},
+             {QStringLiteral("smoothness"), luma.smoothness},
+         }},
     };
 }
 
@@ -53,6 +68,7 @@ ImageAdjust ImageAdjust::fromMap(const QVariantMap &map)
         adjust.chroma.color = color;
     adjust.chroma.tolerance = int(number(chroma, "tolerance", adjust.chroma.tolerance));
     adjust.chroma.smoothness = int(number(chroma, "smoothness", adjust.chroma.smoothness));
+    adjust.luma = lumaFrom(map.value(QStringLiteral("luma")).toMap());
     return adjust;
 }
 
