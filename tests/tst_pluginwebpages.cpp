@@ -94,6 +94,21 @@ private slots:
         QVERIFY(engine.webPages.isEmpty());
     }
 
+    // A posição do input do plugin (barra sob os monitores) só vale nos inputs dele.
+    void positionGoesOnlyToItsOwnInputs()
+    {
+        const auto host = context();
+        host->setInputPosition(1, 2, 17);
+        host->setInputPosition(2, 4, 9);
+        const auto count = [this](InputId id) {
+            return inputs.data(inputs.index(inputs.rowOf(id)), InputModel::SequenceCountRole).toInt();
+        };
+        QCOMPARE(count(1), 17);
+        QCOMPARE(count(2), 0);
+        host->setInputPosition(1, -1, 0);
+        QCOMPARE(count(1), 0);
+    }
+
     void engineWithoutWebPagesKeepsTheFrames()
     {
         engine.webPagesSupported = false;

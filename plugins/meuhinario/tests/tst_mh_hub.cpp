@@ -147,6 +147,36 @@ private slots:
         QVERIFY(!view.value(QStringLiteral("canNext")).toBool());
     }
 
+    // Fundo transparente é por input: o telão continua com fundo, a câmera sai vazada. Fica no
+    // preset e volta ao reabrir.
+    void transparentBackgroundIsPerInputAndSaved()
+    {
+        m_host->addInput(1, stateWith(1));
+        m_host->addInput(2, stateWith(1));
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+        m_hub->setInputTransparent(2, true);
+        QVERIFY(m_hub->inputView(2).value(QStringLiteral("transparentBackground")).toBool());
+        QVERIFY(!m_hub->inputView(1).value(QStringLiteral("transparentBackground")).toBool());
+        QCOMPARE(QImage(m_host->frames.value(2)).pixelColor(0, 0).alpha(), 0);
+        QCOMPARE(QImage(m_host->frames.value(1)).pixelColor(0, 0).alpha(), 255);
+        QVERIFY(m_host->refs.at(1).state.value(QStringLiteral("transparentBackground")).toBool());
+        m_hub->syncInputs(); // preset reaberto
+        QVERIFY(m_hub->inputView(2).value(QStringLiteral("transparentBackground")).toBool());
+    }
+
+    // A posição vai ao host para a barra sob o preview e o program (‹ 1 / 6 ›).
+    void positionGoesToTheBarUnderTheMonitors()
+    {
+        m_host->addInput(1, stateWith(2));
+        m_hub->syncInputs();
+        QCOMPARE(m_host->positions.value(1).second, 0); // sem hino: sem barra
+        m_hub->presentHymn(15);
+        QCOMPARE(m_host->positions.value(1), qMakePair(0, 6));
+        QVERIFY(m_hub->runAction(Actions::Next, 1));
+        QCOMPARE(m_host->positions.value(1), qMakePair(1, 6));
+    }
+
     void stopHidesAndArrowShowsAgain()
     {
         m_host->addInput(1, stateWith(1));

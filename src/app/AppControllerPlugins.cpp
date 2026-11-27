@@ -8,6 +8,7 @@
 #include "ExternalPluginsController.h"
 #include "InputModel.h"
 #include "LanguageController.h"
+#include "MediaController.h"
 #include "OverlayController.h"
 #include "PluginContext.h"
 #include "PluginPlatform.h"
@@ -55,6 +56,8 @@ void AppController::createPlugins(Engine *engine)
     applyFrameSize();
     connect(m_videoSettings, &VideoSettingsController::changed, m_plugins, applyFrameSize);
     m_shortcutRunner->setPluginActions(m_plugins);
+    m_media->setPluginActions(m_plugins); // ‹ › sob os monitores para o Hinário
+
     m_triggers->setPluginActions(m_plugins);
     m_shortcuts->setPluginActions(m_plugins);
     m_draftPreview->setPluginDrafts(m_plugins->drafts()); // solto no ~AppController

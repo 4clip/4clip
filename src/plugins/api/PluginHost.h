@@ -64,6 +64,16 @@ public:
     }
     // Linha curta no cartão da grade ("Hino 15 · 2/6").
     virtual void setInputStatus(InputId input, const QString &status) = 0;
+    // Posição do input numa sequência que anda com as setas, como uma página de Slides (Hinário:
+    // tela 3 de 17; `index` 0 = a primeira). A barra sob o preview e o program mostra
+    // ‹ 3 / 17 › e as setas rodam InputType::previousAction/nextAction. `count` 0: sem posição
+    // (a barra some). Acrescentado sem mudar ApiVersion: o padrão ignora.
+    virtual void setInputPosition(InputId input, int index, int count)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(index)
+        Q_UNUSED(count)
+    }
     // Inputs deste plugin que estão no ar, do mais importante ao menos: program, overlays, preview.
     virtual QList<InputId> inputsOnAir() const = 0;
     // Só os que a transmissão mostra agora: program e overlays, sem o preview (o vermelho de "no

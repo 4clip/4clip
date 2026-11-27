@@ -2,12 +2,33 @@
 #include "InputModel.h"
 #include "MediaController.h"
 #include "MediaTime.h"
+#include "PluginActions.h"
 
 #include <QSignalSpy>
 #include <QTest>
 
 using namespace fourclip;
 using fourclip::test::FakeEngine;
+
+namespace {
+
+// As ações de plugin que a barra roda (‹ › do Hinário): só guarda os passos.
+class StepRecorder final : public PluginActions
+{
+public:
+    QList<Info> actionList() const override { return {}; }
+    QString actionLabel(const QString &) const override { return {}; }
+    bool runAction(const QString &, InputId) override { return false; }
+    bool step(InputId input, int delta) override
+    {
+        steps.append({input, delta});
+        return true;
+    }
+
+    QList<QPair<InputId, int>> steps;
+};
+
+} // namespace
 
 class TestMediaController : public QObject
 {
@@ -18,6 +39,7 @@ private:
     static constexpr InputId VideoId = 2;
     static constexpr InputId ListId = 3;
     static constexpr InputId SlidesId = 4;
+    static constexpr InputId PluginId = 5;
 
     FakeEngine *engine = nullptr;
     InputModel *inputs = nullptr;
@@ -45,7 +67,8 @@ private slots:
         inputs = new InputModel(this);
         inputs->setInputs({make(CameraId, InputKind::Camera),
                            make(VideoId, InputKind::Video, {{QStringLiteral("loop"), true}}),
-                           make(ListId, InputKind::List), make(SlidesId, InputKind::Slides)});
+                           make(ListId, InputKind::List), make(SlidesId, InputKind::Slides),
+                           make(PluginId, InputKind::Plugin)});
         media = new MediaController(engine, inputs, this);
     }
 
@@ -54,6 +77,29 @@ private slots:
         delete media;
         delete inputs;
         delete engine;
+    }
+
+    // Hinário sob o preview/program: com a posição informada pelo plugin, a barra mostra
+    // ‹ 3 / 17 › e as setas rodam as ações do plugin; sem posição, não há barra.
+    void pluginWithPositionStepsThroughItsActions()
+    {
+        StepRecorder plugins;
+        media->setPluginActions(&plugins);
+        QVERIFY(media->status(PluginId).isEmpty());
+        media->next(PluginId);
+        QVERIFY(plugins.steps.isEmpty());
+
+        inputs->setSequencePosition(PluginId, 2, 17);
+        const QVariantMap status = media->status(PluginId);
+        QVERIFY(status.value(QStringLiteral("pluginSteps")).toBool());
+        QVERIFY(!status.value(QStringLiteral("timeline")).toBool());
+        QCOMPARE(status.value(QStringLiteral("itemNumber")).toInt(), 3);
+        QCOMPARE(status.value(QStringLiteral("itemCount")).toInt(), 17);
+        media->next(PluginId);
+        media->previous(PluginId);
+        QCOMPARE(plugins.steps, (QList<QPair<InputId, int>>{{PluginId, +1}, {PluginId, -1}}));
+        QVERIFY(engine->sequenceSteps.isEmpty());
+        media->setPluginActions(nullptr);
     }
 
     void ignoresUnknownIdsAndInputsWithoutMedia()

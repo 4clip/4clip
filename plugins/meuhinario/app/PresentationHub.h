@@ -77,10 +77,12 @@ public:
     bool moveInQueueIn(const QString &presentation, int from, int to);
 
     // Para a aba do input e a janela: {settingId, presentation, hymn: {id, number, name}, visible,
-    // index, count, canPrevious, canNext (as setas ‹ › fariam algo: Presentation::canStep),
+    // transparentBackground, index, count, canPrevious, canNext (as setas ‹ › fariam algo: Presentation::canStep),
     // slides: [{label, preview, verse, offset, chorus, current}]}
     Q_INVOKABLE QVariantMap inputView(int inputId) const;
     Q_INVOKABLE void setInputSetting(int inputId, int settingId);
+    // Fundo transparente do input (InputBinding::transparentBackground); só este input muda.
+    Q_INVOKABLE void setInputTransparent(int inputId, bool transparent);
     Q_INVOKABLE void jump(int inputId, int verse, int offset);
     // Janela Hinário (apresentação principal).
     Q_INVOKABLE void presentHymn(int hymnId);
@@ -107,6 +109,7 @@ private:
     // O "hymnal" do state da API (HymnalState), da apresentação principal; sem ela, tira.
     void publishState();
     void redraw(InputId input);
+    void publishPosition(InputId input);
     QString statusOf(InputId input) const;
     QVariantList slidesView(InputId input) const;
 

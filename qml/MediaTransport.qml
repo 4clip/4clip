@@ -6,7 +6,8 @@ import QtQuick.Shapes
 
 // Controles de mídia sob um monitor. Vídeo e Lista: voltar, tocar/pausar, avançar, repetir,
 // tempo decorrido, barra para ir a um ponto (clique ou arraste) e tempo restante. Slides:
-// página anterior, "2 / 9" e próxima. A altura é sempre a mesma (sem mídia, fica vazio): se
+// página anterior, "2 / 9" e próxima. Input de plugin que informa a posição (Hinário): o mesmo,
+// tela a tela, pelas ações do plugin. A altura é sempre a mesma (sem mídia, fica vazio): se
 // mudasse com o input em preview, a grade embaixo pularia entre os dois cliques de um duplo clique.
 // As regras (o que cada botão faz, limites, formato do tempo) ficam em App.media.
 Item {
@@ -20,7 +21,8 @@ Item {
     property bool playable: true
     property var status: ({})
 
-    readonly property bool hasMedia: status.timeline === true || status.stepping === true
+    readonly property bool steps: status.slides === true || status.pluginSteps === true
+    readonly property bool hasMedia: status.timeline === true || status.stepping === true || steps
 
     implicitHeight: 32
     implicitWidth: 0
@@ -208,11 +210,11 @@ Item {
     RowLayout {
         anchors.centerIn: parent
         spacing: 8
-        visible: root.status.slides === true
+        visible: root.steps
 
         IconButton {
             iconPath: "M8 1 L9.5 2.5 L6 6 L9.5 9.5 L8 11 L3 6 Z"
-            accessibleName: qsTr("Página anterior")
+            accessibleName: root.status.pluginSteps === true ? qsTr("Tela anterior") : qsTr("Página anterior")
             onActivated: App.media.previous(root.inputId)
         }
         Text {
@@ -226,7 +228,7 @@ Item {
         }
         IconButton {
             iconPath: "M4 1 L2.5 2.5 L6 6 L2.5 9.5 L4 11 L9 6 Z"
-            accessibleName: qsTr("Próxima página")
+            accessibleName: root.status.pluginSteps === true ? qsTr("Próxima tela") : qsTr("Próxima página")
             onActivated: App.media.next(root.inputId)
         }
     }

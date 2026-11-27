@@ -137,6 +137,7 @@ QVariantMap PresentationHub::inputView(int inputId) const
     const PresentationSetting setting = settingFor(binding.settingId);
     return {{QStringLiteral("settingId"), setting.id},
             {QStringLiteral("settingRemoved"), setting.removed},
+            {QStringLiteral("transparentBackground"), binding.transparentBackground},
             {QStringLiteral("presentation"), binding.presentation},
             {QStringLiteral("hymn"), show.hymn().id > 0 ? hymnView(show.hymn()) : QVariantMap()},
             {QStringLiteral("visible"), show.visible()},
@@ -153,6 +154,14 @@ void PresentationHub::setInputSetting(int inputId, int settingId)
     if (!m_bindings.contains(inputId))
         return;
     m_bindings[inputId].settingId = settingId;
+    commit(m_bindings.value(inputId).presentation);
+}
+
+void PresentationHub::setInputTransparent(int inputId, bool transparent)
+{
+    if (!m_bindings.contains(inputId) || m_bindings.value(inputId).transparentBackground == transparent)
+        return;
+    m_bindings[inputId].transparentBackground = transparent;
     commit(m_bindings.value(inputId).presentation);
 }
 
@@ -387,9 +396,20 @@ InputId PresentationHub::firstInputOf(const QString &presentation) const
 void PresentationHub::redraw(InputId input)
 {
     const InputBinding binding = m_bindings.value(input);
-    const HymnFrame frame = HymnFrame::of(m_presentations.value(binding.presentation), settingFor(binding.settingId));
+    HymnFrame frame = HymnFrame::of(m_presentations.value(binding.presentation), settingFor(binding.settingId));
+    frame.options.transparentBackground = binding.transparentBackground;
     m_output.show(input, frame.setting, frame.slide, frame.options);
     m_host->setInputStatus(input, statusOf(input));
+    publishPosition(input);
+}
+
+// A tela atual vai para a barra sob o preview e o program (‹ 3 / 17 ›); sem hino, a barra some.
+void PresentationHub::publishPosition(InputId input)
+{
+    const Presentation show = m_presentations.value(m_bindings.value(input).presentation);
+    const int lines = linesFor(input);
+    const bool hasHymn = show.hymn().id > 0;
+    m_host->setInputPosition(input, show.slideIndex(lines), hasHymn ? show.slideCount(lines) : 0);
 }
 
 QString PresentationHub::statusOf(InputId input) const

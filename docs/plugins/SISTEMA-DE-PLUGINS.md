@@ -162,7 +162,9 @@ só inputs do próprio plugin, `http` em `127.0.0.1` com porta explícita e a pe
 `localServer` no manifesto; tamanho fora de 16–3840 vai ao limite; `url` vazia volta ao quadro.
 O tamanho certo é o do projeto: `PluginHost::frameSize()` (padrão 1920×1080, sem mudar
 `ApiVersion`) dá a resolução do vídeo, e `FourclipPlugin::frameSizeChanged()` avisa quando ela
-muda; página e quadro em outro tamanho saem ampliados (borrados) ou deformados. Os plugins de
+muda; página e quadro em outro tamanho saem ampliados (borrados) ou deformados.
+`PluginHost::setInputPosition(input, index, count)` (padrão ignora) põe a posição do input
+(tela 3 de 17) na barra sob os monitores, com as setas indo a `previousAction`/`nextAction`. Os plugins de
 processo separado ainda recebem o padrão (a ponte não leva o tamanho).
 O motor recebe um `BrowserSource` (`Engine::setInputWebPage`) e, no `ObsEngine`, põe o mesmo
 `browser_source` do input Navegador por cima da imagem do plugin, que fica vazia; a página é

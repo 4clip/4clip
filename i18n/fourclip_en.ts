@@ -4773,57 +4773,67 @@
         <translation>Presentation setting</translation>
     </message>
     <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="48"/>
+        <source>Fundo transparente</source>
+        <translation>Transparent background</translation>
+    </message>
+    <message>
         <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="49"/>
+        <source>Tira a cor de fundo e transforma o preto da imagem em transparência, mantendo o esmaecimento. Use para pôr a letra por cima da câmera.</source>
+        <translation>Removes the background color and turns the black of the image into transparency, keeping the fades. Use it to put the lyrics over the camera.</translation>
+    </message>
+    <message>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="58"/>
         <source>Configuração removida no Meu Hinário. Este input continua com a cópia guardada; escolha outra para trocar.</source>
         <translation>Setting removed in Meu Hinário. This input keeps the saved copy; choose another one to switch.</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="59"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="68"/>
         <source>Hino atual</source>
         <translation>Current hymn</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="70"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="79"/>
         <source>%1 · %2</source>
         <translation>%1 · %2</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="71"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="80"/>
         <source>Nenhum hino escolhido</source>
         <translation>No hymn chosen</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="79"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="88"/>
         <source>Abra a janela Hinário para buscar</source>
         <translation>Open the Hymnal window to search</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="87"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="96"/>
         <source>Abrir Hinário</source>
         <translation>Open Hymnal</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="98"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="107"/>
         <source>‹ Hino anterior</source>
         <translation>‹ Previous hymn</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="103"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="112"/>
         <source>Próximo hino ›</source>
         <translation>Next hymn ›</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="110"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="119"/>
         <source>■ Parar</source>
         <translation>■ Stop</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="110"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="119"/>
         <source>▶︎ Apresentar</source>
         <translation>▶︎ Present</translation>
     </message>
     <message numerus="yes">
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="120"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="129"/>
         <source>Telas · clique para pular (%n linha(s) por tela)</source>
         <translation>
             <numerusform>Slides · click to jump (%n line per slide)</numerusform>
@@ -4831,7 +4841,7 @@
         </translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="137"/>
+        <location filename="../plugins/meuhinario/qml/HymnalTab.qml" line="146"/>
         <source>%1  %2</source>
         <translation>%1  %2</translation>
     </message>
@@ -5054,12 +5064,12 @@
         <translation>Double-click puts it on air. Cmd- or Shift-click selects; drag to reorder or onto a tab.</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="167"/>
+        <location filename="../qml/InputCard.qml" line="169"/>
         <source>PROGRAM</source>
         <translation>PROGRAM</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="167"/>
+        <location filename="../qml/InputCard.qml" line="169"/>
         <source>PREVIEW</source>
         <translation>PREVIEW</translation>
     </message>
@@ -6470,60 +6480,70 @@
 <context>
     <name>MediaTransport</name>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="116"/>
+        <location filename="../qml/MediaTransport.qml" line="118"/>
         <source>Posição da mídia</source>
         <translation>Media position</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="167"/>
+        <location filename="../qml/MediaTransport.qml" line="169"/>
         <source>Item anterior ou recomeçar</source>
         <translation>Previous item or restart</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="167"/>
+        <location filename="../qml/MediaTransport.qml" line="169"/>
         <source>Recomeçar</source>
         <translation>Restart</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="173"/>
+        <location filename="../qml/MediaTransport.qml" line="175"/>
         <source>Pausar</source>
         <translation>Pause</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="173"/>
+        <location filename="../qml/MediaTransport.qml" line="175"/>
         <source>Tocar</source>
         <translation>Play</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="179"/>
+        <location filename="../qml/MediaTransport.qml" line="181"/>
         <source>Próximo item</source>
         <translation>Next item</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="179"/>
+        <location filename="../qml/MediaTransport.qml" line="181"/>
         <source>Ir para o fim</source>
         <translation>Go to end</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="190"/>
+        <location filename="../qml/MediaTransport.qml" line="192"/>
         <source>Repetir</source>
         <translation>Repeat</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="203"/>
-        <location filename="../qml/MediaTransport.qml" line="221"/>
+        <location filename="../qml/MediaTransport.qml" line="205"/>
+        <location filename="../qml/MediaTransport.qml" line="223"/>
         <source>%1 / %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="215"/>
+        <location filename="../qml/MediaTransport.qml" line="217"/>
         <source>Página anterior</source>
         <translation>Previous page</translation>
     </message>
     <message>
-        <location filename="../qml/MediaTransport.qml" line="229"/>
+        <location filename="../qml/MediaTransport.qml" line="217"/>
+        <source>Tela anterior</source>
+        <translation>Previous screen</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="231"/>
         <source>Próxima página</source>
         <translation>Next page</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaTransport.qml" line="231"/>
+        <source>Próxima tela</source>
+        <translation>Next screen</translation>
     </message>
 </context>
 <context>
@@ -17758,7 +17778,7 @@
 <context>
     <name>fourclip::AppController</name>
     <message>
-        <location filename="../src/app/AppControllerPlugins.cpp" line="81"/>
+        <location filename="../src/app/AppControllerPlugins.cpp" line="84"/>
         <source>%1 instalado.</source>
         <translation>%1 installed.</translation>
     </message>
@@ -18975,22 +18995,22 @@
 <context>
     <name>fourclip::meuhinario::PresentationHub</name>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="399"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="419"/>
         <source>Nenhum hino</source>
         <translation>No hymn</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="402"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="422"/>
         <source>Hino %1 · %2</source>
         <translation>Hymn %1 · %2</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="403"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="423"/>
         <source>Hino %1 · parado</source>
         <translation>Hymn %1 · stopped</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="416"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="436"/>
         <source>Fim</source>
         <translation>End</translation>
     </message>

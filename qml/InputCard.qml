@@ -114,7 +114,9 @@ Rectangle {
             anchors.fill: parent
             inputId: card.inputId
             index: card.sequenceIndex
-            count: card.sequenceCount
+            // Plugin tem os próprios botões (PluginCardActions); a posição dele vai para a barra
+            // sob os monitores.
+            count: card.kind === InputKind.Plugin ? 0 : card.sequenceCount
         }
 
         // Input de plugin: estado e botões do plugin (ex.: Hinário).
@@ -172,7 +174,7 @@ Rectangle {
             anchors.left: parent.left
             anchors.bottom: parent.bottom
             anchors.margins: 6
-            anchors.bottomMargin: card.sequenceCount > 0 ? 6 + 18 + 4 : 6
+            anchors.bottomMargin: card.sequenceCount > 0 && card.kind !== InputKind.Plugin ? 6 + 18 + 4 : 6
             missingFiles: card.missingFiles
             signalState: card.signalState
         }

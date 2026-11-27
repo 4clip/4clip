@@ -430,10 +430,24 @@ O que existe e o que mudou em relação ao desenho acima:
   resolução, o plugin redesenha (`frameSizeChanged` → `redrawAll`) e a página é pedida de novo
   no tamanho novo (`SlideOutput`). Testes no `tst_mh_panel`. A imagem de fundo é a da conta, sem
   reamostragem extra: uma imagem pequena (ex.: 800×1067) continua ampliada para cobrir o quadro.
-- **Fundo preto (27/11/2026):** para letra sobre fundo preto por cima da câmera, a aba Imagem do
-  input tem o **luma key** (tira o que é escuro), além do chroma key verde, que não serve para
-  preto (ver "Luma key (fundo preto)" em [ARCHITECTURE.md](../ARCHITECTURE.md)). A configuração
-  "letras sobre câmera" do Meu Hinário continua sendo a saída transparente sem recorte.
+- **Fundo transparente (27/11/2026):** o input Hinário tem o interruptor "Fundo transparente"
+  na aba (`InputBinding::transparentBackground`, no preset, por input: o telão segue com fundo e a
+  câmera sai vazada). Com ele, a cor de fundo não é pintada e a imagem de fundo da configuração
+  passa pelo `plugincommon::BlackAsAlpha`: o alfa de cada pixel é o canal mais claro dele e a cor
+  fica desmultiplicada, então o preto some e o esmaecimento da arte até o preto vira transparência,
+  sem limiar nenhum (sobre preto, o resultado é idêntico ao original). O luma key foi testado pelo
+  usuário e cortava o degradê em qualquer limiar (bordas serrilhadas, faixa virando retângulo): ele
+  fica na aba Imagem para outros casos, mas o Hinário não depende dele. A imagem convertida é
+  gravada uma vez em `frames/sem-preto/` e serve ao quadro PNG e ao `panel.html`, que recebe
+  `background: "transparent"` (única mudança na cópia do `panel.html`: aceitar esse valor; levar
+  ao Meu Hinário no próximo `sync-panel`). Testes `tst_pc_blackasalpha`, `tst_pc_renderer`,
+  `tst_pc_panelmessage`, `tst_mh_hub`.
+- **Barra sob o preview e o program (27/11/2026):** como em Slides e PDF, com um input Hinário no
+  monitor a barra mostra ‹ 3 / 17 › (tela do hino) e as setas andam as telas. O plugin informa a
+  posição a cada redesenho (`PluginHost::setInputPosition`, guardada nos papéis de sequência do
+  `InputModel`); o `MediaController` mostra a barra (`pluginSteps`) e manda as setas para as ações
+  próxima/anterior do tipo (`PluginActions::step`). No cartão a posição não aparece duas vezes: lá
+  ficam os botões do próprio plugin. Testes `tst_mediacontroller`, `tst_pluginwebpages`, `tst_mh_hub`.
 - **Parado:** só o fundo da configuração (cor e imagem); letra e referência somem e o lower
   third fica transparente. Travado nos testes `tst_pc_panelmessage` e `tst_mh_hub`.
 - **Sincronização:** pacote condicional (`If-None-Match`/`304`, ver "O que o plugin registra"),

@@ -9,14 +9,18 @@
 namespace fourclip {
 
 class InputModel;
+class PluginActions;
 struct Input;
 
 // Controles de mídia sob os monitores: tocar/pausar, recomeçar, avançar, voltar e ir para um
-// ponto (Vídeo e Lista), página anterior/próxima (Slides). Valida os ids vindos do QML.
+// ponto (Vídeo e Lista), página anterior/próxima (Slides) e anterior/próxima de um input de plugin
+// que informa a posição (PluginHost::setInputPosition; Hinário: as telas do hino). Valida os ids
+// vindos do QML.
 //
 // Avançar e voltar:
 //   Lista/Slides  próximo/anterior item da sequência (Engine::stepSequence). Na Lista, "voltar"
 //                 depois dos primeiros segundos recomeça o item atual, como num player de música.
+//   Plugin        as ações próxima/anterior do tipo do input (PluginActions::step).
 //   Vídeo único   "avançar" vai para o fim (a mídia termina, ou volta ao início se repete);
 //                 "voltar" recomeça.
 //
@@ -36,6 +40,8 @@ public:
     static constexpr int RestartThresholdMs = 3000;
 
     MediaController(Engine *engine, InputModel *inputs, QObject *parent = nullptr);
+    // Os plugins nascem depois (AppController::createPlugins); sem eles, input de plugin não anda.
+    void setPluginActions(PluginActions *plugins) { m_plugins = plugins; }
 
     Q_INVOKABLE void playPause(int inputId);
     Q_INVOKABLE void restart(int inputId);
@@ -45,7 +51,8 @@ public:
     Q_INVOKABLE void toggleLoop(int inputId);
 
     // Para a barra sob o monitor. Vazio se o input não tem mídia. Chaves:
-    //   timeline (bool), stepping (bool, tem itens), slides (bool), playing (bool), looping (bool),
+    //   timeline (bool), stepping (bool, tem itens), slides (bool), pluginSteps (bool, input de
+    //   plugin com posição), playing (bool), looping (bool),
     //   loopable (bool, a repetição muda por toggleLoop), seekable (bool), durationMs,
     //   progress (0..1), elapsedText ("0:12"), remainingText ("-0:28"),
     //   itemNumber (1 = primeiro), itemCount.
@@ -66,11 +73,13 @@ private:
     };
 
     Media media(InputId id) const; // input == nullptr se não existe ou não tem mídia
+    void stepPlugin(InputId inputId, int delta);
     void onDataChanged(int firstRow, int lastRow, const QList<int> &roles);
     void announceAll();
 
     Engine *m_engine = nullptr;
     InputModel *m_inputs = nullptr;
+    PluginActions *m_plugins = nullptr;
 };
 
 } // namespace fourclip

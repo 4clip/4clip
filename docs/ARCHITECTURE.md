@@ -518,8 +518,9 @@ o que fica abaixo do limite (`threshold`, 12% por padrão) some, e a suavizaçã
 semitransparente a faixa logo acima, para a borda e a sombra da letra não serrilharem. Na libobs é
 o `luma_key_filter_v2` (`luma_min`/`luma_min_smooth`; `luma_max` = 1, o branco fica), entre o chroma
 e a correção de cor (`ObsImageFilters`). Vale para qualquer input (vídeo de letra sobre preto,
-logotipo com fundo preto), não só para o Hinário. Para o Hinário, a outra saída continua sendo a
-configuração "letras sobre câmera" do Meu Hinário, que já sai transparente.
+logotipo com fundo preto). Arte que **esmaece** até o preto não sai bem com ele (qualquer limiar
+corta o degradê): para o Hinário a saída é o "Fundo transparente" do próprio input, que converte o
+preto em alfa sem limiar (`plugincommon::BlackAsAlpha`, ver docs/plugins/MEU-HINARIO.md).
 
 ## Testar conexão e velocidade da transmissão
 
@@ -2182,6 +2183,10 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   e encaixa a página inteira (`LayerFit::Whole`): um quadro 1920×1080 fixo saía ampliado
   (borrado) num projeto 4K e deformado num de outra proporção. O `plugincommon::SlideOutput`
   (Meu Hinário e Bíblia) desenha no `frameSize` e pede a página de novo quando ele muda.
+- Input de plugin que anda em telas (Hinário) informa a posição (`PluginHost::setInputPosition`,
+  nos papéis de sequência do `InputModel`): a barra sob o preview e o program (`MediaController`,
+  `MediaTransport.qml`) mostra ‹ 3 / 17 › como em Slides e manda as setas às ações próxima/anterior
+  do tipo (`PluginActions::step`).
 - Ações de plugin entram em atalhos (`Shortcut::Action::PluginAction`, chave "plugin:<id>")
   e gatilhos (`Trigger::Action::PluginAction`) pela interface `PluginActions`. As setas → / ←
   valem para o input de plugin no ar (program ou, se o program não tem itens, overlay). A regra

@@ -61,6 +61,7 @@ public:
     bool setInputWebPage(InputId input, const plugin::WebPage &page) override;
     void setDraftFrame(int draft, const QString &imageFile) override;
     void setInputStatus(InputId input, const QString &status) override;
+    void setInputPosition(InputId input, int index, int count) override;
     QList<InputId> inputsOnAir() const override;
     QList<InputId> inputsLive() const override;
     bool publishEvent(const QString &name, const QVariantMap &data) override;

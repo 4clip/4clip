@@ -2,6 +2,7 @@
 
 #include "InputModel.h"
 #include "MediaTime.h"
+#include "PluginActions.h"
 #include "VideoLoop.h"
 
 #include <algorithm>
@@ -12,7 +13,8 @@ namespace {
 
 bool hasMedia(InputKind::Value kind)
 {
-    return kind == InputKind::Video || kind == InputKind::List || kind == InputKind::Slides;
+    return kind == InputKind::Video || kind == InputKind::List || kind == InputKind::Slides
+        || kind == InputKind::Plugin;
 }
 
 bool hasTimeline(InputKind::Value kind)
@@ -73,7 +75,9 @@ void MediaController::next(int inputId)
     const Media m = media(inputId);
     if (!m.input)
         return;
-    if (isSequence(m.input->kind))
+    if (m.input->kind == InputKind::Plugin)
+        stepPlugin(inputId, +1);
+    else if (isSequence(m.input->kind))
         m_engine->stepSequence(inputId, +1);
     else if (m.durationMs > 0)
         m_engine->seekMedia(inputId, m.durationMs);
@@ -84,12 +88,22 @@ void MediaController::previous(int inputId)
     const Media m = media(inputId);
     if (!m.input)
         return;
+    if (m.input->kind == InputKind::Plugin) {
+        stepPlugin(inputId, -1);
+        return;
+    }
     const bool restartItem = m.input->kind == InputKind::Video
                              || (m.input->kind == InputKind::List && m.positionMs > RestartThresholdMs);
     if (restartItem)
         m_engine->mediaCommand(inputId, MediaCommand::Restart);
     else
         m_engine->stepSequence(inputId, -1);
+}
+
+void MediaController::stepPlugin(InputId inputId, int delta)
+{
+    if (m_plugins)
+        m_plugins->step(inputId, delta);
 }
 
 void MediaController::toggleLoop(int inputId)
@@ -113,6 +127,7 @@ QVariantMap MediaController::status(int inputId) const
         {QStringLiteral("timeline"), hasTimeline(m.input->kind)},
         {QStringLiteral("stepping"), isSequence(m.input->kind)},
         {QStringLiteral("slides"), m.input->kind == InputKind::Slides},
+        {QStringLiteral("pluginSteps"), m.input->kind == InputKind::Plugin},
         {QStringLiteral("playing"), m.state == MediaState::Playing},
         {QStringLiteral("looping"), VideoLoop::of(*m.input)},
         {QStringLiteral("loopable"), VideoLoop::appliesTo(*m.input)},
@@ -134,6 +149,9 @@ MediaController::Media MediaController::media(InputId id) const
         return {};
     const QModelIndex index = m_inputs->index(m_inputs->rowOf(id));
     const auto role = [&](InputModel::Role r) { return m_inputs->data(index, r).toInt(); };
+    // Input de plugin só tem barra quando o plugin informou a posição.
+    if (input->kind == InputKind::Plugin && role(InputModel::SequenceCountRole) <= 0)
+        return {};
     return {input,
             role(InputModel::MediaPositionRole),
             role(InputModel::MediaDurationRole),

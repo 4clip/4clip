@@ -45,6 +45,7 @@ public:
     }
     void setDraftFrame(int draft, const QString &file) override { draftFrames.append({draft, file}); }
     void setInputStatus(InputId input, const QString &status) override { statuses.insert(input, status); }
+    void setInputPosition(InputId input, int index, int count) override { positions.insert(input, {index, count}); }
     QList<InputId> inputsOnAir() const override { return onAir; }
     QList<InputId> inputsLive() const override { return live; }
     bool publishEvent(const QString &name, const QVariantMap &data) override
@@ -79,6 +80,7 @@ public:
     QHash<InputId, QString> frames;
     bool webPagesShown = false;             // true: finge o motor com fonte web (obs-browser)
     QHash<InputId, plugin::WebPage> pages; // setInputWebPage, a última de cada input
+    QHash<InputId, QPair<int, int>> positions; // setInputPosition: {index, count}
     int pageRequests = 0;                   // setInputWebPage aceitos, de todos os inputs
     QSize projectFrame{1920, 1080};         // frameSize: a resolução do projeto
     QList<QPair<int, QString>> draftFrames; // setDraftFrame, em ordem

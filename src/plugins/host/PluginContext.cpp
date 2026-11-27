@@ -187,6 +187,14 @@ void PluginContext::setInputStatus(InputId input, const QString &status)
         m_services.inputs->setPluginStatus(input, status);
 }
 
+// Nos mesmos papéis da posição de Lista e Slides (InputModel::setSequencePosition): a barra sob
+// os monitores (MediaController) lê dali.
+void PluginContext::setInputPosition(InputId input, int index, int count)
+{
+    if (owns(input))
+        m_services.inputs->setSequencePosition(input, count > 0 ? index : -1, std::max(count, 0));
+}
+
 QList<InputId> PluginContext::inputsOnAir() const
 {
     return m_services.onAir ? ownInputs(m_services.onAir()) : QList<InputId>();
