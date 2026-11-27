@@ -4096,12 +4096,12 @@
 <context>
     <name>ErrorBanner</name>
     <message>
-        <location filename="../qml/ErrorBanner.qml" line="33"/>
+        <location filename="../qml/ErrorBanner.qml" line="35"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../qml/ErrorBanner.qml" line="37"/>
+        <location filename="../qml/ErrorBanner.qml" line="39"/>
         <source>Fechar aviso</source>
         <translation>Close notice</translation>
     </message>
@@ -4189,38 +4189,34 @@
 <context>
     <name>FileDropArea</name>
     <message>
-        <location filename="../qml/FileDropArea.qml" line="58"/>
+        <location filename="../qml/FileDropArea.qml" line="20"/>
         <source>Nenhum destes arquivos vira input</source>
         <translation>None of these files can become an input</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../qml/FileDropArea.qml" line="59"/>
-        <source>Soltar %n arquivo(s)</source>
-        <translation>
-            <numerusform>Drop %n file</numerusform>
-            <numerusform>Drop %n files</numerusform>
-        </translation>
+    <message>
+        <location filename="../qml/FileDropArea.qml" line="21"/>
+        <source>Soltar 1 arquivo</source>
+        <translation>Drop 1 file</translation>
     </message>
     <message>
-        <location filename="../qml/FileDropArea.qml" line="60"/>
-        <source>Soltar %1 · %2</source>
-        <translation>Drop %1 · %2</translation>
+        <location filename="../qml/FileDropArea.qml" line="21"/>
+        <source>Soltar %1 arquivos</source>
+        <translation>Drop %1 files</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../qml/FileDropArea.qml" line="60"/>
-        <source>%n arquivo(s)</source>
-        <translation>
-            <numerusform>%n file</numerusform>
-            <numerusform>%n files</numerusform>
-        </translation>
+    <message>
+        <location filename="../qml/FileDropArea.qml" line="24"/>
+        <source>1 fica de fora</source>
+        <translation>1 left out</translation>
     </message>
-    <message numerus="yes">
-        <location filename="../qml/FileDropArea.qml" line="61"/>
-        <source>%n fica(m) de fora</source>
-        <translation>
-            <numerusform>%n left out</numerusform>
-            <numerusform>%n left out</numerusform>
-        </translation>
+    <message>
+        <location filename="../qml/FileDropArea.qml" line="24"/>
+        <source>%1 ficam de fora</source>
+        <translation>%1 left out</translation>
+    </message>
+    <message>
+        <location filename="../qml/FileDropArea.qml" line="25"/>
+        <source>%1 · %2</source>
+        <translation>%1 · %2</translation>
     </message>
 </context>
 <context>
@@ -5614,7 +5610,7 @@
 <context>
     <name>LicenseBanner</name>
     <message>
-        <location filename="../qml/LicenseBanner.qml" line="40"/>
+        <location filename="../qml/LicenseBanner.qml" line="42"/>
         <source>Ver assinatura</source>
         <translation>View subscription</translation>
     </message>
@@ -7266,12 +7262,12 @@
 <context>
     <name>NoticeBanner</name>
     <message>
-        <location filename="../qml/NoticeBanner.qml" line="52"/>
+        <location filename="../qml/NoticeBanner.qml" line="54"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../qml/NoticeBanner.qml" line="56"/>
+        <location filename="../qml/NoticeBanner.qml" line="58"/>
         <source>Fechar aviso</source>
         <translation>Close notice</translation>
     </message>
@@ -18067,12 +18063,12 @@
     <message>
         <location filename="../src/controllers/FileDropController.cpp" line="87"/>
         <source>Ficaram de fora (tipo que o 4clip não abre): %1</source>
-        <translation>Left out (type 4clip can't open): %1</translation>
+        <translation>Left out (type 4clip can&apos;t open): %1</translation>
     </message>
     <message>
         <location filename="../src/controllers/FileDropController.cpp" line="89"/>
         <source>Não abriram: %1</source>
-        <translation>Couldn't open: %1</translation>
+        <translation>Couldn&apos;t open: %1</translation>
     </message>
 </context>
 <context>

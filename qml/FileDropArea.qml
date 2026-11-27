@@ -14,6 +14,17 @@ DropArea {
     property int skippedCount: 0
     readonly property bool active: containsDrag
 
+    // "Soltar 3 arquivos", "Soltar 2 arquivos · 1 fica de fora".
+    function hintText(): string {
+        if (acceptedCount === 0)
+            return qsTr("Nenhum destes arquivos vira input")
+        const files = acceptedCount === 1 ? qsTr("Soltar 1 arquivo") : qsTr("Soltar %1 arquivos").arg(acceptedCount)
+        if (skippedCount === 0)
+            return files
+        const left = skippedCount === 1 ? qsTr("1 fica de fora") : qsTr("%1 ficam de fora").arg(skippedCount)
+        return qsTr("%1 · %2").arg(files).arg(left)
+    }
+
     signal moved(real x, real y)
     signal filesDropped(list<url> urls, real x, real y)
 
@@ -55,10 +66,7 @@ DropArea {
             Text {
                 id: hint
                 anchors.centerIn: parent
-                text: root.acceptedCount === 0 ? qsTr("Nenhum destes arquivos vira input")
-                    : root.skippedCount === 0 ? qsTr("Soltar %n arquivo(s)", "", root.acceptedCount)
-                    : qsTr("Soltar %1 · %2").arg(qsTr("%n arquivo(s)", "", root.acceptedCount))
-                                           .arg(qsTr("%n fica(m) de fora", "", root.skippedCount))
+                text: root.hintText()
                 color: Theme.accentTextStrong
                 font.family: Theme.sans
                 font.pixelSize: 13
