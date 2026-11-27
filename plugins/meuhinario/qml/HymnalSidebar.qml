@@ -37,10 +37,15 @@ Rectangle {
                 required property var modelData
                 readonly property bool current: root.browser.hymnal === modelData.id
                 Layout.fillWidth: true
-                implicitHeight: 34
+                readonly property string description: modelData.description ?? ""
+                readonly property bool unavailable: modelData.offline === false && !root.account.online
+                implicitHeight: subtitle.length > 0 ? 46 : 34
                 alignLeft: true
                 text: modelData.name
-                subtitle: modelData.offline === false && !root.account.online ? qsTr("sem internet") : ""
+                // A descrição separa hinários de mesmo nome; sem internet, o aviso vem junto.
+                subtitle: unavailable ? (description.length > 0 ? qsTr("%1 · sem internet").arg(description)
+                                                                : qsTr("sem internet"))
+                                      : description
                 fill: current ? Theme.selected : "transparent"
                 stroke: current ? Theme.accent : "transparent"
                 onClicked: root.browser.hymnal = modelData.id

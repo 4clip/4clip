@@ -110,6 +110,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 title: modelData.personal ? qsTr("%1 (pessoal) · %n hino(s)", "", modelData.count).arg(modelData.name)
                                           : qsTr("%1 · %n hino(s)", "", modelData.count).arg(modelData.name)
+                info: modelData.description ?? ""
                 checked: modelData.offline
                 onToggled: root.account.toggleOffline(modelData.id)
             }

@@ -3,6 +3,8 @@
 #include "AccountService.h"
 #include "ApiSamples.h"
 #include "FakeTransport.h"
+#include "HymnBrowser.h"
+#include "HymnSource.h"
 #include "LibraryStore.h"
 #include "MeuHinarioClient.h"
 #include "MeuHinarioPlugin.h"
@@ -132,6 +134,45 @@ private slots:
         const QVariantList settings = m_account->settings();
         QCOMPARE(settings.size(), 1);
         QCOMPARE(settings.constFirst().toMap().value(QStringLiteral("id")).toInt(), 2);
+    }
+
+    // Dois hinários com o mesmo nome se distinguem pela descrição (o "title" do Meu Hinário).
+    void hymnalsCarryTheirDescription()
+    {
+        Hymnal church, children, plain;
+        church.id = 1;
+        church.name = QStringLiteral("Corinhos");
+        church.title = QStringLiteral("Tabernáculo da fé");
+        children.id = 2;
+        children.name = QStringLiteral("Corinhos");
+        children.title = QStringLiteral("  Para crianças ");
+        plain.id = 3;
+        plain.name = QStringLiteral("Harpa Cristã");
+        m_store->saveHymnals({church, children, plain});
+
+        QStringList descriptions;
+        for (const QVariant &hymnal : m_account->hymnals())
+            descriptions.append(hymnal.toMap().value(QStringLiteral("description")).toString());
+        QCOMPARE(descriptions, (QStringList{QStringLiteral("Tabernáculo da fé"), QStringLiteral("Para crianças"), QString()}));
+    }
+
+    // Nos resultados da busca, a linha do hinário leva a descrição dele.
+    void searchResultsCarryTheHymnalDescription()
+    {
+        Hymnal church;
+        church.id = 1;
+        church.name = QStringLiteral("Corinhos");
+        church.title = QStringLiteral("Tabernáculo da fé");
+        m_store->saveHymnals({church});
+        Hymn hymn = castleHymn();
+        hymn.hymnalName = church.name;
+        QVERIFY(m_store->upsertHymn(hymn));
+
+        HymnSource source(m_client.get(), m_store.get());
+        HymnBrowser browser(&source, m_client.get(), m_store.get());
+        const QVariantMap result = browser.results().value(0).toMap();
+        QCOMPARE(result.value(QStringLiteral("hymnalName")).toString(), QStringLiteral("Corinhos"));
+        QCOMPARE(result.value(QStringLiteral("hymnalDescription")).toString(), QStringLiteral("Tabernáculo da fé"));
     }
 
     void logoutRevokesWithTheOldToken()

@@ -106,15 +106,28 @@ void HymnBrowser::searchOnline()
 void HymnBrowser::publish(const QList<Hymn> &hymns)
 {
     m_results.clear();
+    const QHash<int, QString> descriptions = hymnalDescriptions();
     for (const Hymn &hymn : hymns) {
         if (m_results.size() >= MaxResults)
             break;
         m_results.append(QVariantMap{{QStringLiteral("id"), hymn.id},
                                      {QStringLiteral("number"), hymn.number},
                                      {QStringLiteral("name"), hymn.name},
-                                     {QStringLiteral("hymnalName"), hymn.hymnalName}});
+                                     {QStringLiteral("hymnalName"), hymn.hymnalName},
+                                     {QStringLiteral("hymnalDescription"), descriptions.value(hymn.hymnalId)}});
     }
     emit resultsChanged();
+}
+
+// Descrição de cada hinário da conta, pelo id: separa nos resultados hinários de mesmo nome.
+QHash<int, QString> HymnBrowser::hymnalDescriptions() const
+{
+    QHash<int, QString> descriptions;
+    for (const Hymnal &hymnal : m_store->hymnals()) {
+        if (!hymnal.title.trimmed().isEmpty())
+            descriptions.insert(hymnal.id, hymnal.title.trimmed());
+    }
+    return descriptions;
 }
 
 QVariantList HymnBrowser::stanzasOf(const Hymn &hymn)

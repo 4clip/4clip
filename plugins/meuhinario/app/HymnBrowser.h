@@ -16,7 +16,7 @@ class HymnBrowser : public QObject
     Q_OBJECT
     Q_PROPERTY(QString query READ query WRITE setQuery NOTIFY queryChanged)
     Q_PROPERTY(int hymnal READ hymnal WRITE setHymnal NOTIFY queryChanged)
-    // [{id, number, name, hymnalName, blocks}]
+    // [{id, number, name, hymnalName, hymnalDescription, blocks}]
     Q_PROPERTY(QVariantList results READ results NOTIFY resultsChanged)
     Q_PROPERTY(bool searchingOnline READ searchingOnline NOTIFY resultsChanged)
     // Hino aberto: {id, number, name, hymnalName, stanzas: [{tag, chorus, preview}]}; vazio se nenhum.
@@ -49,6 +49,7 @@ private:
     void searchLocal();
     void searchOnline();
     void publish(const QList<Hymn> &hymns);
+    QHash<int, QString> hymnalDescriptions() const;
 
     HymnSource *m_source = nullptr;
     MeuHinarioClient *m_client = nullptr;

@@ -76,6 +76,8 @@ QVariantList AccountService::hymnals() const
     for (const Hymnal &hymnal : m_store->hymnals()) {
         result.append(QVariantMap{{QStringLiteral("id"), hymnal.id},
                                   {QStringLiteral("name"), hymnal.name},
+                                  // Descrição do Meu Hinário (o "title" da API): separa hinários de mesmo nome.
+                                  {QStringLiteral("description"), hymnal.title.trimmed()},
                                   {QStringLiteral("count"), hymnal.hymnCount},
                                   {QStringLiteral("personal"), hymnal.personal},
                                   {QStringLiteral("offline"), m_store->isOffline(hymnal.id)}});

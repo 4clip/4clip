@@ -111,7 +111,8 @@ ColumnLayout {
                 implicitHeight: 40
                 alignLeft: true
                 text: qsTr("%1 · %2").arg(modelData.number).arg(modelData.name)
-                subtitle: modelData.hymnalName
+                subtitle: modelData.hymnalDescription ? qsTr("%1 · %2").arg(modelData.hymnalName).arg(modelData.hymnalDescription)
+                                                      : modelData.hymnalName
                 fill: selected ? Theme.selected : Theme.button
                 stroke: selected ? Theme.accent : Theme.fieldBorder
                 onClicked: root.setFirstHymn(selected ? 0 : modelData.id)

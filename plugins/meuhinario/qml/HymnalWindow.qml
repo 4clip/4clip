@@ -104,7 +104,8 @@ Window {
                     implicitHeight: 44
                     alignLeft: true
                     text: qsTr("%1 · %2").arg(modelData.number).arg(modelData.name)
-                    subtitle: modelData.hymnalName
+                    subtitle: modelData.hymnalDescription ? qsTr("%1 · %2").arg(modelData.hymnalName).arg(modelData.hymnalDescription)
+                                                      : modelData.hymnalName
                     fill: window.opened.id === modelData.id ? Theme.selected : "transparent"
                     stroke: window.opened.id === modelData.id ? Theme.accent : "transparent"
                     onClicked: window.browser.open(modelData.id)
