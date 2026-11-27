@@ -741,9 +741,25 @@ referência só muda os medidores do mixer.
   `InputAudio::volumeDb` (o fader da faixa, separado do ganho das Propriedades, como no vMix) e
   `InputAudio::mode` vão no `.4clip` (`volumeDb`, `audioMode`; preset antigo: 0 dB e "Segue o
   vídeo"); o motor recebe pelo `setInputAudio` de sempre e soma volume e ganho
-  (`ObsAudioFilters`). "Sempre ligado" fica recusado até o motor tocar os inputs fora do program
-  (etapa 3 do desenho). Preset novo: câmeras e NDI nascem mudas (`NewInputAudio::muteCameras`);
+  (`ObsAudioFilters`). Preset novo: câmeras e NDI nascem mudas (`NewInputAudio::muteCameras`);
   preset antigo sem a chave mantém o som.
+- **"Sempre ligado"** (`InputAudio::Mode::AlwaysOn`, só com `Engine::supportsAlwaysOnInputAudio`):
+  o som do input sai no Master mesmo fora do program. Na libobs (`ObsAlwaysOnAudio`), as fontes
+  com som desses inputs ficam numa cena privada no canal de saída 48, com os itens em escala 0
+  (nada aparece) e a cena só no Master. A libobs mistura uma vez só a fonte que também está no
+  program (marca a repetida na árvore de áudio). Enquanto o input é "Sempre ligado", o vídeo tem
+  `restart_on_activate` desligado: ao abrir o preset nada toca sozinho e, ao entrar no ar, segue
+  de onde estava; de volta a "Segue o vídeo", recomeça ao entrar no ar, como no vMix (e, fora do
+  ar, a mídia para: a libobs aplica a desativação depois, já com o recomeço religado). O ▶ começa
+  do início uma mídia que nunca tocou (`ObsMediaMonitor`). Conferido com a libobs em
+  `tst_obsalwayson`. A cena segura
+  as fontes e entra no `ObsSourcesRebuild`. Regras no `InputAudioController`: virar "Sempre
+  ligado" tocando fora do ar com algo no ar entra mudo; com algo no ar, um "Sempre ligado" soando
+  sem estar no program avisa uma vez por input. Arquivo só de som (mp3, wav...) nasce "Sempre
+  ligado" e sem repetir (`NewInputAudio::applyToAudioFile`). O ▶ do cartão
+  (`InputCardTransport`) toca qualquer input com mídia: em "Segue o vídeo" fora do ar o som fica
+  retido. "Só vídeos e músicas" no "Som neste computador" ainda não: precisa de uma soma só dos
+  inputs (um `audio_t` próprio, como o `ObsMasterBus`).
 - **Som neste computador** (`ComputerOutputController`, `App.computerOutput`): mais uma rota de
   `Engine::setAudioOutputs` (Master → saída escolhida ou a padrão do sistema, que acompanha o
   macOS/Windows), somada às rotas do preset por `AudioSettingsController::setExtraRoutes`. Na

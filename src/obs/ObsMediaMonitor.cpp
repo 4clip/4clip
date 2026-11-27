@@ -54,9 +54,10 @@ void ObsMediaMonitor::command(obs_source_t *source, MediaCommand command)
 {
     switch (command) {
     case MediaCommand::PlayPause: {
-        // Parada ou no fim, "tocar" recomeça do início (como o botão do OBS).
+        // Parada, no fim ou nunca tocada (vídeo "Sempre ligado" ou fora do ar, que não começa ao
+        // ativar), "tocar" começa do início (como o botão do OBS).
         const obs_media_state state = obs_source_media_get_state(source);
-        if (state == OBS_MEDIA_STATE_STOPPED || state == OBS_MEDIA_STATE_ENDED)
+        if (state == OBS_MEDIA_STATE_STOPPED || state == OBS_MEDIA_STATE_ENDED || state == OBS_MEDIA_STATE_NONE)
             obs_source_media_restart(source);
         else
             obs_source_media_play_pause(source, state == OBS_MEDIA_STATE_PLAYING);

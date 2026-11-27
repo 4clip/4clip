@@ -5,6 +5,7 @@
 namespace fourclip {
 
 class AudioMixOutputs;
+class ObsAlwaysOnAudio;
 class ObsInputScenes;
 class ObsIsoRecorder;
 class ObsNdiOutputs;
@@ -27,6 +28,7 @@ public:
         ObsIsoRecorder *iso = nullptr;
         const ObsInputScenes *scenes = nullptr;
         ObsNdiOutputs *ndi = nullptr;
+        ObsAlwaysOnAudio *alwaysOn = nullptr; // a cena dos inputs "Sempre ligado"
     };
 
     // `input`: o input cujas fontes mudam (o WAV dele solta e volta na fonte nova); NoInput:

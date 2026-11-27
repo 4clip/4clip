@@ -193,6 +193,7 @@ public:
     void updateAudioChannel(const AudioChannel &channel) override { updatedChannels.append(channel); }
     void removeAudioChannel(AudioChannelId channel) override { removedChannels.append(channel); }
     QList<AudioInputDevice> audioInputDevices() const override { return inputDevices; }
+    bool supportsAlwaysOnInputAudio() const override { return alwaysOnAudio; }
     void startDeviceProbe(const QStringList &devices) override { probeCalls.append(devices); }
     void stopDeviceProbe() override { ++probeStops; }
     void setAudioSettings(const AudioSettings &settings) override { audioSettingsCalls.append(settings); }
@@ -334,6 +335,7 @@ public:
         {QStringLiteral("mac-mic"), QStringLiteral("Microfone do MacBook Pro"), 1, true, true},
         {QStringLiteral("scarlett"), QStringLiteral("Scarlett 2i2 USB"), 2, false, false}};
     QList<QStringList> probeCalls; // cada startDeviceProbe
+    bool alwaysOnAudio = true;     // false: motor que não toca inputs fora do program
     int probeStops = 0;
     QList<QList<AudioOutputRoute>> outputsCalls;
     QList<QPair<AudioOutputRoute, InputId>> soloCalls; // setAudioSolo

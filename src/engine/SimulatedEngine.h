@@ -82,6 +82,8 @@ public:
     bool supportsDraftPreview() const override { return true; }
     void setThumbnailKeys(const QList<int> &keys) override;
     void setMeteredInputs(const QList<InputId> &inputs) override { m_inputMeters.setInputs(inputs); }
+    // Sem som de verdade, mas a tela do "Sempre ligado" funciona como com a libobs.
+    bool supportsAlwaysOnInputAudio() const override { return true; }
     // Conta-gotas: um fundo verde de estúdio com uma silhueta, para escolher a cor sem a libobs.
     bool supportsInputFrames() const override { return true; }
     void requestInputFrame(InputId input) override;

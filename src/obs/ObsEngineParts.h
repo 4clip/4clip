@@ -6,6 +6,7 @@
 #include "AudioMixOutputs.h"
 #include "NdiDiscovery.h"
 #include "NdiRuntime.h"
+#include "ObsAlwaysOnAudio.h"
 #include "ObsAudioMixer.h"
 #include "ObsDeviceProbe.h"
 #include "ObsDisplays.h"
@@ -67,6 +68,7 @@ struct ObsEngine::Parts
     std::unique_ptr<ObsSourceFactory> factory;
     ObsInputScenes scenes;
     ObsInputMeters meters; // medidores por input nas fontes de `scenes`: sai antes delas
+    std::unique_ptr<ObsAlwaysOnAudio> alwaysOn; // segura fontes de `scenes`: sai antes delas
     std::unique_ptr<ObsTransitionSet> transitions; // antes do bus: ele usa as fontes daqui
     std::unique_ptr<ObsProgramBus> bus;
     ObsDisplays displays;
@@ -91,7 +93,10 @@ struct ObsEngine::Parts
     os_cpu_usage_info_t *cpuUsage = nullptr;
 
     // Quem segura fontes de inputs e precisa soltá-las em volta de um rebuild (ObsSourcesRebuild).
-    ObsSourcesRebuild::Holders sourceHolders() { return {audioOutputs.get(), iso.get(), &scenes, ndi.get()}; }
+    ObsSourcesRebuild::Holders sourceHolders()
+    {
+        return {audioOutputs.get(), iso.get(), &scenes, ndi.get(), alwaysOn.get()};
+    }
 
     ~Parts()
     {

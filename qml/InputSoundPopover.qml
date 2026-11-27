@@ -12,6 +12,7 @@ Popup {
 
     // A faixa (InputStrip) em edição.
     property var strip: null
+    property bool enteredMuted: false
     signal propertiesRequested(int inputId)
 
     width: 340
@@ -32,7 +33,16 @@ Popup {
         x = -width - 8
         y = 0
         strip = item
+        enteredMuted = false
         open()
+    }
+
+    Connections {
+        target: App.inputAudio
+        function onEnteredMuted(inputId) {
+            if (popover.strip && popover.strip.inputId === inputId)
+                popover.enteredMuted = true
+        }
     }
 
     contentItem: ColumnLayout {
@@ -50,6 +60,12 @@ Popup {
             name: popover.strip ? popover.strip.name : ""
             mode: popover.strip ? popover.strip.audioMode : 0
             onChosen: mode => App.inputAudio.setMode(popover.strip.inputId, mode)
+        }
+
+        WarningNote {
+            Layout.fillWidth: true
+            visible: popover.enteredMuted
+            text: qsTr("Entrou mudo para não vazar na transmissão. Tire o mudo quando quiser.")
         }
 
         // Inputs vão só ao Master: A–E chegam com a etapa 4 (envio de inputs aos buses).

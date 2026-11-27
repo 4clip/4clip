@@ -85,6 +85,7 @@ int InputsController::add(const QVariantMap &draft)
     Input input = InputDraft::toInput(draft, m_inputs->nextId());
     if (!accept(input, draft))
         return NoInput;
+    NewInputAudio::applyToAudioFile(input, m_engine->supportsAlwaysOnInputAudio());
 
     m_inputs->append(input);
     m_engine->addInput(input);

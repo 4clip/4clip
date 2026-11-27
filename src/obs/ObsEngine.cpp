@@ -83,6 +83,7 @@ bool ObsEngine::initialize(const Options &options, QString *error)
     m_obs->masterBus = std::make_unique<ObsMasterBus>(m_obs->runtime.audioSampleRate());
     m_obs->encoders.setMasterAudio(m_obs->masterBus->audio());
     m_obs->factory = std::make_unique<ObsSourceFactory>();
+    m_obs->alwaysOn = std::make_unique<ObsAlwaysOnAudio>(m_obs->scenes);
     m_obs->scenes.setCallbacks(
         [this](InputId input, int index, int count) { emit sequencePositionChanged(input, index, count); },
         [this](const QString &message) { emit errorOccurred(message); });
@@ -138,10 +139,13 @@ void ObsEngine::loadProject(const Project &requested)
     m_obs->iso->abort(); // os views do MultiCorder seguram as cenas que o rebuild solta
     const bool formatRefused = !resetVideo(project.format);
     m_obs->shown.clear(); // solta as cenas antigas junto com o rebuild
+    m_obs->alwaysOn->clear(); // os do preset anterior saem; os deste entram pelo modo de cada input
     {
         const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), NoInput);
         m_obs->scenes.rebuild(project.inputs, *m_obs->factory, m_format);
     }
+    for (const Input &input : project.inputs)
+        applyAudioMode(input.id, input.audio);
     retargetDisplays(); // cenas novas: displays de um input deixam de mostrar a cena antiga
     refreshShown();
     applyNdiTally();
@@ -252,6 +256,7 @@ void ObsEngine::retargetDisplays()
 void ObsEngine::addInput(const Input &input)
 {
     m_obs->scenes.add(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
+    applyAudioMode(input.id, input.audio);
     retargetDisplays();
     refreshShown();
     applyNdiTally();
@@ -263,6 +268,7 @@ void ObsEngine::updateInput(const Input &input)
         const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), input.id); // solo e WAV voltam na fonte nova
         m_obs->scenes.update(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
     }
+    applyAudioMode(input.id, input.audio); // as propriedades podem ter trocado o modo
     refreshShown(); // "Pausar fora do ar" pode ter mudado
     applyNdiTally(); // fonte nova: a luz volta a valer
 }
@@ -274,6 +280,7 @@ void ObsEngine::removeInput(InputId input)
         setPreviewSource(NoInput);
     m_obs->iso->dropInput(input); // o view do ISO seguraria a cena (e a câmera) do input
     m_obs->ndi->dropInput(input); // idem o view da saída NDI, que para
+    m_obs->alwaysOn->forget(input);
     {
         const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), input); // o solo de `input` fica mudo
         m_obs->scenes.remove(input);
@@ -310,6 +317,12 @@ void ObsEngine::setInputFrameFit(InputId input, FrameFit fit)
 void ObsEngine::setInputAudio(InputId input, const InputAudio &audio)
 {
     m_obs->scenes.setAudio(input, audio);
+    applyAudioMode(input, audio);
+}
+
+void ObsEngine::applyAudioMode(InputId input, const InputAudio &audio)
+{
+    m_obs->alwaysOn->setAlwaysOn(input, audio.mode == InputAudio::Mode::AlwaysOn);
 }
 
 void ObsEngine::setInputMuted(InputId input, bool muted)

@@ -1538,6 +1538,7 @@ if(FOURCLIP_WITH_LIBOBS)
 
     set(FOURCLIP_OBS_SOURCES
         ${FOURCLIP_OBS_PLATFORM_SOURCES}
+        src/obs/ObsAlwaysOnAudio.cpp
         src/obs/ObsAudioFilters.cpp
         src/obs/ObsAudioIsoFile.cpp
         src/obs/ObsAudioIsoSet.cpp
@@ -1618,6 +1619,7 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/PlatformDevices.h
         src/obs/ObsPlatform.h
         src/obs/ObsPlatformNames.h
+        src/obs/ObsAlwaysOnAudio.h
         src/obs/ObsAudioFilters.h
         src/obs/ObsAudioIsoFile.h
         src/obs/ObsAudioIsoSet.h

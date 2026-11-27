@@ -6163,22 +6163,27 @@
 <context>
     <name>InputSoundPopover</name>
     <message>
-        <location filename="../qml/InputSoundPopover.qml" line="43"/>
+        <location filename="../qml/InputSoundPopover.qml" line="53"/>
         <source>Som de %1</source>
         <translation>Sound of %1</translation>
     </message>
     <message>
-        <location filename="../qml/InputSoundPopover.qml" line="64"/>
+        <location filename="../qml/InputSoundPopover.qml" line="68"/>
+        <source>Entrou mudo para não vazar na transmissão. Tire o mudo quando quiser.</source>
+        <translation>It came in muted so it does not leak into the stream. Unmute it when you want.</translation>
+    </message>
+    <message>
+        <location filename="../qml/InputSoundPopover.qml" line="80"/>
         <source>Volume: %1 dB</source>
         <translation>Volume: %1 dB</translation>
     </message>
     <message>
-        <location filename="../qml/InputSoundPopover.qml" line="75"/>
+        <location filename="../qml/InputSoundPopover.qml" line="91"/>
         <source>Mais opções de áudio…</source>
         <translation>More audio options…</translation>
     </message>
     <message>
-        <location filename="../qml/InputSoundPopover.qml" line="86"/>
+        <location filename="../qml/InputSoundPopover.qml" line="102"/>
         <source>Pronto</source>
         <translation>Done</translation>
     </message>
@@ -19084,6 +19089,19 @@
         <translation>an input</translation>
     </message>
     <message>
+<context>
+    <name>fourclip::InputAudioController</name>
+    <message>
+        <location filename="../src/controllers/InputAudioController.cpp" line="107"/>
+        <source>Entrou mudo para não vazar na transmissão. Tire o mudo quando quiser.</source>
+        <translation>It came in muted so it does not leak into the stream. Unmute it when you want.</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/InputAudioController.cpp" line="120"/>
+        <source>%1 está tocando na transmissão sem estar na tela.</source>
+        <translation>%1 is playing in the stream without being on screen.</translation>
+    </message>
+</context>
         <location filename="../src/controllers/MultiCorderController.cpp" line="265"/>
         <source>MultiCorder: %1 não está gravando (%2).</source>
         <translation>MultiCorder: %1 is not recording (%2).</translation>

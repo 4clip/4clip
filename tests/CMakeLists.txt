@@ -370,6 +370,17 @@ if(FOURCLIP_WITH_LIBOBS AND APPLE)
     set_tests_properties(tst_obsmedia PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;FOURCLIP_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
+    # "Sempre ligado" com a libobs de verdade: o som de um vídeo fora do program no Master.
+    qt_add_executable(tst_obsalwayson MACOSX_BUNDLE tst_obsalwayson.cpp)
+    target_link_libraries(tst_obsalwayson PRIVATE fourclipobs Qt6::Test)
+    fourclip_set_compiler_options(tst_obsalwayson)
+    target_compile_definitions(tst_obsalwayson PRIVATE
+        FOURCLIP_TEST_FIXTURES="${CMAKE_CURRENT_SOURCE_DIR}/fixtures")
+    fourclip_bundle_libobs(tst_obsalwayson)
+    add_test(NAME tst_obsalwayson COMMAND tst_obsalwayson)
+    set_tests_properties(tst_obsalwayson PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;FOURCLIP_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
     # Input Stream (SRT) com a libobs de verdade, só em 127.0.0.1: o program sai por uma
     # ffmpeg_output e volta por um input Stream (caller e listener, senha, queda e volta).
     qt_add_executable(tst_obsstream MACOSX_BUNDLE tst_obsstream.cpp)

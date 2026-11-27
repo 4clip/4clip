@@ -92,7 +92,7 @@ private slots:
         meters = new InputMeterFeed(engine, inputs, this);
         state = new InputAudioState({inputs, switcher, overlays, meters}, this);
         settings = new QSettings(dir.filePath(QStringLiteral("s.ini")), QSettings::IniFormat, this);
-        controller = new InputAudioController({engine, inputs, state->strips(), settings}, this);
+        controller = new InputAudioController({engine, inputs, state->strips(), state, settings}, this);
         switcher->reset(Camera, Opening);
     }
 
@@ -190,13 +190,56 @@ private slots:
         QCOMPARE(engine->audioCalls.size(), calls);
     }
 
-    void alwaysOnIsRefusedUntilTheEngineHasIt()
+    void alwaysOnIsRefusedWithoutEngineSupport()
     {
+        engine->alwaysOnAudio = false;
         QVERIFY(!controller->alwaysOnAvailable());
         QVERIFY(!controller->setMode(Hymn, int(InputAudio::Mode::AlwaysOn)));
         QCOMPARE(inputs->find(Hymn)->audio.mode, InputAudio::Mode::FollowVideo);
         QVERIFY(controller->setMode(Hymn, int(InputAudio::Mode::FollowVideo)));
         QVERIFY(!controller->setMode(Hymn, 7));
+    }
+
+    void alwaysOnGoesToTheEngine()
+    {
+        QVERIFY(controller->alwaysOnAvailable());
+        QVERIFY(controller->setMode(Hymn, int(InputAudio::Mode::AlwaysOn)));
+        QCOMPARE(inputs->find(Hymn)->audio.mode, InputAudio::Mode::AlwaysOn);
+        QCOMPARE(engine->audioCalls.constLast().first, Hymn);
+        QCOMPARE(engine->audioCalls.constLast().second.mode, InputAudio::Mode::AlwaysOn);
+        QVERIFY(!inputs->find(Hymn)->muted); // nada no ar: não precisa entrar mudo
+    }
+
+    // Tocando fora do ar com a transmissão no ar: virar "Sempre ligado" soltaria o som de repente.
+    void alwaysOnWhilePlayingOnAirEntersMuted()
+    {
+        controller->setOnAir(true);
+        play({Hymn});
+        QCOMPARE(state->state(Hymn), InputSound::Held);
+        QSignalSpy muted(controller, &InputAudioController::enteredMuted);
+        QSignalSpy notice(controller, &InputAudioController::noticeRaised);
+        QVERIFY(controller->setMode(Hymn, int(InputAudio::Mode::AlwaysOn)));
+        QVERIFY(inputs->find(Hymn)->muted);
+        QCOMPARE(muted.count(), 1);
+        QCOMPARE(notice.count(), 1);
+        QCOMPARE(engine->inputMuteCalls.constLast(), qMakePair(Hymn, true));
+        // Parado não vaza: entra com som.
+        QVERIFY(controller->setMode(Opening, int(InputAudio::Mode::AlwaysOn)));
+        QVERIFY(!inputs->find(Opening)->muted);
+    }
+
+    void alwaysOnSoundingOffScreenOnAirWarnsOnce()
+    {
+        QVERIFY(controller->setMode(Hymn, int(InputAudio::Mode::AlwaysOn)));
+        QSignalSpy notice(controller, &InputAudioController::noticeRaised);
+        play({Hymn});
+        QCOMPARE(notice.count(), 0); // nada no ar
+        controller->setOnAir(true);
+        QCOMPARE(notice.count(), 1);
+        QVERIFY(notice.constFirst().constFirst().toString().contains(QStringLiteral("Hino 42")));
+        play({Hymn});
+        controller->setOnAir(true);
+        QCOMPARE(notice.count(), 1);
     }
 
     void filterKeepsOnAirAndIsRemembered()
@@ -208,7 +251,7 @@ private slots:
         QCOMPARE(controller->visibleStrips()->rowCount(), 3); // no ar nunca some
         controller->setStripFilter(InputStripFilterModel::NoStrips);
         QCOMPARE(controller->visibleStrips()->rowCount(), 0);
-        InputAudioController again({engine, inputs, state->strips(), settings});
+        InputAudioController again({engine, inputs, state->strips(), state, settings});
         QCOMPARE(again.stripFilter(), int(InputStripFilterModel::NoStrips));
     }
 

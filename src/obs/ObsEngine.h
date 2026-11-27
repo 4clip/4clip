@@ -56,6 +56,7 @@ public:
     void setInputPlacement(InputId input, const Placement &placement) override;
     void setInputFrameFit(InputId input, FrameFit fit) override;
     void setInputAudio(InputId input, const InputAudio &audio) override;
+    bool supportsAlwaysOnInputAudio() const override { return true; }
     void setInputMuted(InputId input, bool muted) override;
     void setInputStreamAudio(InputId input, bool receive) override;
     void setInputLayers(InputId input, const QList<InputLayer> &layers) override;
@@ -188,6 +189,7 @@ private:
     void publishThumbnails();
     void publishInputLevels();
     void publishProbeLevels();
+    void applyAudioMode(InputId input, const InputAudio &audio);
 
     std::unique_ptr<Parts> m_obs;
     // Criado no primeiro teste. Depois de m_obs: sai antes do obs_shutdown. O deleter vem de

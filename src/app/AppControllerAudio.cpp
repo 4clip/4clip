@@ -76,7 +76,10 @@ void AppController::createComputerOutput(Engine *engine)
 void AppController::createInputAudio(Engine *engine)
 {
     m_inputSound = new InputAudioState({m_inputs, m_switcher, m_overlays, m_inputMeters}, this);
-    m_inputAudio = new InputAudioController({engine, m_inputs, m_inputSound->strips(), m_settings}, this);
+    m_inputAudio = new InputAudioController({engine, m_inputs, m_inputSound->strips(), m_inputSound, m_settings}, this);
+    m_inputAudio->setOnAir(m_onAir->onAir());
+    connect(m_onAir, &OnAirWatch::onAirChanged, m_inputAudio, &InputAudioController::setOnAir);
+    connect(m_inputAudio, &InputAudioController::noticeRaised, this, &AppController::showNotice);
 }
 
 // Canais do mixer criados pelo operador: aparelho de cada canal (desconectado, não encontrado),

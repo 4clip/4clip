@@ -210,6 +210,25 @@ private slots:
         QVERIFY(!inputs->find(id)->muted);
     }
 
+    // Música solta nasce "Sempre ligado" e sem repetir; vídeo com imagem segue o vídeo.
+    void audioFilesAreBornAlwaysOn()
+    {
+        Input hymn;
+        hymn.kind = InputKind::Video;
+        hymn.settings = {{QStringLiteral("file"), QStringLiteral("/musicas/Hino 42.mp3")}, {QStringLiteral("loop"), true}};
+        Input opening = hymn;
+        opening.settings.insert(QStringLiteral("file"), QStringLiteral("/videos/abertura.mp4"));
+        Input withoutEngine = hymn;
+
+        NewInputAudio::applyToAudioFile(hymn, true);
+        NewInputAudio::applyToAudioFile(opening, true);
+        NewInputAudio::applyToAudioFile(withoutEngine, false);
+        QCOMPARE(hymn.audio.mode, InputAudio::Mode::AlwaysOn);
+        QVERIFY(!hymn.settings.value(QStringLiteral("loop")).toBool());
+        QCOMPARE(opening.audio.mode, InputAudio::Mode::FollowVideo);
+        QCOMPARE(withoutEngine.audio.mode, InputAudio::Mode::FollowVideo);
+    }
+
     void changingDefaultsDoesNotTouchExistingInputs()
     {
         useAudioDefaults();

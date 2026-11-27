@@ -1,6 +1,7 @@
 #include "ObsSourcesRebuild.h"
 
 #include "AudioMixOutputs.h"
+#include "ObsAlwaysOnAudio.h"
 #include "ObsInputScenes.h"
 #include "ObsIsoRecorder.h"
 #include "ObsNdiOutputs.h"
@@ -17,10 +18,14 @@ ObsSourcesRebuild::ObsSourcesRebuild(const Holders &holders, InputId input)
         m_holders.iso->retargetAudio(m_input, nullptr);
     if (m_holders.ndi)
         m_holders.ndi->releaseScenes(m_input);
+    if (m_holders.alwaysOn)
+        m_holders.alwaysOn->release(m_input);
 }
 
 ObsSourcesRebuild::~ObsSourcesRebuild()
 {
+    if (m_holders.alwaysOn)
+        m_holders.alwaysOn->restore();
     if (m_holders.ndi)
         m_holders.ndi->restoreScenes();
     if (m_holders.iso && m_input != NoInput && m_holders.scenes)
