@@ -7,7 +7,9 @@ Rectangle {
 
     readonly property int visibleMs: 5000
 
-    visible: App.notice.length > 0
+    // Lido pela StatusBanners: `visible` de um filho é falso enquanto a faixa está escondida.
+    readonly property bool wanted: App.notice.length > 0
+    visible: wanted
     implicitHeight: visible ? row.implicitHeight + 16 : 0
     radius: Theme.radiusControl
     color: Theme.selected

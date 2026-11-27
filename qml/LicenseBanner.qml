@@ -10,7 +10,9 @@ Rectangle {
 
     readonly property var license: App.license
 
-    visible: license.enabled && !license.locked && texts.warningText.length > 0
+    // Lido pela StatusBanners: `visible` de um filho é falso enquanto a faixa está escondida.
+    readonly property bool wanted: license.enabled && !license.locked && texts.warningText.length > 0
+    visible: wanted
     implicitHeight: visible ? row.implicitHeight + 16 : 0
     radius: Theme.radiusControl
     color: Theme.warningBg

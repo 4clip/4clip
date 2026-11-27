@@ -7,7 +7,7 @@ ColumnLayout {
 
     signal licenseDetailsRequested
 
-    visible: error.visible || notice.visible || license.visible
+    visible: error.wanted || notice.wanted || license.wanted
     spacing: 8
 
     ErrorBanner { id: error; Layout.fillWidth: true }

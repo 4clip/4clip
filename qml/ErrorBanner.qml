@@ -5,7 +5,9 @@ import QtQuick.Layouts
 Rectangle {
     id: root
 
-    visible: App.lastError.length > 0
+    // Lido pela StatusBanners: `visible` de um filho é falso enquanto a faixa está escondida.
+    readonly property bool wanted: App.lastError.length > 0
+    visible: wanted
     implicitHeight: visible ? row.implicitHeight + 16 : 0
     radius: Theme.radiusControl
     color: Theme.dangerBg
