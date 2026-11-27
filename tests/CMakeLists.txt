@@ -228,6 +228,13 @@ if(APPLE)
     add_test(NAME tst_qrdecode COMMAND tst_qrdecode)
     set_tests_properties(tst_qrdecode PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;FOURCLIP_NO_DEVICES=1")
 
+    # A saída do 4clip quando o CEF tirou o tratador de links (UrlEventHandlerGuard).
+    qt_add_executable(tst_urleventhandlerguard tst_urleventhandlerguard.mm)
+    target_link_libraries(tst_urleventhandlerguard PRIVATE fourclipui Qt6::Test "-framework CoreServices" "-framework Foundation")
+    set_target_properties(tst_urleventhandlerguard PROPERTIES MACOSX_BUNDLE FALSE WIN32_EXECUTABLE FALSE)
+    fourclip_set_compiler_options(tst_urleventhandlerguard)
+    add_test(NAME tst_urleventhandlerguard COMMAND tst_urleventhandlerguard)
+
     # Bonjour de verdade: anuncia e acha o _fourclip._tcp pelo próprio dns_sd (só na máquina).
     fourclip_add_test(tst_macbonjour)
 endif()

@@ -14,6 +14,7 @@
 #include "SampleRateController.h"
 #include "ShortcutKeyFilter.h"
 #include "SimulatedEngine.h"
+#include "UrlEventHandlerGuard.h"
 
 #ifdef FOURCLIP_WITH_LIBOBS
 #include "ObsEngine.h"
@@ -186,6 +187,9 @@ int main(int argc, char *argv[])
     fourclip::ObsWindowSystem::chooseQtPlatform(); // antes do QGuiApplication
 #endif
     QGuiApplication app(argc, argv);
+    // Logo depois do app para ser destruído logo antes dele: se o CEF tirou o tratador de links do
+    // macOS, o ~QGuiApplication não derruba o 4clip ao sair.
+    const fourclip::UrlEventHandlerGuard urlEvents;
 #ifdef FOURCLIP_WITH_LIBOBS
     fourclip::ObsWindowSystem::attach(); // antes de a libobs iniciar (createEngine)
 #endif

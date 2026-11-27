@@ -1298,6 +1298,17 @@ target_link_libraries(fourclipui PUBLIC
     fourclip_plugin_store
 )
 
+# Tratador de links do macOS no fim do processo (UrlEventHandlerGuard): Objective-C++.
+if(APPLE)
+    enable_language(OBJCXX)
+    set(CMAKE_OBJCXX_STANDARD 20)
+    set(CMAKE_OBJCXX_STANDARD_REQUIRED ON)
+    target_sources(fourclipui PRIVATE src/platform/UrlEventHandlerGuardMac.mm src/platform/UrlEventHandlerGuard.h)
+    target_link_libraries(fourclipui PUBLIC "-framework CoreServices" "-framework Foundation")
+else()
+    target_sources(fourclipui PRIVATE src/platform/UrlEventHandlerGuardNone.cpp src/platform/UrlEventHandlerGuard.h)
+endif()
+
 if(APPLE)
     target_sources(fourclipui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h
                                   src/platform/MacMidiInput.cpp src/platform/MacMidiInput.h

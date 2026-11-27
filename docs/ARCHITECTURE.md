@@ -1886,7 +1886,12 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
   (`obs_set_cmdline_args`), prepara o NSApp com os protocolos do Chromium (`CefAppSupport`) e
   pula plugin ausente do pacote. No macOS o CEF roda na thread principal, bombeado pelo laço de
   eventos do Qt, e só inicia na primeira fonte de navegador. Fechar o 4clip com páginas abertas:
-  o `ObsEngine` solta as cenas e o `obs_shutdown` encerra o CEF.
+  o `ObsEngine` solta as cenas e o `obs_shutdown` encerra o CEF. Se o CEF falha ao iniciar
+  (perfil em uso por outro 4clip, "CEF failed to initialize"), ele tira do Apple Event Manager o
+  tratador dos links (`kAEGetURL`) que o Qt instalou pelo `NSAppleEventManager`, e o
+  `~QGuiApplication` derrubava o app ao removê-lo (macOS 26). O `UrlEventHandlerGuard`
+  (src/platform), declarado no `main.cpp` logo depois do `QGuiApplication`, devolve antes disso o
+  tratador do `NSAppleEventManager` (`tst_urleventhandlerguard`).
 - Testes: `tst_browserinput` (domínio, endereço, rascunho, preset, controlador, prévia, API),
   `tst_pluginwebpages` (regras do host para a página de plugin), `tst_obsbrowseraudio` (libobs e
   CEF: um tom do WebAudio de uma página local chega ao medidor da fonte e à mixagem do Master,
