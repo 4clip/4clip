@@ -1,9 +1,11 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Botões do rodapé do cartão: overlays 1–3, mudo e Cut (direto para o program).
+// Botões do rodapé do cartão: overlays 1–3, opções (o mesmo que o botão direito), mudo e Cut
+// (direto para o program).
 RowLayout {
     id: actions
 
@@ -11,6 +13,8 @@ RowLayout {
     property string name
     property bool muted: false
     property bool isProgram: false
+
+    signal optionsRequested()
 
     spacing: 3
 
@@ -36,6 +40,26 @@ RowLayout {
     }
 
     Item { Layout.fillWidth: true }
+
+    TButton {
+        id: optionsButton
+        implicitWidth: 22
+        implicitHeight: 20
+        leftPadding: 0
+        rightPadding: 0
+        ToolTip.visible: hovered
+        ToolTip.delay: 600
+        ToolTip.text: qsTr("Opções de %1").arg(actions.name)
+        Accessible.name: qsTr("Opções de %1").arg(actions.name)
+        onClicked: actions.optionsRequested()
+
+        GearIcon {
+            anchors.centerIn: parent
+            size: 12
+            color: optionsButton.hovered ? Theme.text : Theme.textButton
+            hole: optionsButton.fill
+        }
+    }
 
     TButton {
         implicitWidth: 22

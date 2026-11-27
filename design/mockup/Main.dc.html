@@ -258,6 +258,9 @@ button:focus-visible{outline:2px solid #8AB4FF;outline-offset:2px}
               <button onClick="{{ov.toggle}}" aria-label="{{ov.label}}" style="width: 24px; height: 24px; padding: 0; border-radius: 5px; border: 1px solid #333844; background: {{ov.bg}}; color: {{ov.fg}}; font-size: 11px; font-weight: 700">{{ov.n}}</button>
             </sc-for>
             <span style="flex: 1 1 auto"></span>
+            <button onClick="{{item.openOptions}}" aria-label="Opções de {{item.name}}" title="Opções de {{item.name}}" style="width: 26px; height: 24px; padding: 0; border-radius: 5px; border: 1px solid #333844; background: #23262E; color: #C9CDD4; display: flex; align-items: center; justify-content: center">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            </button>
             <button onClick="{{item.toggleMute}}" aria-label="{{item.muteLabel}}" style="width: 26px; height: 24px; padding: 0; border-radius: 5px; border: 1px solid #333844; background: {{item.muteBg}}; color: {{item.muteFg}}; display: flex; align-items: center; justify-content: center">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
             </button>
@@ -414,6 +417,7 @@ class Component extends DCLogic {
         tallyBg: onPg ? '#C8261B' : '#15803D',
         select: () => this.setState({ preview: d.id }),
         cut: () => this.setState({ program: d.id, last: 'Cut direto' }),
+        openOptions: () => { location.href = 'Properties.dc.html'; }, // o mesmo que o botão direito
         muteBg: muted ? '#3A1D1D' : '#23262E',
         muteFg: muted ? '#FF8A80' : '#C9CDD4',
         muteLabel: muted ? 'Ativar áudio de ' + d.name : 'Silenciar ' + d.name,

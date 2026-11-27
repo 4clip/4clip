@@ -6,7 +6,8 @@ import QtQuick.Layouts
 // Cartão de input da grade. Clique na miniatura: manda para o preview; duplo clique: leva ao ar.
 // Cmd/Ctrl-clique e Shift-clique só selecionam (não mexem no preview); arrastar a miniatura leva
 // o cartão (ou a seleção) para outra posição ou para uma aba. Quem decide é a grade (InputGrid).
-// "Cut": manda direto para o program. 1–3: liga ou desliga como overlay.
+// "Cut": manda direto para o program. 1–3: liga ou desliga como overlay. Engrenagem: as opções do
+// input, como o botão direito.
 Rectangle {
     id: card
 
@@ -33,7 +34,7 @@ Rectangle {
     readonly property bool isProgram: App.switcher.programId === inputId
     readonly property bool isPreview: App.switcher.previewId === inputId
 
-    // Clique no nome ou botão direito em qualquer parte do cartão.
+    // Clique no nome, botão direito em qualquer parte do cartão ou a engrenagem.
     signal propertiesRequested(int inputId)
     // Clique simples (já mandou ao preview), Cmd-clique e Shift-clique.
     signal clicked(int inputId)
@@ -238,6 +239,7 @@ Rectangle {
             name: card.name
             muted: card.muted
             isProgram: card.isProgram
+            onOptionsRequested: card.propertiesRequested(card.inputId)
         }
     }
 

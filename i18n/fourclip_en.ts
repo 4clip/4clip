@@ -5597,6 +5597,11 @@
 <context>
     <name>InputCardActions</name>
     <message>
+        <location filename="../qml/InputCardActions.qml" line="54"/>
+        <source>Opções de %1</source>
+        <translation>Options for %1</translation>
+    </message>
+    <message>
         <location filename="../qml/InputCardActions.qml" line="33"/>
         <source>Tirar %1 do overlay %2</source>
         <translation>Remove %1 from overlay %2</translation>
