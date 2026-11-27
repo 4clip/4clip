@@ -31,6 +31,15 @@ void OverlayController::forgetInput(InputId input)
     }
 }
 
+void OverlayController::show(int channel, InputId input)
+{
+    if (!validChannel(channel) || !m_inputs->contains(input) || m_channels[channel] == input)
+        return;
+    m_channels[channel] = input;
+    m_engine->setOverlay(channel, input);
+    emit channelsChanged();
+}
+
 void OverlayController::toggle(int channel, int inputId)
 {
     if (!validChannel(channel) || !m_inputs->contains(inputId))

@@ -20,7 +20,8 @@ const QList<int> &structureRoles()
         RundownModel::BlockNameRole,      RundownModel::BlockTimeRole,      RundownModel::BlockAutoAdvanceRole,
         RundownModel::BlockFirstRole,     RundownModel::BlockLastRole,      RundownModel::BlockSizeRole,
         RundownModel::BlockFullCountRole, RundownModel::CompactRole,        RundownModel::BlockFixedTimeRole,
-        RundownModel::BlockLateRole,
+        RundownModel::BlockLateRole,      RundownModel::FixedTimeRole,      RundownModel::AirLimitRole,
+        RundownModel::OverlayCountRole,   RundownModel::BlockEndTimeRole,
     };
     return roles;
 }
@@ -88,6 +89,14 @@ QVariant RundownModel::data(const QModelIndex &index, int role) const
     case NextRole: return item.id == m_marks.next;
     case SelectedRole: return m_marks.selected.contains(item.id);
     case CueRole: return item.cue.label;
+    case FixedTimeRole:
+        return item.fixedMinute == NoFixedMinute ? QString() : RundownTime::formatClock(item.fixedMinute * MsPerMinute);
+    case AirLimitRole: return item.airLimitMs > 0 ? RundownTime::formatDuration(item.airLimitMs) : QString();
+    case OverlayCountRole:
+        return int(std::count_if(item.overlays.cbegin(), item.overlays.cend(), [](InputId i) { return i != NoInput; }));
+    case StartTimeRole:
+    case EndTimeRole:
+    case LateRole: return timingData(row, role);
     default: return blockData(row, role);
     }
 }
@@ -118,6 +127,14 @@ QHash<int, QByteArray> RundownModel::roleNames() const
         {NextRole, "isNext"},
         {SelectedRole, "selected"},
         {CueRole, "cue"},
+        {StartTimeRole, "startTime"},
+        {EndTimeRole, "endTime"},
+        {FixedTimeRole, "fixedTime"},
+        {LateRole, "late"},
+        {AirLimitRole, "airLimit"},
+        {OverlayCountRole, "overlayCount"},
+        {BlockEndTimeRole, "blockEndTime"},
+        {BlockOverrunRole, "blockOverrun"},
     };
 }
 
@@ -242,15 +259,19 @@ void RundownModel::refreshTiming()
     QList<int> durations;
     for (const RundownItem &item : std::as_const(m_rundown.items)) {
         const int media = mediaDurationMs(item.input);
-        durations.append(media > 0 ? media : item.plannedMs);
+        durations.append(item.airLimitMs > 0 ? item.airLimitMs : (media > 0 ? media : item.plannedMs));
     }
     const RundownTimeline::Plan plan = RundownTimeline::plan(m_rundown, durations);
-    if (durations == m_durationsMs && plan.startsMs == m_startsMs && plan.lateBlocks == m_lateBlocks)
+    if (durations == m_durationsMs && plan.startsMs == m_startsMs && plan.lateBlocks == m_lateBlocks
+        && plan.lateItems == m_lateItems && plan.overrunBlocks == m_overrunBlocks)
         return;
     m_durationsMs = durations;
     m_startsMs = plan.startsMs;
     m_lateBlocks = plan.lateBlocks;
-    emitRoles({DurationRole, HasMediaRole, BlockTimeRole, BlockLateRole});
+    m_lateItems = plan.lateItems;
+    m_overrunBlocks = plan.overrunBlocks;
+    emitRoles({DurationRole, HasMediaRole, BlockTimeRole, BlockLateRole, StartTimeRole, EndTimeRole, LateRole,
+               BlockOverrunRole});
 }
 
 void RundownModel::refreshCompact()
@@ -281,6 +302,17 @@ int RundownModel::mediaDurationMs(InputId input) const
     return inputData(input, InputModel::MediaDurationRole).toInt();
 }
 
+QVariant RundownModel::timingData(int row, int role) const
+{
+    const qint64 start = qint64(m_rundown.startMinute) * MsPerMinute + m_startsMs.value(row);
+    switch (role) {
+    case StartTimeRole: return RundownTime::formatClock(start);
+    case EndTimeRole: return RundownTime::formatClock(start + m_durationsMs.value(row));
+    case LateRole: return m_lateItems.contains(m_rundown.items.at(row).id);
+    default: return {};
+    }
+}
+
 // Vazio enquanto o input apagado ainda não saiu da programação.
 QVariant RundownModel::inputData(InputId input, int role) const
 {
@@ -302,16 +334,24 @@ QVariant RundownModel::blockData(int row, int role) const
         return block && block->fixedMinute != NoFixedMinute ? RundownTime::formatClock(block->fixedMinute * MsPerMinute)
                                                             : QString();
     case BlockLateRole: return block && m_lateBlocks.contains(block->id);
+    case BlockEndTimeRole:
+        return block && block->endMinute != NoFixedMinute ? RundownTime::formatClock(block->endMinute * MsPerMinute)
+                                                          : QString();
+    case BlockOverrunRole: return block && m_overrunBlocks.contains(block->id);
     case BlockFirstRole: return block && range.first == row;
     case BlockLastRole: return block && range.last == row;
     case BlockSizeRole: return block ? range.last - range.first + 1 : 0;
     case BlockFullCountRole: return int(std::count(m_compact.cbegin() + std::min(range.first, int(m_compact.size())),
                                                    m_compact.cbegin() + std::min(range.last + 1, int(m_compact.size())),
                                                    false));
-    case BlockTimeRole:
-        return QStringLiteral("%1–%2").arg(
-            RundownTime::formatClock(start + m_startsMs.value(range.first)),
-            RundownTime::formatClock(start + m_startsMs.value(range.last) + m_durationsMs.value(range.last)));
+    case BlockTimeRole: {
+        // Com hora de fim marcada, o bloco acaba nela (na hora, a programação segue).
+        const qint64 end = block && block->endMinute != NoFixedMinute
+                               ? qint64(block->endMinute) * MsPerMinute
+                               : start + m_startsMs.value(range.last) + m_durationsMs.value(range.last);
+        return QStringLiteral("%1–%2").arg(RundownTime::formatClock(start + m_startsMs.value(range.first)),
+                                           RundownTime::formatClock(end));
+    }
     default: return {};
     }
 }

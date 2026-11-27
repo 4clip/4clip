@@ -5,13 +5,18 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Programação: o roteiro do evento numa faixa horizontal de itens, em blocos com horário.
-// Com o mouse: clique manda ao preview, duplo clique leva ao ar, arrastar reordena, soltar
-// sobre outro item agrupa, Cmd/Ctrl e Shift selecionam vários para agrupar e desagrupar.
+// Com o mouse: clique manda ao preview, duplo clique leva ao ar, arrastar reordena (o bloco
+// inteiro pela alça), soltar sobre outro item agrupa, Cmd/Ctrl e Shift selecionam vários para
+// agrupar e desagrupar. O lápis (ou o botão direito) abre a janela do item ou do bloco:
+// horários, tempo no ar e overlays.
 // As regras moram no App.rundown (RundownController); aqui só desenho e repasse.
 Item {
     id: root
 
     property int draggedItemId: 0
+    property int draggedItemIndex: -1
+    property int draggedItemBlock: 0
+    property int draggedBlockId: 0
 
     readonly property int fullWidth: 150
     readonly property int compactWidth: 30
@@ -20,15 +25,25 @@ Item {
     // Mesma altura do cartão do RundownItem (título + miniatura 16:9).
     readonly property int cardHeight: 31 + Math.round((fullWidth - 6) * 9 / 16)
 
-    function beginDrag(itemId: int, label: string) {
+    function beginDrag(itemId: int, index: int, blockId: int, label: string) {
         ghost.label = label
+        draggedItemIndex = index
+        draggedItemBlock = blockId
         draggedItemId = itemId
+    }
+
+    function beginBlockDrag(blockId: int, label: string) {
+        ghost.label = label
+        draggedBlockId = blockId
     }
 
     function endDrag() {
         ghost.Drag.drop()
         draggedItemId = 0
+        draggedBlockId = 0
     }
+
+    readonly property bool dragging: draggedItemId !== 0 || draggedBlockId !== 0
 
     // Quantos itens cabem inteiros; os outros ficam compactos (o modelo escolhe quais).
     Binding {
@@ -70,7 +85,7 @@ Item {
             Text {
                 Layout.fillWidth: true
                 Layout.leftMargin: 8
-                text: qsTr("Arraste para reordenar · solte sobre outro item para agrupar · %1-clique seleciona vários")
+                text: qsTr("Arraste para reordenar (o bloco pela alça) · solte sobre outro item para agrupar · o lápis edita horários, tempo no ar e overlays · %1-clique seleciona vários")
                           .arg(Qt.platform.os === "osx" ? "Cmd" : "Ctrl")
                 color: Theme.textTertiary
                 font.family: Theme.sans
@@ -146,7 +161,7 @@ Item {
             contentHeight: height
             flickableDirection: Flickable.HorizontalFlick
             boundsBehavior: Flickable.StopAtBounds
-            interactive: root.draggedItemId === 0
+            interactive: !root.dragging
             clip: true
             ScrollBar.horizontal: ScrollBar {}
 
@@ -168,9 +183,16 @@ Item {
                     delegate: RundownItem {
                         id: rundownItem
                         draggedItemId: root.draggedItemId
-                        onDragStarted: itemId => root.beginDrag(itemId, rundownItem.cue.length > 0 ? rundownItem.cue : rundownItem.name)
+                        draggedItemIndex: root.draggedItemIndex
+                        draggedItemBlock: root.draggedItemBlock
+                        draggedBlockId: root.draggedBlockId
+                        onDragStarted: itemId => root.beginDrag(itemId, rundownItem.index, rundownItem.blockId,
+                                                                rundownItem.cue.length > 0 ? rundownItem.cue : rundownItem.name)
+                        onBlockDragStarted: blockId => root.beginBlockDrag(blockId, rundownItem.blockName)
                         onDragMoved: scenePoint => ghost.follow(scenePoint)
                         onDragFinished: root.endDrag()
+                        onEditRequested: itemId => itemEditor.openFor(itemId)
+                        onBlockEditRequested: blockId => blockEditor.openFor(blockId)
                     }
                 }
 
@@ -179,8 +201,9 @@ Item {
                     width: 24
                     height: strip.height
                     keys: ["fourclip/rundown-item"]
-                    enabled: root.draggedItemId !== 0
-                    onDropped: App.rundown.move(root.draggedItemId, App.rundown.count, 0)
+                    enabled: root.dragging
+                    onDropped: root.draggedBlockId !== 0 ? App.rundown.moveBlock(root.draggedBlockId, App.rundown.count)
+                                                         : App.rundown.move(root.draggedItemId, App.rundown.count, 0)
 
                     Rectangle {
                         visible: parent.containsDrag
@@ -214,6 +237,9 @@ Item {
         font.family: Theme.sans
         font.pixelSize: 13
     }
+
+    RundownItemEditor { id: itemEditor }
+    RundownBlockEditor { id: blockEditor }
 
     RundownAddMenu {
         id: addMenu
@@ -258,37 +284,8 @@ Item {
         }
     }
 
-    // Etiqueta que segue o ponteiro durante o arraste, por cima de tudo.
-    Rectangle {
+    RundownDragGhost {
         id: ghost
-
-        property string label
-
-        function follow(scenePoint: point) {
-            x = scenePoint.x - width / 2
-            y = scenePoint.y - height / 2
-        }
-
-        parent: Overlay.overlay
-        visible: root.draggedItemId !== 0
-        width: ghostText.implicitWidth + 20
-        height: 28
-        radius: Theme.radiusControl
-        color: Theme.selected
-        border.color: Theme.accent
-        Drag.active: visible
-        Drag.keys: ["fourclip/rundown-item"]
-        Drag.hotSpot.x: width / 2
-        Drag.hotSpot.y: height / 2
-
-        Text {
-            id: ghostText
-            anchors.centerIn: parent
-            text: ghost.label
-            color: Theme.text
-            font.family: Theme.sans
-            font.pixelSize: 12
-            font.weight: Font.DemiBold
-        }
+        active: root.dragging
     }
 }

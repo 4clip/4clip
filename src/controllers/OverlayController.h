@@ -37,6 +37,9 @@ public:
     const Channels &channels() const { return m_channels; }
     int channelCount() const { return OverlayChannelCount; }
 
+    // Liga o input no canal (já ligado: nada muda). Para regras do app, como a Programação.
+    void show(int channel, InputId input);
+
     // Liga o input no canal; se ele já estiver lá, desliga.
     Q_INVOKABLE void toggle(int channel, int inputId);
     Q_INVOKABLE void clear(int channel);

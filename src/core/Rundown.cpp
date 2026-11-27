@@ -29,6 +29,39 @@ RundownCue cueFromMap(const QVariantMap &map)
     return cue;
 }
 
+QVariantList overlaysToList(const RundownOverlays &overlays)
+{
+    QVariantList list;
+    for (const InputId input : overlays)
+        list.append(input);
+    return list;
+}
+
+// Lista mais curta ou com lixo: o canal que falta fica vazio.
+RundownOverlays overlaysFromList(const QVariantList &list)
+{
+    RundownOverlays overlays = NoRundownOverlays;
+    for (int channel = 0; channel < RundownOverlayChannels && channel < list.size(); ++channel) {
+        bool ok = false;
+        const int input = list.at(channel).toInt(&ok);
+        overlays[channel] = ok ? input : NoInput;
+    }
+    return overlays;
+}
+
+// Hora marcada fora do dia: sem hora marcada (presets antigos não têm a chave).
+int minuteFromMap(const QVariantMap &map, const QString &key)
+{
+    const int minute = map.value(key, NoFixedMinute).toInt();
+    return minute >= 0 && minute < Rundown::MinutesPerDay ? minute : NoFixedMinute;
+}
+
+void insertMinute(QVariantMap &map, const QString &key, int minute)
+{
+    if (minute != NoFixedMinute)
+        map.insert(key, minute);
+}
+
 QVariantMap itemToMap(const RundownItem &item)
 {
     QVariantMap map{
@@ -39,6 +72,11 @@ QVariantMap itemToMap(const RundownItem &item)
     };
     if (!item.cue.isEmpty())
         map.insert(QStringLiteral("cue"), cueToMap(item.cue));
+    insertMinute(map, QStringLiteral("fixedMinute"), item.fixedMinute);
+    if (item.airLimitMs > 0)
+        map.insert(QStringLiteral("airLimitMs"), item.airLimitMs);
+    if (item.hasOverlays())
+        map.insert(QStringLiteral("overlays"), overlaysToList(item.overlays));
     return map;
 }
 
@@ -50,6 +88,9 @@ RundownItem itemFromMap(const QVariantMap &map)
     item.plannedMs = std::max(0, map.value(QStringLiteral("plannedMs"), Rundown::DefaultPlannedMs).toInt());
     item.block = map.value(QStringLiteral("block"), NoBlock).toInt();
     item.cue = cueFromMap(map.value(QStringLiteral("cue")).toMap());
+    item.fixedMinute = minuteFromMap(map, QStringLiteral("fixedMinute"));
+    item.airLimitMs = std::clamp(map.value(QStringLiteral("airLimitMs")).toInt(), 0, Rundown::MaxDurationMs);
+    item.overlays = overlaysFromList(map.value(QStringLiteral("overlays")).toList());
     return item;
 }
 
@@ -60,25 +101,24 @@ QVariantMap blockToMap(const RundownBlock &block)
         {QStringLiteral("name"), block.name},
         {QStringLiteral("autoAdvance"), block.autoAdvance},
     };
-    if (block.fixedMinute != NoFixedMinute)
-        map.insert(QStringLiteral("fixedMinute"), block.fixedMinute);
+    insertMinute(map, QStringLiteral("fixedMinute"), block.fixedMinute);
+    insertMinute(map, QStringLiteral("endMinute"), block.endMinute);
     return map;
-}
-
-// Hora marcada fora do dia: sem hora marcada (presets antigos não têm a chave).
-int fixedMinuteFromMap(const QVariantMap &map)
-{
-    const int minute = map.value(QStringLiteral("fixedMinute"), NoFixedMinute).toInt();
-    return minute >= 0 && minute < Rundown::MinutesPerDay ? minute : NoFixedMinute;
 }
 
 RundownBlock blockFromMap(const QVariantMap &map)
 {
     return {map.value(QStringLiteral("id")).toInt(), map.value(QStringLiteral("name")).toString(),
-            map.value(QStringLiteral("autoAdvance")).toBool(), fixedMinuteFromMap(map)};
+            map.value(QStringLiteral("autoAdvance")).toBool(), minuteFromMap(map, QStringLiteral("fixedMinute")),
+            minuteFromMap(map, QStringLiteral("endMinute"))};
 }
 
 } // namespace
+
+bool RundownItem::hasOverlays() const
+{
+    return std::any_of(overlays.cbegin(), overlays.cend(), [](InputId input) { return input != NoInput; });
+}
 
 int Rundown::indexOf(RundownItemId id) const
 {
@@ -107,6 +147,20 @@ RundownBlock *Rundown::block(RundownBlockId id)
 RundownBlockId Rundown::blockAt(int index) const
 {
     return index >= 0 && index < items.size() ? items.at(index).block : NoBlock;
+}
+
+std::pair<int, int> Rundown::blockRange(RundownBlockId id) const
+{
+    int first = -1;
+    int last = -1;
+    for (int index = 0; index < items.size(); ++index) {
+        if (items.at(index).block != id)
+            continue;
+        if (first < 0)
+            first = index;
+        last = index;
+    }
+    return {first, last};
 }
 
 RundownItemId Rundown::nextItemId() const

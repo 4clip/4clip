@@ -2,8 +2,9 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-// Cartão de um item da programação. Inteiro: número, nome, ícone do tipo (o × de tirar no
-// lugar dele com o mouse em cima), miniatura, selo e duração.
+// Cartão de um item da programação. Inteiro: número, nome, ícone do tipo (o lápis de editar e o
+// × de tirar no lugar dele com o mouse em cima), miniatura, selo, hora marcada, overlays e
+// duração (o tempo no ar, em destaque, quando o item tem). Botão direito também edita.
 // Item com pedido de plugin (hino da fila): o título é o rótulo do pedido no lugar do nome.
 // Compacto (pouco espaço): número e nome na vertical. Clique manda ao preview, duplo clique
 // leva ao ar (como na grade); Cmd/Ctrl e Shift só selecionam.
@@ -24,8 +25,14 @@ Rectangle {
     property bool inPreview: false
     property bool isNext: false
     property bool selected: false
+    property string fixedTime // hora marcada do item; vazio sem
+    property bool late: false
+    property string airLimit // tempo no ar; vazio: até o operador trocar
+    property int overlayCount: 0
     // Outro item está sendo solto em cima deste (vai agrupar).
     property bool groupTarget: false
+
+    signal editRequested
 
     readonly property bool marked: onAir || inPreview || selected || groupTarget
     readonly property string title: cue.length > 0 ? cue : name
@@ -90,6 +97,10 @@ Rectangle {
                 App.rundown.take(card.itemId)
         }
     }
+    TapHandler {
+        acceptedButtons: Qt.RightButton
+        onTapped: card.editRequested()
+    }
     HoverHandler {
         id: hover
         cursorShape: Qt.PointingHandCursor
@@ -141,8 +152,8 @@ Rectangle {
             }
             Text {
                 anchors.verticalCenter: parent.verticalCenter
-                // 30: número e espaço; o ícone do tipo e o × dividem a mesma vaga de 18 + 5.
-                width: parent.width - 30 - 23
+                // 30: número e espaço; o ícone do tipo fica na vaga do lápis e do × (18 + 5 cada).
+                width: parent.width - 30 - (hover.hovered ? 46 : 23)
                 text: card.title
                 color: Theme.text
                 font.family: Theme.sans
@@ -155,6 +166,12 @@ Rectangle {
                 visible: !remove.visible && path.length > 0
                 size: 14
                 kind: card.kind
+            }
+            RundownEditButton {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: hover.hovered
+                Accessible.name: qsTr("Editar %1: horário, tempo no ar e overlays").arg(card.title)
+                onClicked: card.editRequested()
             }
             TButton {
                 id: remove
@@ -200,29 +217,53 @@ Rectangle {
                 color: card.onAir ? Theme.programLabel : (card.inPreview ? Theme.previewLabel : Theme.primary)
             }
 
+            RundownCardChips {
+                anchors.left: parent.left
+                anchors.bottom: parent.bottom
+                anchors.margins: 4
+                fixedTime: card.fixedTime
+                late: card.late
+                overlayCount: card.overlayCount
+            }
+
             Rectangle {
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 anchors.margins: 4
-                width: durationEdit.implicitWidth + 8
+                readonly property bool timed: card.airLimit.length > 0
+
+                width: durationEdit.implicitWidth + (timed ? 20 : 8)
                 height: 18
                 radius: 4
                 color: Theme.videoBackdrop
                 opacity: 0.9
 
+                // Cronômetro: o item sai do ar sozinho quando o tempo acaba.
+                LineIcon {
+                    visible: parent.timed
+                    x: 4
+                    anchors.verticalCenter: parent.verticalCenter
+                    size: 11
+                    strokeWidth: 2.2
+                    color: Theme.videoLabel
+                    path: "M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16z M12 13V9 M10 2h4"
+                }
+
                 RundownInlineEdit {
                     id: durationEdit
                     anchors.fill: parent
-                    anchors.leftMargin: 4
+                    anchors.leftMargin: parent.timed ? 16 : 4
                     anchors.rightMargin: 4
                     text: card.duration
                     color: Theme.videoLabel
                     mono: true
                     pixelSize: 10
-                    // Mídia com duração conhecida manda; os outros itens têm duração prevista.
-                    editable: !card.hasMedia
-                    accessibleName: qsTr("Duração prevista de %1").arg(card.title)
-                    onCommitted: value => App.rundown.setPlannedDuration(card.itemId, value)
+                    // Tempo no ar e mídia com duração conhecida mandam (o tempo no ar se edita
+                    // na janela); os outros itens têm duração prevista.
+                    editable: !card.hasMedia && card.airLimit.length === 0
+                    accessibleName: card.airLimit.length > 0 ? qsTr("Fica no ar por %1").arg(card.airLimit)
+                                                             : qsTr("Duração prevista de %1").arg(card.title)
+                    onCommitted: value => App.rundown.details.setItemPlannedDuration(card.itemId, value)
                 }
             }
         }

@@ -24,6 +24,7 @@
 namespace fourclip {
 
 inline constexpr int OverlayChannelCount = 4;
+static_assert(RundownOverlayChannels == OverlayChannelCount, "itens da Programação ligam os mesmos canais");
 
 struct VideoFormat
 {

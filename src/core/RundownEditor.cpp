@@ -6,12 +6,6 @@
 
 namespace fourclip {
 
-namespace {
-
-constexpr int MaxPlannedMs = 24 * 60 * 60 * 1000;
-
-} // namespace
-
 RundownEditor::RundownEditor(Rundown &rundown)
     : m_rundown(rundown)
 {
@@ -31,11 +25,19 @@ bool RundownEditor::remove(const QList<RundownItemId> &ids)
     return removed > 0;
 }
 
+// Overlay de input apagado também sai do item (o item fica).
 bool RundownEditor::keepInputs(const std::function<bool(InputId)> &exists)
 {
-    const auto removed = m_rundown.items.removeIf([&exists](const RundownItem &item) { return !exists(item.input); });
+    const Rundown before = m_rundown;
+    m_rundown.items.removeIf([&exists](const RundownItem &item) { return !exists(item.input); });
+    for (RundownItem &item : m_rundown.items) {
+        for (InputId &overlay : item.overlays) {
+            if (overlay != NoInput && !exists(overlay))
+                overlay = NoInput;
+        }
+    }
     normalize();
-    return removed > 0;
+    return m_rundown != before;
 }
 
 bool RundownEditor::move(RundownItemId id, int toIndex, RundownBlockId block)
@@ -60,11 +62,33 @@ bool RundownEditor::dropOn(RundownItemId dragged, RundownItemId target, const QS
         return false;
     const Rundown before = m_rundown;
     RundownBlockId block = m_rundown.items.at(at).block;
+    if (block != NoBlock && block == m_rundown.items.at(from).block) {
+        move(dragged, from < at ? at + 1 : at, block);
+        return m_rundown != before;
+    }
     if (block == NoBlock) {
         block = createBlock(newBlockName);
         m_rundown.items[at].block = block;
     }
     move(dragged, from < at ? at : at + 1, block);
+    return m_rundown != before;
+}
+
+bool RundownEditor::moveBlock(RundownBlockId id, int toIndex)
+{
+    const auto [first, last] = m_rundown.blockRange(id);
+    if (first < 0 || (toIndex >= first && toIndex <= last + 1))
+        return false;
+    const RundownBlockId host = m_rundown.blockAt(toIndex);
+    if (host != NoBlock && m_rundown.blockAt(toIndex - 1) == host)
+        toIndex = m_rundown.blockRange(host).first;
+    const Rundown before = m_rundown;
+    const QList<RundownItem> moving = m_rundown.items.mid(first, last - first + 1);
+    m_rundown.items.remove(first, moving.size());
+    const int at = std::clamp(toIndex > last ? toIndex - int(moving.size()) : toIndex, 0, int(m_rundown.items.size()));
+    for (int i = 0; i < moving.size(); ++i)
+        m_rundown.items.insert(at + i, moving.at(i));
+    normalize();
     return m_rundown != before;
 }
 
@@ -118,20 +142,57 @@ bool RundownEditor::setAutoAdvance(RundownBlockId id, bool enabled)
 bool RundownEditor::setFixedMinute(RundownBlockId id, int minute)
 {
     RundownBlock *block = m_rundown.block(id);
-    const bool valid = minute == NoFixedMinute || (minute >= 0 && minute < Rundown::MinutesPerDay);
-    if (!block || !valid || block->fixedMinute == minute)
+    if (!block || !Rundown::validMinute(minute) || block->fixedMinute == minute)
         return false;
     block->fixedMinute = minute;
     return true;
 }
 
+bool RundownEditor::setEndMinute(RundownBlockId id, int minute)
+{
+    RundownBlock *block = m_rundown.block(id);
+    if (!block || !Rundown::validMinute(minute) || block->endMinute == minute)
+        return false;
+    block->endMinute = minute;
+    return true;
+}
+
+bool RundownEditor::setItemFixedMinute(RundownItemId id, int minute)
+{
+    RundownItem *item = find(id);
+    if (!item || !Rundown::validMinute(minute) || item->fixedMinute == minute)
+        return false;
+    item->fixedMinute = minute;
+    return true;
+}
+
 bool RundownEditor::setPlannedMs(RundownItemId id, int plannedMs)
 {
-    const int index = m_rundown.indexOf(id);
-    const int clamped = std::clamp(plannedMs, 0, MaxPlannedMs);
-    if (index < 0 || m_rundown.items.at(index).plannedMs == clamped)
+    RundownItem *item = find(id);
+    const int clamped = std::clamp(plannedMs, 0, Rundown::MaxDurationMs);
+    if (!item || item->plannedMs == clamped)
         return false;
-    m_rundown.items[index].plannedMs = clamped;
+    item->plannedMs = clamped;
+    return true;
+}
+
+bool RundownEditor::setAirLimitMs(RundownItemId id, int limitMs)
+{
+    RundownItem *item = find(id);
+    const int clamped = std::clamp(limitMs, 0, Rundown::MaxDurationMs);
+    if (!item || item->airLimitMs == clamped)
+        return false;
+    item->airLimitMs = clamped;
+    return true;
+}
+
+bool RundownEditor::setOverlay(RundownItemId id, int channel, InputId input)
+{
+    RundownItem *item = find(id);
+    if (!item || channel < 0 || channel >= RundownOverlayChannels || item->input == input
+        || item->overlays.at(channel) == input)
+        return false;
+    item->overlays[channel] = input;
     return true;
 }
 
@@ -179,6 +240,12 @@ RundownBlockId RundownEditor::createBlock(const QString &name)
     const RundownBlockId id = m_rundown.nextBlockId();
     m_rundown.blocks.append({id, name, false, NoFixedMinute});
     return id;
+}
+
+RundownItem *RundownEditor::find(RundownItemId id)
+{
+    const int index = m_rundown.indexOf(id);
+    return index < 0 ? nullptr : &m_rundown.items[index];
 }
 
 // Ids de item únicos e positivos; itens apontando para bloco que não existe saem do bloco.

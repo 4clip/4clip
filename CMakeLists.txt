@@ -363,10 +363,17 @@ qt_add_qml_module(fourclipui
         qml/RundownAddMenu.qml
         qml/RundownAddCueRows.qml
         qml/RundownBlockClock.qml
+        qml/RundownBlockEditor.qml
         qml/RundownBlockHeader.qml
         qml/RundownCard.qml
+        qml/RundownCardChips.qml
+        qml/RundownDragGhost.qml
+        qml/RundownEditButton.qml
+        qml/RundownEditorFrame.qml
         qml/RundownInlineEdit.qml
         qml/RundownItem.qml
+        qml/RundownItemEditor.qml
+        qml/RundownTimeField.qml
         qml/RundownToggle.qml
         qml/ImageTab.qml
         qml/PositionTab.qml
@@ -853,11 +860,17 @@ qt_add_qml_module(fourclipui
         src/controllers/ProgramLoudness.h
         src/controllers/RtmpProbe.cpp
         src/controllers/RtmpProbe.h
+        src/controllers/RundownAirTimer.cpp
+        src/controllers/RundownAirTimer.h
         src/controllers/RundownController.cpp
         src/controllers/RundownController.h
         src/controllers/RundownCueOffers.cpp
         src/controllers/RundownCueOffers.h
         src/controllers/RundownCues.h
+        src/controllers/RundownDetails.cpp
+        src/controllers/RundownDetails.h
+        src/controllers/RundownOverlayCues.cpp
+        src/controllers/RundownOverlayCues.h
         src/controllers/RundownPlayback.cpp
         src/controllers/RundownPlayback.h
         src/controllers/RundownProblem.cpp

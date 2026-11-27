@@ -31,8 +31,12 @@ public:
     // do mesmo bloco, o item entra nesse bloco, seja qual for o pedido (não parte o bloco).
     bool move(RundownItemId id, int toIndex, RundownBlockId block);
     // Soltar um item sobre outro: junta ao bloco do alvo ou cria um bloco (`newBlockName`)
-    // com os dois. O item fica colado ao alvo, do lado de onde veio.
+    // com os dois. O item fica colado ao alvo, do lado de onde veio. Os dois já no mesmo
+    // bloco: o item passa para o outro lado do alvo (trocar a ordem dentro do bloco).
     bool dropOn(RundownItemId dragged, RundownItemId target, const QString &newBlockName);
+    // Leva o bloco inteiro para antes do item em `toIndex` (fim: items.size()). Destino no
+    // meio de outro bloco: vai para antes desse bloco (blocos nunca se misturam).
+    bool moveBlock(RundownBlockId id, int toIndex);
     // Agrupa num bloco novo. Itens não consecutivos são juntados logo depois do primeiro
     // selecionado, na ordem em que estavam (decisão de UX: selecionar e agrupar sempre agrupa).
     RundownBlockId group(const QList<RundownItemId> &ids, const QString &name);
@@ -43,7 +47,13 @@ public:
     bool setAutoAdvance(RundownBlockId id, bool enabled);
     // Minutos desde a meia-noite; NoFixedMinute tira a hora marcada.
     bool setFixedMinute(RundownBlockId id, int minute);
+    bool setEndMinute(RundownBlockId id, int minute);
+    bool setItemFixedMinute(RundownItemId id, int minute);
     bool setPlannedMs(RundownItemId id, int plannedMs);
+    // 0 tira o limite (o item fica no ar até o operador trocar).
+    bool setAirLimitMs(RundownItemId id, int limitMs);
+    // NoInput desliga o canal no item. O item não pode ser overlay de si mesmo.
+    bool setOverlay(RundownItemId id, int channel, InputId input);
     bool setStartMinute(int minute);
 
     void normalize();
@@ -52,6 +62,7 @@ private:
     QList<int> sortedIndexes(const QList<RundownItemId> &ids) const;
     RundownBlockId resolveBlock(int index, RundownBlockId requested) const;
     RundownBlockId createBlock(const QString &name);
+    RundownItem *find(RundownItemId id);
     void fixIds();
     void splitBrokenBlocks();
     void dropEmptyBlocks();

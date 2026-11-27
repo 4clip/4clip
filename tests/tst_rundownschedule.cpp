@@ -1,6 +1,8 @@
 #include "FakeEngine.h"
 #include "InputModel.h"
+#include "OverlayController.h"
 #include "RundownController.h"
+#include "RundownDetails.h"
 #include "RundownEditor.h"
 #include "RundownModel.h"
 #include "RundownSchedule.h"
@@ -22,6 +24,7 @@ private:
     FakeEngine *engine = nullptr;
     InputModel *inputs = nullptr;
     SwitcherController *switcher = nullptr;
+    OverlayController *overlays = nullptr;
     RundownController *rundown = nullptr;
     qint64 nowMs = 0;
 
@@ -66,7 +69,8 @@ private slots:
         }
         inputs->setInputs(list);
         switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
-        rundown = new RundownController(inputs, switcher, this);
+        overlays = new OverlayController(engine, inputs, this);
+        rundown = new RundownController(inputs, switcher, overlays, this);
         switcher->reset(NoInput, NoInput);
         nowMs = at(19, 0);
         rundown->schedule()->setNow([this] { return nowMs; });
@@ -75,6 +79,7 @@ private slots:
     void cleanup()
     {
         delete rundown;
+        delete overlays;
         delete switcher;
         delete inputs;
         delete engine;
@@ -145,21 +150,21 @@ private slots:
         QCOMPARE(role(2, RundownModel::BlockFixedTimeRole).toString(), QString());
         QSignalSpy changed(rundown, &RundownController::changed);
 
-        QVERIFY(rundown->setBlockFixedTime(1, QStringLiteral("20:00")));
+        QVERIFY(rundown->details()->setBlockStartTime(1, QStringLiteral("20:00")));
         QCOMPARE(role(2, RundownModel::BlockFixedTimeRole).toString(), QStringLiteral("20:00"));
         QCOMPARE(role(2, RundownModel::BlockTimeRole).toString(), QStringLiteral("20:00–20:10"));
         QVERIFY(!role(2, RundownModel::BlockLateRole).toBool());
         QCOMPARE(changed.size(), 1);
 
-        QVERIFY(rundown->setBlockFixedTime(1, QStringLiteral("20:00"))); // igual: nada muda
+        QVERIFY(rundown->details()->setBlockStartTime(1, QStringLiteral("20:00"))); // igual: nada muda
         QCOMPARE(changed.size(), 1);
-        QVERIFY(!rundown->setBlockFixedTime(1, QStringLiteral("25:00")));
-        QVERIFY(!rundown->setBlockFixedTime(9, QStringLiteral("20:00")));
+        QVERIFY(!rundown->details()->setBlockStartTime(1, QStringLiteral("25:00")));
+        QVERIFY(!rundown->details()->setBlockStartTime(9, QStringLiteral("20:00")));
 
-        QVERIFY(rundown->setBlockFixedTime(1, QStringLiteral("19:35")));
+        QVERIFY(rundown->details()->setBlockStartTime(1, QStringLiteral("19:35")));
         QVERIFY(role(2, RundownModel::BlockLateRole).toBool());
 
-        QVERIFY(rundown->setBlockFixedTime(1, QStringLiteral("  ")));
+        QVERIFY(rundown->details()->setBlockStartTime(1, QStringLiteral("  ")));
         QCOMPARE(role(2, RundownModel::BlockFixedTimeRole).toString(), QString());
         QCOMPARE(role(2, RundownModel::BlockTimeRole).toString(), QStringLiteral("19:40–19:50"));
         QVERIFY(!role(2, RundownModel::BlockLateRole).toBool());

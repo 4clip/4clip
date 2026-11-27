@@ -25,7 +25,8 @@ struct RundownMarks
 
 // Itens da programação em ordem, com o que o QML desenha: nome e número do input, duração,
 // o pedaço do bloco (primeiro/último, nome, horário) e as marcas.
-// Duração prevista: a da mídia do input, se conhecida; senão a do item (editável).
+// Duração prevista: o tempo no ar do item, se marcado; senão a da mídia do input, se conhecida;
+// senão a duração prevista do item (editável).
 // Compacto: quando cabem só `fullCapacity` itens inteiros, ficam inteiros os mais perto do
 // item no ar (ou em preview, ou do começo), preferindo os que vêm depois.
 class RundownModel : public QAbstractListModel
@@ -60,6 +61,14 @@ public:
         NextRole,
         SelectedRole,
         CueRole, // rótulo do pedido ao plugin ("Hino 15 · Castelo forte"); vazio no item comum
+        StartTimeRole,     // início previsto "19:42"
+        EndTimeRole,       // fim previsto "19:47"
+        FixedTimeRole,     // hora marcada do item "18:00"; vazio sem hora marcada
+        LateRole,          // o que vem antes passa da hora marcada do item
+        AirLimitRole,      // tempo no ar "5:00"; vazio: fica até o operador trocar
+        OverlayCountRole,  // canais de overlay que o item liga ao ir ao ar
+        BlockEndTimeRole,  // hora de fim marcada do bloco "20:30"; vazio sem
+        BlockOverrunRole,  // os itens do bloco passam da hora de fim
     };
 
     explicit RundownModel(const InputModel *inputs, QObject *parent = nullptr);
@@ -94,6 +103,7 @@ private:
     void emitRoles(const QList<int> &roles);
     int mediaDurationMs(InputId input) const;
     QVariant inputData(InputId input, int role) const;
+    QVariant timingData(int row, int role) const;
     QVariant blockData(int row, int role) const;
     Block blockRange(int row) const;
 
@@ -102,6 +112,8 @@ private:
     QList<int> m_durationsMs;
     QList<qint64> m_startsMs; // desde a hora de início
     QSet<RundownBlockId> m_lateBlocks;
+    QSet<RundownItemId> m_lateItems;
+    QSet<RundownBlockId> m_overrunBlocks;
     QList<bool> m_compact;
     RundownMarks m_marks;
     int m_fullCapacity = 1000;

@@ -1,6 +1,8 @@
 #include "FakeEngine.h"
 #include "InputModel.h"
+#include "OverlayController.h"
 #include "RundownController.h"
+#include "RundownDetails.h"
 #include "RundownEditor.h"
 #include "RundownModel.h"
 #include "RundownTime.h"
@@ -25,6 +27,7 @@ private:
     FakeEngine *engine = nullptr;
     InputModel *inputs = nullptr;
     SwitcherController *switcher = nullptr;
+    OverlayController *overlays = nullptr;
     RundownController *rundown = nullptr;
 
     static constexpr int Minute = 60 * 1000;
@@ -68,13 +71,15 @@ private slots:
             list.append(input(id, QStringLiteral("Input %1").arg(id)));
         inputs->setInputs(list);
         switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
-        rundown = new RundownController(inputs, switcher, this);
+        overlays = new OverlayController(engine, inputs, this);
+        rundown = new RundownController(inputs, switcher, overlays, this);
         switcher->reset(NoInput, NoInput);
     }
 
     void cleanup()
     {
         delete rundown;
+        delete overlays;
         delete switcher;
         delete inputs;
         delete engine;
@@ -282,8 +287,8 @@ private slots:
         QVERIFY(!rundown->setStartTime(QStringLiteral("25:00")));
         QCOMPARE(role(1, RundownModel::BlockTimeRole).toString(), QStringLiteral("00:00–00:07"));
 
-        QVERIFY(rundown->setPlannedDuration(3, QStringLiteral("1:30")));
-        QVERIFY(!rundown->setPlannedDuration(3, QStringLiteral("abc")));
+        QVERIFY(rundown->details()->setItemPlannedDuration(3, QStringLiteral("1:30")));
+        QVERIFY(!rundown->details()->setItemPlannedDuration(3, QStringLiteral("abc")));
         QCOMPARE(role(2, RundownModel::DurationRole).toString(), QStringLiteral("1:30"));
     }
 

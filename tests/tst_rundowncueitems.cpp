@@ -1,5 +1,6 @@
 #include "FakeEngine.h"
 #include "InputModel.h"
+#include "OverlayController.h"
 #include "RundownController.h"
 #include "RundownCues.h"
 #include "RundownModel.h"
@@ -53,6 +54,7 @@ private:
     FakeEngine *engine = nullptr;
     InputModel *inputs = nullptr;
     SwitcherController *switcher = nullptr;
+    OverlayController *overlays = nullptr;
     RundownController *rundown = nullptr;
     std::unique_ptr<FakeRundownCues> cues;
 
@@ -77,7 +79,8 @@ private slots:
             list.append(input(id, QStringLiteral("Input %1").arg(id)));
         inputs->setInputs(list);
         switcher = new SwitcherController(engine, inputs, new TransitionsController(this), this);
-        rundown = new RundownController(inputs, switcher, this);
+        overlays = new OverlayController(engine, inputs, this);
+        rundown = new RundownController(inputs, switcher, overlays, this);
         switcher->reset(NoInput, NoInput);
         cues = std::make_unique<FakeRundownCues>();
         cues->switcher = switcher;
@@ -89,6 +92,7 @@ private slots:
     void cleanup()
     {
         delete rundown;
+        delete overlays;
         cues.reset();
         delete switcher;
         delete inputs;

@@ -11455,128 +11455,367 @@
     </message>
 </context>
 <context>
-    <name>RundownBlockHeader</name>
+    <name>RundownBlockEditor</name>
     <message>
-        <location filename="../qml/RundownBlockHeader.qml" line="25"/>
+        <location filename="../qml/RundownBlockEditor.qml" line="25"/>
+        <source>Bloco %1</source>
+        <translation>Block %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="26"/>
+        <source>Na programação: %1</source>
+        <translation>In the rundown: %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="35"/>
+        <source>Nome</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="40"/>
         <source>Nome do bloco</source>
         <translation>Block name</translation>
     </message>
     <message>
-        <location filename="../qml/RundownBlockHeader.qml" line="41"/>
+        <location filename="../qml/RundownBlockEditor.qml" line="52"/>
+        <source>Começa às</source>
+        <translation>Starts at</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="53"/>
+        <source>Na hora, o primeiro item do bloco vai ao ar sozinho. Vazio: segue a programação.</source>
+        <translation>At that time, the block&apos;s first item goes on air by itself. Empty: follows the rundown.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="54"/>
+        <source>Segue a programação</source>
+        <translation>Follows the rundown</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="55"/>
+        <source>Use horas e minutos, como 19:30.</source>
+        <translation>Use hours and minutes, like 19:30.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="62"/>
+        <source>Termina às</source>
+        <translation>Ends at</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="63"/>
+        <source>Na hora, se o bloco ainda estiver no ar, o que vem depois dele vai ao ar. Vazio: o bloco dura o que os itens duram.</source>
+        <translation>At that time, if the block is still on air, what comes after it goes on air. Empty: the block lasts as long as its items.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="64"/>
+        <source>Quando os itens acabarem</source>
+        <translation>When the items end</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="65"/>
+        <source>Use horas e minutos, como 20:30.</source>
+        <translation>Use hours and minutes, like 20:30.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="73"/>
+        <source>Avançar sozinho</source>
+        <translation>Auto advance</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockEditor.qml" line="74"/>
+        <source>Quando a mídia de um item termina, o próximo do bloco vai ao ar.</source>
+        <translation>When an item&apos;s media ends, the next one in the block goes on air.</translation>
+    </message>
+</context>
+<context>
+    <name>RundownBlockHeader</name>
+    <message>
+        <location filename="../qml/RundownBlockHeader.qml" line="37"/>
+        <source>Arrastar o bloco %1</source>
+        <translation>Drag block %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockHeader.qml" line="65"/>
+        <source>Arraste para mudar o bloco de lugar</source>
+        <translation>Drag to move the block</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockHeader.qml" line="77"/>
+        <source>Nome do bloco</source>
+        <translation>Block name</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockHeader.qml" line="93"/>
         <source>O que vem antes passa da hora marcada deste bloco</source>
         <translation>What comes before runs past this block’s scheduled time</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockHeader.qml" line="94"/>
+        <source>Os itens deste bloco passam da hora de fim (%1)</source>
+        <translation>This block&apos;s items run past its end time (%1)</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownBlockHeader.qml" line="108"/>
+        <source>Editar o bloco %1: início, fim e avançar sozinho</source>
+        <translation>Edit block %1: start, end and auto advance</translation>
     </message>
 </context>
 <context>
     <name>RundownCard</name>
     <message>
-        <location filename="../qml/RundownCard.qml" line="169"/>
+        <location filename="../qml/RundownCard.qml" line="173"/>
+        <source>Editar %1: horário, tempo no ar e overlays</source>
+        <translation>Edit %1: time, time on air and overlays</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownCard.qml" line="186"/>
         <source>Tirar %1 da programação</source>
         <translation>Remove %1 from the rundown</translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="199"/>
+        <location filename="../qml/RundownCard.qml" line="216"/>
         <source>NO AR</source>
         <translation>ON AIR</translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="199"/>
+        <location filename="../qml/RundownCard.qml" line="216"/>
         <source>PREVIEW</source>
         <translation>PREVIEW</translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="199"/>
+        <location filename="../qml/RundownCard.qml" line="216"/>
         <source>A SEGUIR</source>
         <translation>UP NEXT</translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="224"/>
+        <location filename="../qml/RundownCard.qml" line="264"/>
+        <source>Fica no ar por %1</source>
+        <translation>Stays on air for %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownCard.qml" line="265"/>
         <source>Duração prevista de %1</source>
         <translation>Planned duration of %1</translation>
     </message>
     <message>
-        <location filename="../qml/RundownCard.qml" line="39"/>
+        <location filename="../qml/RundownCard.qml" line="46"/>
         <source>%1 no input %2</source>
         <translation>%1 on input %2</translation>
     </message>
 </context>
 <context>
+    <name>RundownCardChips</name>
+    <message>
+        <location filename="../qml/RundownCardChips.qml" line="52"/>
+        <source>Entra no ar às %1, mas o que vem antes passa dessa hora</source>
+        <translation>Goes on air at %1, but what comes before runs past that time</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownCardChips.qml" line="53"/>
+        <source>Entra no ar sozinho às %1</source>
+        <translation>Goes on air by itself at %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownCardChips.qml" line="61"/>
+        <source>OV×%1</source>
+        <translation>OV×%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownCardChips.qml" line="61"/>
+        <source>OV</source>
+        <translation>OV</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/RundownCardChips.qml" line="71"/>
+        <source>%n overlay(s) entram com este item</source>
+        <translation>
+            <numerusform>%n overlay comes in with this item</numerusform>
+            <numerusform>%n overlays come in with this item</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
+    <name>RundownEditorFrame</name>
+    <message>
+        <location filename="../qml/RundownEditorFrame.qml" line="63"/>
+        <source>Pronto</source>
+        <translation>Done</translation>
+    </message>
+</context>
+<context>
     <name>RundownItem</name>
     <message>
-        <location filename="../qml/RundownItem.qml" line="108"/>
+        <location filename="../qml/RundownItem.qml" line="132"/>
         <source>Avançar sozinho no bloco %1</source>
         <translation>Auto-advance in block %1</translation>
     </message>
 </context>
 <context>
+    <name>RundownItemEditor</name>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="25"/>
+        <source>Nenhum</source>
+        <translation>None</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="31"/>
+        <source>Na programação: %1–%2</source>
+        <translation>In the rundown: %1–%2</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="40"/>
+        <source>Entra no ar às</source>
+        <translation>Goes on air at</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="41"/>
+        <source>Na hora marcada, o item vai ao ar sozinho. Deixe vazio para seguir a ordem da programação.</source>
+        <translation>At the set time, the item goes on air by itself. Leave empty to follow the rundown order.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="42"/>
+        <source>Segue a programação</source>
+        <translation>Follows the rundown</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="43"/>
+        <source>Use horas e minutos, como 18:00.</source>
+        <translation>Use hours and minutes, like 18:00.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="50"/>
+        <source>Fica no ar por</source>
+        <translation>Stays on air for</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="51"/>
+        <source>Quando o tempo acaba, o próximo item da programação vai ao ar. Deixe vazio para o item ficar no ar até você trocar (bom para câmeras).</source>
+        <translation>When the time is up, the next item in the rundown goes on air. Leave empty to keep the item on air until you switch (good for cameras).</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="52"/>
+        <source>Até você trocar</source>
+        <translation>Until you switch</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="53"/>
+        <source>Use minutos e segundos, como 5:00, ou só os minutos.</source>
+        <translation>Use minutes and seconds, like 5:00, or just the minutes.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="62"/>
+        <source>Duração prevista</source>
+        <translation>Planned duration</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="63"/>
+        <source>Só para calcular os horários da programação: não tira o item do ar.</source>
+        <translation>Only used to work out the rundown times: it doesn&apos;t take the item off air.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="64"/>
+        <source>Use minutos e segundos, como 4:30.</source>
+        <translation>Use minutes and seconds, like 4:30.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="72"/>
+        <source>Overlays quando entrar no ar</source>
+        <translation>Overlays when it goes on air</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="73"/>
+        <source>Ligam no canal quando este item vai ao ar e desligam quando ele sai. Escolher aqui não muda nada no ar agora.</source>
+        <translation>They turn on in the channel when this item goes on air and turn off when it leaves. Choosing here doesn&apos;t change anything on air now.</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="89"/>
+        <source>OV%1</source>
+        <translation>OV%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="99"/>
+        <source>Overlay %1 deste item</source>
+        <translation>Overlay %1 of this item</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownItemEditor.qml" line="109"/>
+        <source>Tirar da programação</source>
+        <translation>Remove from rundown</translation>
+    </message>
+</context>
+<context>
     <name>RundownPanel</name>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="50"/>
+        <location filename="../qml/RundownPanel.qml" line="65"/>
         <source>Programação</source>
         <translation>Rundown</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="57"/>
+        <location filename="../qml/RundownPanel.qml" line="72"/>
         <source>1 item · início</source>
         <translation>1 item · starts</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="57"/>
+        <location filename="../qml/RundownPanel.qml" line="72"/>
         <source>%1 itens · início</source>
         <translation>%1 items · starts</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="67"/>
+        <location filename="../qml/RundownPanel.qml" line="82"/>
         <source>Hora de início da programação</source>
         <translation>Rundown start time</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="73"/>
         <source>Arraste para reordenar · solte sobre outro item para agrupar · %1-clique seleciona vários</source>
-        <translation>Drag to reorder · drop on another item to group · %1-click selects several</translation>
+        <translation type="vanished">Drag to reorder · drop on another item to group · %1-click selects several</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="89"/>
+        <location filename="../qml/RundownPanel.qml" line="88"/>
+        <source>Arraste para reordenar (o bloco pela alça) · solte sobre outro item para agrupar · o lápis edita horários, tempo no ar e overlays · %1-clique seleciona vários</source>
+        <translation>Drag to reorder (blocks by the handle) · drop on another item to group · the pencil edits times, time on air and overlays · %1-click selects several</translation>
+    </message>
+    <message>
+        <location filename="../qml/RundownPanel.qml" line="104"/>
         <source>Agrupar</source>
         <translation>Group</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="94"/>
+        <location filename="../qml/RundownPanel.qml" line="109"/>
         <source>Desagrupar</source>
         <translation>Ungroup</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="99"/>
+        <location filename="../qml/RundownPanel.qml" line="114"/>
         <source>Próximo</source>
         <translation>Next</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="101"/>
+        <location filename="../qml/RundownPanel.qml" line="116"/>
         <source>Levar o próximo item ao ar</source>
         <translation>Put the next item on air</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="106"/>
+        <location filename="../qml/RundownPanel.qml" line="121"/>
         <source>+ Adicionar</source>
         <translation>+ Add</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="212"/>
+        <location filename="../qml/RundownPanel.qml" line="235"/>
         <source>Monte o roteiro do evento: clique em Adicionar e escolha os inputs na ordem em que vão ao ar.</source>
         <translation>Build the event rundown: click Add and pick the inputs in the order they go on air.</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="235"/>
+        <location filename="../qml/RundownPanel.qml" line="261"/>
         <source>Adicionar item à programação</source>
         <translation>Add item to the rundown</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="252"/>
+        <location filename="../qml/RundownPanel.qml" line="278"/>
         <source>Adicionar</source>
         <translation>Add</translation>
     </message>
     <message>
-        <location filename="../qml/RundownPanel.qml" line="135"/>
+        <location filename="../qml/RundownPanel.qml" line="150"/>
         <source>Fechar aviso</source>
         <translation>Close notice</translation>
     </message>
@@ -17676,7 +17915,7 @@
 <context>
     <name>fourclip::RundownController</name>
     <message>
-        <location filename="../src/controllers/RundownController.cpp" line="282"/>
+        <location filename="../src/controllers/RundownController.cpp" line="315"/>
         <source>Bloco %1</source>
         <translation>Block %1</translation>
     </message>

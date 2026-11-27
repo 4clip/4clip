@@ -2,6 +2,8 @@
 
 #include "InputModel.h"
 #include "Logging.h"
+#include "RundownAirTimer.h"
+#include "RundownDetails.h"
 #include "RundownEditor.h"
 #include "RundownModel.h"
 #include "RundownPlayback.h"
@@ -9,8 +11,7 @@
 #include "RundownTime.h"
 #include "SwitcherController.h"
 
-#include <algorithm>
-
+#include <QScopedValueRollback>
 
 namespace fourclip {
 
@@ -30,19 +31,26 @@ RundownSelection::Mode selectionMode(int modifiers)
 
 } // namespace
 
-RundownController::RundownController(InputModel *inputs, SwitcherController *switcher, QObject *parent)
+RundownController::RundownController(InputModel *inputs, SwitcherController *switcher, OverlayController *overlays,
+                                     QObject *parent)
     : QObject(parent)
     , m_inputs(inputs)
     , m_switcher(switcher)
     , m_model(new RundownModel(inputs, this))
     , m_playback(new RundownPlayback(m_rundown, inputs, switcher, this))
     , m_schedule(new RundownSchedule(m_rundown, this))
+    , m_details(new RundownDetails(m_rundown, inputs, m_model, [this] { commit(); }, this))
+    , m_airTimer(new RundownAirTimer(this))
+    , m_overlayCues(overlays)
     , m_offers(m_rundown, inputs)
 {
-    Q_ASSERT(m_inputs && m_switcher);
-    connect(m_playback, &RundownPlayback::changed, this, &RundownController::updateMarks);
+    Q_ASSERT(m_inputs && m_switcher && overlays);
+    connect(m_playback, &RundownPlayback::changed, this, &RundownController::onPlaybackChanged);
     connect(m_playback, &RundownPlayback::cueRefused, this, &RundownController::showRefusal);
     connect(m_schedule, &RundownSchedule::due, this, &RundownController::startScheduledBlock);
+    connect(m_schedule, &RundownSchedule::endDue, this, &RundownController::endScheduledBlock);
+    connect(m_schedule, &RundownSchedule::itemDue, this, &RundownController::startScheduled);
+    connect(m_airTimer, &RundownAirTimer::expired, this, &RundownController::airLimitExpired);
     // Input apagado do projeto (ou projeto trocado): os itens dele saem da programação.
     connect(inputs, &QAbstractItemModel::rowsRemoved, this, &RundownController::dropMissingInputs);
     connect(inputs, &QAbstractItemModel::modelReset, this, &RundownController::dropMissingInputs);
@@ -134,6 +142,12 @@ void RundownController::dropOn(int itemId, int targetItemId)
         commit();
 }
 
+void RundownController::moveBlock(int blockId, int toIndex)
+{
+    if (RundownEditor(m_rundown).moveBlock(blockId, toIndex))
+        commit();
+}
+
 void RundownController::click(int itemId, int modifiers)
 {
     const RundownSelection::Mode mode = selectionMode(modifiers);
@@ -177,34 +191,12 @@ void RundownController::setBlockAutoAdvance(int blockId, bool enabled)
         commit();
 }
 
-bool RundownController::setBlockFixedTime(int blockId, const QString &text)
-{
-    const QString trimmed = text.trimmed();
-    const int minute = trimmed.isEmpty() ? NoFixedMinute : RundownTime::parseClock(trimmed);
-    // parseClock devolve -1 no texto inválido: só o texto vazio tira a hora marcada.
-    if ((minute < 0 && !trimmed.isEmpty()) || !m_rundown.block(blockId))
-        return false;
-    if (RundownEditor(m_rundown).setFixedMinute(blockId, minute))
-        commit();
-    return true;
-}
-
 bool RundownController::setStartTime(const QString &text)
 {
     const int minute = RundownTime::parseClock(text);
     if (minute < 0)
         return false;
     if (RundownEditor(m_rundown).setStartMinute(minute))
-        commit();
-    return true;
-}
-
-bool RundownController::setPlannedDuration(int itemId, const QString &text)
-{
-    const int ms = RundownTime::parseDurationMs(text);
-    if (ms <= 0 || !m_rundown.item(itemId))
-        return false;
-    if (RundownEditor(m_rundown).setPlannedMs(itemId, ms))
         commit();
     return true;
 }
@@ -221,21 +213,44 @@ void RundownController::takeNext()
         clearProblem();
 }
 
-// Hora marcada chegou: o primeiro item do bloco vai ao ar, a não ser que o bloco já esteja no
-// ar ou o operador já tenha passado dele (a programação nunca volta sozinha).
-void RundownController::startScheduledBlock(RundownBlockId id)
+// O item marcado ou o primeiro do bloco marcado: a programação nunca volta sozinha.
+void RundownController::startScheduled(RundownItemId id)
 {
-    const auto first = std::find_if(m_rundown.items.cbegin(), m_rundown.items.cend(),
-                                    [id](const RundownItem &item) { return item.block == id; });
-    if (first == m_rundown.items.cend())
+    const int index = m_rundown.indexOf(id);
+    if (index < 0)
         return;
-    const int firstIndex = int(first - m_rundown.items.cbegin());
-    if (m_rundown.indexOf(m_playback->onAir()) >= firstIndex) {
-        qCDebug(lcSwitcher) << "Hora marcada do bloco" << id << "ignorada: a programação já passou dele";
+    if (m_rundown.indexOf(m_playback->onAir()) >= index) {
+        qCDebug(lcSwitcher) << "Hora marcada do item" << id << "ignorada: a programação já passou dele";
         return;
     }
-    qCDebug(lcSwitcher) << "Hora marcada do bloco" << id << "levando o item" << first->id << "ao ar";
-    take(first->id);
+    qCDebug(lcSwitcher) << "Hora marcada: levando o item" << id << "ao ar";
+    take(id);
+}
+
+void RundownController::startScheduledBlock(RundownBlockId id)
+{
+    const int first = m_rundown.blockRange(id).first;
+    if (first >= 0)
+        startScheduled(m_rundown.items.at(first).id);
+}
+
+// Só com o bloco no ar: se o operador já saiu dele, a hora de fim não muda nada.
+void RundownController::endScheduledBlock(RundownBlockId id)
+{
+    const auto [first, last] = m_rundown.blockRange(id);
+    const int onAir = m_rundown.indexOf(m_playback->onAir());
+    if (first < 0 || onAir < first || onAir > last || last + 1 >= m_rundown.items.size())
+        return;
+    qCDebug(lcSwitcher) << "Hora de fim do bloco" << id << ": seguindo a programação";
+    take(m_rundown.items.at(last + 1).id);
+}
+
+void RundownController::airLimitExpired(RundownItemId id)
+{
+    if (m_playback->onAir() != id || m_playback->next() == NoRundownItem)
+        return;
+    qCDebug(lcSwitcher) << "Programação: tempo no ar do item" << id << "acabou";
+    takeNext();
 }
 
 void RundownController::showRefusal(RundownItemId id)
@@ -254,13 +269,31 @@ void RundownController::clearProblem()
         emit problemChanged();
 }
 
+void RundownController::onPlaybackChanged()
+{
+    updateMarks();
+    if (m_committing)
+        return;
+    const RundownItem *onAir = m_rundown.item(m_playback->onAir());
+    m_overlayCues.follow(onAir);
+    m_airTimer->follow(onAir);
+}
+
 // Depois de toda edição: modelo sincronizado, seleção e marcas revalidadas, avisos.
 // selectionChanged sempre: canUngroup depende dos blocos, que podem ter mudado.
+// O item no ar pode mudar com a edição (item apagado, preset aberto): overlays e tempo no ar
+// só anotam, sem mexer no ar.
 void RundownController::commit()
 {
     m_model->sync(m_rundown);
     m_selection.keepOnly(m_model->order());
-    m_playback->rundownChanged();
+    {
+        const QScopedValueRollback guard(m_committing, true);
+        m_playback->rundownChanged();
+    }
+    const RundownItem *onAir = m_rundown.item(m_playback->onAir());
+    m_overlayCues.adopt(onAir);
+    m_airTimer->adopt(onAir);
     updateMarks();
     emit changed();
     emit selectionChanged();

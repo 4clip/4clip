@@ -9,8 +9,8 @@
 
 namespace fourclip {
 
-// Relógio da hora marcada dos blocos: a cada segundo vê se o relógio passou pela hora marcada
-// de algum bloco e avisa com `due`. Só a passagem conta: abrir o preset depois da hora não
+// Relógio das horas marcadas: a cada segundo vê se o relógio passou pela hora marcada de algum
+// bloco (`due`), pela hora de fim de algum bloco (`endDue`) ou pela hora de algum item (`itemDue`). Só a passagem conta: abrir o preset depois da hora não
 // dispara, e um salto grande do relógio (computador acordando, hora do sistema trocada) só
 // acerta a referência, sem disparar o que ficou para trás.
 class RundownSchedule : public QObject
@@ -33,6 +33,8 @@ public:
 
 signals:
     void due(fourclip::RundownBlockId block);
+    void endDue(fourclip::RundownBlockId block);
+    void itemDue(fourclip::RundownItemId item);
 
 private:
     const Rundown &m_rundown;

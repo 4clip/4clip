@@ -73,8 +73,8 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    ├─ MediaController              tocar/pausar, ir a um ponto, item anterior/próximo, repetir
    ├─ RundownController            Programação: itens, blocos, horário, seleção e avanço
    │    (RundownEditor, RundownModel, RundownSelection, RundownPlayback, RundownCueOffers,
-   │     RundownProblem, RundownSchedule; RundownCues: pedidos de plugin, implementado por
-   │     PluginRundownCues)
+   │     RundownProblem, RundownSchedule, RundownAirTimer, RundownOverlayCues, RundownDetails;
+   │     RundownCues: pedidos de plugin, implementado por PluginRundownCues)
    ├─ PlaylistController           Playlist do rodapé (a do vMix): inputs ao ar sozinhos, cada um
    │    (Playlist, PlaylistModel)  pelo seu tempo, com a transição escolhida
    ├─ ColorPickerController        conta-gotas do chroma key: quadro cru do input (sem os filtros
@@ -409,6 +409,36 @@ bloco ao ar, a não ser que o item no ar já seja do bloco ou de depois dele. S�
 hora conta: abrir o preset depois da hora ou um salto do relógio de mais de 10 s não dispara.
 Partir um bloco ao meio deixa a hora marcada só no pedaço da frente. Testes:
 `tst_rundownschedule`.
+
+Edição de item e de bloco: o lápis do cartão (ou o botão direito) abre `RundownItemEditor`; o
+lápis do cabeçalho do bloco abre `RundownBlockEditor`. Os dois leem e gravam por
+`App.rundown.details` (`RundownDetails`, que valida o texto e chama o `RundownEditor`); cada
+campo grava ao sair dele. Nenhum ajuste mexe no ar: vale quando o item for ao ar.
+
+- **Hora de fim do bloco** (`RundownBlock::endMinute`, `"endMinute"`): no roteiro, o que vem
+  depois do bloco começa nessa hora; se os itens do bloco passam dela, o horário fica amarelo
+  (`blockOverrun`). Na hora, **se o bloco está no ar**, o item depois do bloco vai ao ar
+  (`RundownSchedule::endDue`); com o operador fora do bloco, ou sem item depois, nada acontece.
+- **Hora marcada do item** (`RundownItem::fixedMinute`): como a do bloco, mas para um item; vence
+  a do bloco quando os dois marcam o primeiro item. Atraso: `late` no cartão (relógio amarelo).
+- **Tempo no ar** (`RundownItem::airLimitMs`, opcional; 0 = fica até o operador trocar): vira a
+  duração do item no roteiro (vence a da mídia). O `RundownAirTimer` começa a contar quando o
+  item vai ao ar de verdade (fim da transição); **quando o tempo acaba e o item continua no ar,
+  o próximo item da programação vai ao ar** (como o "Próximo"). Último item: fica no ar. O
+  operador trocar antes cancela a contagem.
+- **Overlays do item** (`RundownItem::overlays`, um input por canal OV1–OV4, `"overlays"` só
+  quando há algum): o `RundownOverlayCues` liga os overlays do item quando ele vai ao ar e, quando
+  sai, desliga os que ele ligou e ainda estão no canal, menos os que o item seguinte também quer
+  (não pisca). Canais que o item não usa ficam como o operador deixou; overlay trocado à mão não
+  é desligado. Input apagado sai dos overlays dos itens.
+
+Overlays e tempo no ar só seguem o ar de verdade: as marcas que mudam por edição ou por abrir um
+preset (`RundownController::commit`) só são anotadas (`adopt`), sem ligar overlay nem contar.
+
+Arrastar: soltar um item no meio de outro do mesmo bloco troca os dois de lado (antes isso não
+fazia nada); o bloco inteiro se arrasta pela alça do cabeçalho (`RundownEditor::moveBlock`), só
+para entre blocos e itens soltos (destino no meio de outro bloco vai para antes dele). Testes:
+`tst_rundownitemsettings`.
 
 Item com pedido de plugin (`RundownCue`: ação, parâmetros, chave e rótulo; ex.: hino 15 da
 fila do Hinário): as ofertas vêm da interface `RundownCues` (no app, `PluginRundownCues`, pela

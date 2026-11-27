@@ -39,8 +39,13 @@ void RundownSchedule::check()
     m_lastMs = now;
     if (elapsed == 0 || elapsed > MaxCatchUpMs)
         return;
+    // Fim de bloco antes do início de outro: na mesma hora, o bloco marcado é quem fica no ar.
+    for (const RundownBlockId block : RundownTimeline::dueBlockEnds(m_rundown, from, now))
+        emit endDue(block);
     for (const RundownBlockId block : RundownTimeline::dueBlocks(m_rundown, from, now))
         emit due(block);
+    for (const RundownItemId item : RundownTimeline::dueItems(m_rundown, from, now))
+        emit itemDue(item);
 }
 
 } // namespace fourclip

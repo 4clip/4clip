@@ -51,6 +51,6 @@ Row {
         pixelSize: 11
         maximumLength: 5
         accessibleName: qsTr("Hora marcada do bloco %1").arg(root.blockName)
-        onCommitted: value => App.rundown.setBlockFixedTime(root.blockId, value)
+        onCommitted: value => App.rundown.details.setBlockStartTime(root.blockId, value)
     }
 }
