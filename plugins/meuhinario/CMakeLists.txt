@@ -25,6 +25,9 @@ qt_add_qml_module(meuhinario_plugin
         qml/LoginCard.qml
         qml/MeuHinarioSettings.qml
         qml/SettingChoice.qml
+        qml/StanzaStepper.qml
+        qml/HymnalQueue.qml
+        qml/HymnalLiveBar.qml
     SOURCES
         app/AccountService.cpp
         app/AccountService.h

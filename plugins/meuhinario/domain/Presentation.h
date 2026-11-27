@@ -56,6 +56,10 @@ public:
     // Anda `delta` telas (±1) na granularidade de `linesPerSlide`. Para nas pontas: fora da
     // lista devolve false e não muda nada. A última tela é a `end` (vazia).
     bool step(int delta, int linesPerSlide);
+    // Uma seta (±1) faria algo, para habilitar ‹ e › como nos Slides: com a letra oculta, a
+    // primeira seta só a mostra (PresentationHub); visível, anda se não está na ponta. Sem hino,
+    // nunca.
+    bool canStep(int delta, int linesPerSlide) const;
     void jumpTo(int verse, int offset);
     void first() { jumpTo(0, 0); }
 

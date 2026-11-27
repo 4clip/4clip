@@ -5,7 +5,8 @@ import QtQuick.Layouts
 import FourclipUi
 
 // Painel de propriedades de um input Hinário (ao vivo): configuração de apresentação, hino
-// atual, apresentar/parar, troca de hino pela fila e as telas do hino (clique pula).
+// atual, apresentar/parar, troca de hino pela fila e as telas do hino: ‹ › andam uma tela, como
+// nos Slides (StanzaStepper), e o clique numa tela pula para ela.
 ColumnLayout {
     id: root
 
@@ -117,6 +118,12 @@ ColumnLayout {
         Layout.fillWidth: true
         visible: !!root.hymn.id
         title: qsTr("Telas · clique para pular (%n linha(s) por tela)", "", root.view.linesPerSlide || 0)
+
+        StanzaStepper {
+            Layout.fillWidth: true
+            inputId: root.inputId
+            view: root.view
+        }
 
         Repeater {
             model: root.view.slides || []

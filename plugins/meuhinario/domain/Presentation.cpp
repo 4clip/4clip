@@ -111,6 +111,16 @@ bool Presentation::step(int delta, int linesPerSlide)
     return true;
 }
 
+bool Presentation::canStep(int delta, int linesPerSlide) const
+{
+    if (m_hymn.id <= 0)
+        return false;
+    if (!m_visible)
+        return true;
+    const int target = slideIndex(linesPerSlide) + delta;
+    return target >= 0 && target < slideCount(linesPerSlide);
+}
+
 void Presentation::jumpTo(int verse, int offset)
 {
     m_verse = std::max(0, verse);

@@ -32,6 +32,8 @@ class PresentationHub : public QObject
     // Fila e hino da apresentação principal (janela Hinário).
     Q_PROPERTY(QVariantList queue READ queue NOTIFY changed)
     Q_PROPERTY(QVariantMap current READ current NOTIFY changed)
+    // O input das setas da janela Hinário (o primeiro da apresentação principal); -1 sem nenhum.
+    Q_PROPERTY(int mainInputId READ mainInput NOTIFY changed)
     Q_PROPERTY(bool windowOpen READ windowOpen WRITE setWindowOpen NOTIFY windowOpenChanged)
 
 public:
@@ -74,8 +76,9 @@ public:
     bool removeFromQueueIn(const QString &presentation, int index);
     bool moveInQueueIn(const QString &presentation, int from, int to);
 
-    // Para a aba do input: {settingId, presentation, hymn: {id, number, name}, visible, index,
-    // count, slides: [{label, preview, verse, offset, chorus, current}]}
+    // Para a aba do input e a janela: {settingId, presentation, hymn: {id, number, name}, visible,
+    // index, count, canPrevious, canNext (as setas ‹ › fariam algo: Presentation::canStep),
+    // slides: [{label, preview, verse, offset, chorus, current}]}
     Q_INVOKABLE QVariantMap inputView(int inputId) const;
     Q_INVOKABLE void setInputSetting(int inputId, int settingId);
     Q_INVOKABLE void jump(int inputId, int verse, int offset);

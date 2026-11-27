@@ -125,6 +125,28 @@ private slots:
             QCOMPARE(ref.state.value(QStringLiteral("show")).toMap().value(QStringLiteral("hymnId")).toInt(), 15);
     }
 
+    // As setas da janela Hinário e da aba andam pela apresentação principal como nos Slides:
+    // input das setas = o primeiro dela, ‹ desabilitada no começo, › desabilitada na tela final.
+    void windowArrowsWalkTheMainPresentation()
+    {
+        QCOMPARE(m_hub->property("mainInputId").toInt(), NoInput);
+        m_host->addInput(1, stateWith(2)); // 2 linhas por tela: 6 telas com a final
+        m_host->addInput(2, stateWith(1));
+        m_hub->syncInputs();
+        QCOMPARE(m_hub->property("mainInputId").toInt(), 1);
+        QVERIFY(!m_hub->inputView(1).value(QStringLiteral("canNext")).toBool()); // sem hino
+        m_hub->presentHymn(15);
+        QVariantMap view = m_hub->inputView(1);
+        QVERIFY(!view.value(QStringLiteral("canPrevious")).toBool());
+        QVERIFY(view.value(QStringLiteral("canNext")).toBool());
+        while (m_hub->runAction(Actions::Next, 1)) {
+        }
+        view = m_hub->inputView(1);
+        QCOMPARE(view.value(QStringLiteral("index")).toInt(), 5);
+        QVERIFY(view.value(QStringLiteral("canPrevious")).toBool());
+        QVERIFY(!view.value(QStringLiteral("canNext")).toBool());
+    }
+
     void stopHidesAndArrowShowsAgain()
     {
         m_host->addInput(1, stateWith(1));

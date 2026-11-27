@@ -93,6 +93,22 @@ private slots:
         QCOMPARE(presentation.currentSlide(Screen).text, QStringLiteral("R5"));
     }
 
+    // As setas ‹ › habilitadas: nas pontas não, sem hino não, com a letra oculta sempre (mostra).
+    void canStepFollowsTheEnds()
+    {
+        Presentation presentation;
+        QVERIFY(!presentation.canStep(+1, Camera)); // sem hino
+        presentation.startHymn(sampleHymn());
+        QVERIFY(!presentation.canStep(-1, Camera));
+        QVERIFY(presentation.canStep(+1, Camera));
+        while (presentation.step(+1, Camera)) {
+        }
+        QVERIFY(presentation.canStep(-1, Camera));
+        QVERIFY(!presentation.canStep(+1, Camera)); // tela final
+        presentation.setVisible(false);
+        QVERIFY(presentation.canStep(+1, Camera)); // a seta mostra a letra de novo
+    }
+
     void twoLineCountsStayOnTheSameVerse()
     {
         Presentation presentation;

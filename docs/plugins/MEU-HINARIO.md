@@ -93,7 +93,8 @@ Um preset tem, por padrão, **uma** apresentação; criar outra é exceção (do
   → / ← de fábrica já chamam próxima/anterior quando o input no ar é Hinário.
   "Apresentar" **não corta**: só muda o conteúdo do input; quem põe no ar é o switcher.
 - **Aba "Hinário" no painel de propriedades:** configuração de apresentação do input,
-  apresentação ligada, hino atual com a lista de telas (clicar pula) e o botão "Abrir Hinário".
+  apresentação ligada, hino atual com ‹ Anterior / Próxima › e a posição ("Tela 2 de 6 · 1ª
+  estrofe"), a lista de telas (clicar pula) e o botão "Abrir Hinário".
 - **Janela "Hinário"** (trabalho fora do ar, janela solta ao lado do switcher): hinários,
   busca, favoritos e fila do evento. Detalhes em "Janela Hinário" abaixo.
 - **Evento `hymn.changed`** (webhooks e API, ver [WEBHOOKS.md](../WEBHOOKS.md)): sai uma vez
@@ -176,7 +177,10 @@ janelas de ferramenta do vMix; com ela aberta o switcher inteiro continua respon
   perde o "lembrar no outro monitor" até o host dizer ao plugin quais telas são saídas
   (decisão conservadora da revisão do lote).
 - **O que tem:** hinários e favoritos, busca por número ou título, as estrofes do hino
-  escolhido, "Apresentar agora", "Pôr na fila" e a fila do evento (ordenar, tirar).
+  escolhido, "Apresentar agora", "Pôr na fila" e a fila do evento (ordenar, tirar, em
+  `HymnalQueue.qml`). No pé, a faixa **No ar** (`HymnalLiveBar.qml`): o hino da apresentação
+  principal com ‹ Anterior / Próxima ›, apresentar/parar e as telas numa fila horizontal (a atual
+  marcada; clicar pula), para andar estrofe por estrofe como num input Slides sem sair da janela.
 - **Uso típico:** antes do evento, abrir e montar a fila; durante, usar cartão e setas e
   voltar à janela só para buscar um hino fora do previsto.
 
@@ -403,6 +407,33 @@ O que existe e o que mudou em relação ao desenho acima:
   tem as setas sob o quadro (`HymnalDraftControls.qml` por `InputType::draftControlsQml`,
   `app/HymnDraftStanzas`); grava só `state.firstVerse` e o input abre ali
   (`Presentation::startHymnAt`). Ver "Estrofes no Adicionar input" acima; teste `tst_mh_draft`.
+- **Estrofes como slides (27/11/2026):** ‹ › andam uma tela (as `lines_per_slide` da
+  configuração; estrofe que cabe numa tela = uma estrofe por seta) em todos os lugares: cartão
+  (ao passar o mouse), ← → do teclado, atalhos e gatilhos (`meuhinario.next`/`previous`), API
+  (`NextItem`/`PreviousItem`), aba do input e faixa No ar da janela (`StanzaStepper.qml`). A
+  regra de habilitar as setas é do domínio (`Presentation::canStep`: nas pontas não; com a letra
+  oculta, a seta mostra) e chega ao QML por `inputView` (`canPrevious`/`canNext`); o input das
+  setas da janela é `PresentationHub::mainInputId`. Na Programação o item do hino abre o hino ao
+  ir ao ar; as estrofes andam pelas setas do input, não pelo "Próximo" da Programação (que é o
+  próximo item do roteiro). Testes: `tst_mh_presentation` (`canStepFollowsTheEnds`),
+  `tst_mh_hub` (`windowArrowsWalkTheMainPresentation`).
+- **Tamanho da letra (27/11/2026):** o `font_size` da conta não é pixel. É a escala do editor do
+  Meu Hinário: 450 (o padrão, "100%") vale 64 px num quadro de 1920; a saída dele
+  (`Presenter.vue`) divide por 450/64 e limita a 24–120 px. O 4clip mandava o número cru
+  (563 na "Letra pequena"), que o `panel.html` cortava no teto de 120 px: toda configuração saía
+  no tamanho máximo. Agora `ApiJson::settingFromJson` converte para pixels (563 → 80 px, 800 →
+  114 px) e o cache grava de volta na escala da conta. Teste `fontSizeIsConvertedToPixels`
+  (`tst_mh_apijson`).
+- **Nitidez (27/11/2026):** quadro PNG e `panel.html` saem na resolução do projeto
+  (`PluginHost::frameSize`), não em 1920×1080 fixo; antes um projeto 4K ampliava a letra
+  (borrada) e um de outra proporção a deformava (o quadro PNG é esticado no motor). Mudou a
+  resolução, o plugin redesenha (`frameSizeChanged` → `redrawAll`) e a página é pedida de novo
+  no tamanho novo (`SlideOutput`). Testes no `tst_mh_panel`. A imagem de fundo é a da conta, sem
+  reamostragem extra: uma imagem pequena (ex.: 800×1067) continua ampliada para cobrir o quadro.
+- **Fundo preto (27/11/2026):** para letra sobre fundo preto por cima da câmera, a aba Imagem do
+  input tem o **luma key** (tira o que é escuro), além do chroma key verde, que não serve para
+  preto (ver "Luma key (fundo preto)" em [ARCHITECTURE.md](../ARCHITECTURE.md)). A configuração
+  "letras sobre câmera" do Meu Hinário continua sendo a saída transparente sem recorte.
 - **Parado:** só o fundo da configuração (cor e imagem); letra e referência somem e o lower
   third fica transparente. Travado nos testes `tst_pc_panelmessage` e `tst_mh_hub`.
 - **Sincronização:** pacote condicional (`If-None-Match`/`304`, ver "O que o plugin registra"),
