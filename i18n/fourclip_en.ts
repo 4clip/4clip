@@ -4187,6 +4187,43 @@
     </message>
 </context>
 <context>
+    <name>FileDropArea</name>
+    <message>
+        <location filename="../qml/FileDropArea.qml" line="58"/>
+        <source>Nenhum destes arquivos vira input</source>
+        <translation>None of these files can become an input</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/FileDropArea.qml" line="59"/>
+        <source>Soltar %n arquivo(s)</source>
+        <translation>
+            <numerusform>Drop %n file</numerusform>
+            <numerusform>Drop %n files</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../qml/FileDropArea.qml" line="60"/>
+        <source>Soltar %1 · %2</source>
+        <translation>Drop %1 · %2</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/FileDropArea.qml" line="60"/>
+        <source>%n arquivo(s)</source>
+        <translation>
+            <numerusform>%n file</numerusform>
+            <numerusform>%n files</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/FileDropArea.qml" line="61"/>
+        <source>%n fica(m) de fora</source>
+        <translation>
+            <numerusform>%n left out</numerusform>
+            <numerusform>%n left out</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>FooterBar</name>
     <message>
         <location filename="../qml/FooterBar.qml" line="34"/>
@@ -5252,28 +5289,28 @@
 <context>
     <name>InputGrid</name>
     <message>
-        <location filename="../qml/InputGrid.qml" line="26"/>
+        <location filename="../qml/InputGrid.qml" line="29"/>
         <source>Todos</source>
         <translation>All</translation>
     </message>
     <message>
-        <location filename="../qml/InputGrid.qml" line="120"/>
-        <location filename="../qml/InputGrid.qml" line="134"/>
+        <location filename="../qml/InputGrid.qml" line="135"/>
+        <location filename="../qml/InputGrid.qml" line="149"/>
         <source>Adicionar input</source>
         <translation>Add input</translation>
     </message>
     <message>
-        <location filename="../qml/InputGrid.qml" line="142"/>
+        <location filename="../qml/InputGrid.qml" line="157"/>
         <source>na aba %1</source>
         <translation>in the %1 tab</translation>
     </message>
     <message>
-        <location filename="../qml/InputGrid.qml" line="224"/>
+        <location filename="../qml/InputGrid.qml" line="263"/>
         <source>%1 inputs</source>
         <translation>%1 inputs</translation>
     </message>
     <message>
-        <location filename="../qml/InputGrid.qml" line="249"/>
+        <location filename="../qml/InputGrid.qml" line="288"/>
         <source>Nenhum input encontrado para “%1”.</source>
         <translation>No inputs found for “%1”.</translation>
     </message>
@@ -18023,6 +18060,19 @@
         <location filename="../src/plugins/ui/ExternalPluginsController.cpp" line="223"/>
         <source>Plugin sem assinatura da loja. Ative a opção de desenvolvedor para usar.</source>
         <translation>Plugin not signed by the store. Enable the developer option to use it.</translation>
+    </message>
+</context>
+<context>
+    <name>fourclip::FileDropController</name>
+    <message>
+        <location filename="../src/controllers/FileDropController.cpp" line="87"/>
+        <source>Ficaram de fora (tipo que o 4clip não abre): %1</source>
+        <translation>Left out (type 4clip can't open): %1</translation>
+    </message>
+    <message>
+        <location filename="../src/controllers/FileDropController.cpp" line="89"/>
+        <source>Não abriram: %1</source>
+        <translation>Couldn't open: %1</translation>
     </message>
 </context>
 <context>

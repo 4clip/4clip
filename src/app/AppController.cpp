@@ -25,6 +25,7 @@
 #include "InputModel.h"
 #include "InputSecrets.h"
 #include "InputSignalWatch.h"
+#include "FileDropController.h"
 #include "InputsController.h"
 #include "LanguageController.h"
 #include "Logging.h"
@@ -128,6 +129,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     , m_browserInteraction(new BrowserInteractionController(engine, m_inputs, m_draftPreview, this))
     , m_stats(new PerformanceStats(engine, this))
     , m_inputLibrary(new InputsController(engine, m_inputs, m_switcher, m_overlays, this))
+    , m_fileDrop(new FileDropController(m_inputLibrary, this))
     , m_triggers(new TriggerController(m_inputs, m_switcher, m_overlays, m_output, this))
     , m_groupLibrary(new GroupsController(m_groups, m_inputs, this))
     , m_health(new OutputHealth(engine, m_output, this))
@@ -202,6 +204,7 @@ AppController::AppController(Engine *engine, QObject *parent)
     connect(m_replay, &ReplayController::failed, this, &AppController::showError);
     connect(m_replay, &ReplayController::saved, this, &AppController::showNotice);
     connect(m_cloudUpload, &CloudUploadController::notice, this, &AppController::showNotice);
+    connect(m_fileDrop, &FileDropController::notice, this, &AppController::showNotice);
     // Stinger que não pôde rodar (arquivo sumido, ou a libobs não abriu): virou Fade.
     connect(m_transitions, &TransitionsController::warning, this, &AppController::showNotice);
     connect(engine, &Engine::transitionFallback, this, &AppController::showNotice);

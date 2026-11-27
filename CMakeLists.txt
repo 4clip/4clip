@@ -344,6 +344,7 @@ qt_add_qml_module(fourclipui
         qml/TabMembers.qml
         qml/TabsList.qml
         qml/TabsPage.qml
+        qml/FileDropArea.qml
         qml/InputGrid.qml
         qml/InputMissingFiles.qml
         qml/MonitorsArea.qml
@@ -620,6 +621,8 @@ qt_add_qml_module(fourclipui
         src/presets/PresetFiles.h
         src/presets/PresetHistory.cpp
         src/presets/PresetHistory.h
+        src/core/DroppedFiles.cpp
+        src/core/DroppedFiles.h
         src/core/InputCatalog.cpp
         src/core/InputCatalog.h
         src/core/InputDraft.cpp
@@ -835,6 +838,8 @@ qt_add_qml_module(fourclipui
         src/controllers/CurrentTabController.cpp
         src/controllers/CurrentTabController.h
         src/controllers/GroupsController.cpp
+        src/controllers/FileDropController.cpp
+        src/controllers/FileDropController.h
         src/controllers/InputSelection.cpp
         src/controllers/InputSelection.h
         src/controllers/MediaController.cpp

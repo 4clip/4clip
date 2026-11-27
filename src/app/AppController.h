@@ -39,6 +39,7 @@ class InputModel;
 class InputSecrets;
 class InputSignalWatch;
 class InputsController;
+class FileDropController;
 class LanguageController;
 class OutputController;
 class MediaController;
@@ -103,6 +104,7 @@ class WorkspaceController;
 // Não guarda regra de negócio: cria os modelos e controladores, liga cada um ao
 // motor e abre projetos. Cada área da interface fala com o seu controlador:
 //   App.inputLibrary  adicionar, editar, duplicar e remover inputs
+//   App.fileDrop  arquivos arrastados do Finder/Explorer para a grade viram inputs
 //   App.draftPreview  prévia ao vivo do diálogo "Adicionar input" (VideoTarget.Draft)
 //   App.ndiSources  fontes NDI na rede (aba NDI do "Adicionar input")
 //   App.browser   input Navegador: recarregar a página
@@ -158,6 +160,7 @@ class AppController : public QObject
     Q_MOC_INCLUDE("InputFilterModel.h")
     Q_MOC_INCLUDE("InputModel.h")
     Q_MOC_INCLUDE("InputsController.h")
+Q_MOC_INCLUDE("FileDropController.h")
     Q_MOC_INCLUDE("LanguageController.h")
     Q_MOC_INCLUDE("OnboardingController.h")
     Q_MOC_INCLUDE("OutputController.h")
@@ -211,6 +214,7 @@ class AppController : public QObject
     Q_PROPERTY(fourclip::AudioModel *audio READ audio CONSTANT)
 
     Q_PROPERTY(fourclip::InputsController *inputLibrary READ inputLibrary CONSTANT)
+    Q_PROPERTY(fourclip::FileDropController *fileDrop READ fileDrop CONSTANT)
     Q_PROPERTY(fourclip::GroupsController *groupLibrary READ groupLibrary CONSTANT)
     Q_PROPERTY(fourclip::SwitcherController *switcher READ switcher CONSTANT)
     Q_PROPERTY(fourclip::TransitionsController *transitions READ transitions CONSTANT)
@@ -311,6 +315,7 @@ public:
     AudioModel *audio() const { return m_audio; }
 
     InputsController *inputLibrary() const { return m_inputLibrary; }
+    FileDropController *fileDrop() const { return m_fileDrop; }
     GroupsController *groupLibrary() const { return m_groupLibrary; }
     LanguageController *language() const { return m_language; }
     AppPreferencesController *preferences() const { return m_preferences; }
@@ -447,6 +452,7 @@ private:
     PerformanceTestController *m_performanceTest = nullptr;
     ComputerImpact *m_computerImpact = nullptr;
     InputsController *m_inputLibrary = nullptr;
+    FileDropController *m_fileDrop = nullptr;
     std::unique_ptr<InputSecrets> m_inputSecrets;
     InputSignalWatch *m_inputSignals = nullptr;
     NdiDiscoveryController *m_ndiSources = nullptr;

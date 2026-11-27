@@ -10,6 +10,9 @@ import QtQuick.Controls.Basic
 // se ele faz parte dela — para outra posição da grade (uma linha mostra onde cai) ou para uma
 // aba da barra de abas (GroupTabs). Numa aba filtrada, a posição vale entre os cartões visíveis;
 // a conta na grade completa é do InputSelection/GridReorder.
+//
+// Arquivos arrastados do Finder/Explorer (FileDropArea) viram inputs na aba aberta, na posição
+// em que caíram; o tipo de cada um e o que fica de fora são do App.fileDrop.
 Flickable {
     id: scroller
 
@@ -44,9 +47,21 @@ Flickable {
     }
 
     function reorderDragged() {
-        const steps = selection.reorderSteps(draggedIds, dropIndex)
+        moveTo(draggedIds, dropIndex)
+    }
+
+    function moveTo(ids: list<int>, index: int) {
+        const steps = selection.reorderSteps(ids, index)
         for (const step of steps)
             App.inputLibrary.reorder(step.inputId, step.position)
+    }
+
+    // Soltar no fim da grade (ou fora dos cartões) deixa os inputs novos onde o C++ os pôs: no fim.
+    function addDroppedFiles(urls: list<url>, index: int) {
+        const cardsBefore = cards.count
+        const ids = App.fileDrop.addFiles(urls, App.currentUserGroup)
+        if (ids.length > 0 && index >= 0 && index < cardsBefore)
+            moveTo(ids, index)
     }
 
     // Antes de qual cartão visível o ponto (x, y) da grade cai; depois do último = cards.count.
@@ -167,6 +182,29 @@ Flickable {
 
     DropIndicator {
         index: scroller.dropIndex
+        active: scroller.draggedIds.length > 0
+        cardHeight: addCard.height
+    }
+
+    // Arquivos de fora: a área cobre a grade e o espaço vazio abaixo dela.
+    FileDropArea {
+        id: fileDrop
+        width: scroller.width
+        height: Math.max(grid.height, scroller.height)
+        viewY: scroller.contentY
+        viewHeight: scroller.height
+        property int index: -1
+        onMoved: (x, y) => index = scroller.dropIndexAt(x, y)
+        onExited: index = -1
+        onFilesDropped: (urls, x, y) => {
+            scroller.addDroppedFiles(urls, scroller.dropIndexAt(x, y))
+            index = -1
+        }
+    }
+
+    DropIndicator {
+        index: fileDrop.index
+        active: fileDrop.active && fileDrop.acceptedCount > 0
         cardHeight: addCard.height
     }
 
@@ -181,11 +219,12 @@ Flickable {
         id: indicator
 
         property int index: -1
+        property bool active: false
         property real cardHeight: 0
         readonly property Item before: index >= 0 && index < cards.count ? cards.itemAt(index) : null
         readonly property Item after: index > 0 && index <= cards.count ? cards.itemAt(index - 1) : null
 
-        visible: scroller.draggedIds.length > 0 && (before !== null || after !== null)
+        visible: active && (before !== null || after !== null)
         width: 3
         height: cardHeight
         radius: 1.5

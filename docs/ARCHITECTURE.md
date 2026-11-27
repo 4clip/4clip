@@ -8,6 +8,8 @@ QML (qml/)                         apresentação, fiel a design/mockup
 AppController (src/app/)           raiz de composição (singleton `App`): cria, liga, abre projetos
    ├─ InputsController             adicionar, editar, duplicar, remover inputs (rascunho → InputDraft);
    │    (InputSecrets)             senha do SRT no Keychain, "Reconectar" de um Stream
+   ├─ FileDropController           arquivos arrastados do Finder/Explorer → um input por arquivo
+   │    (DroppedFiles)             (tipo pela extensão; usa newDraft/add do InputsController)
    ├─ InputSignalWatch             sinal dos inputs Stream e NDI (motor → papel `signalState`); caiu/voltou/falhou
    ├─ NdiDiscoveryController       fontes NDI na rede para a aba NDI do "Adicionar input": procura
    │    (NdiSourceModel)           só com a tela aberta e com o runtime pronto; lista por diferença
@@ -111,7 +113,8 @@ ThumbnailView (src/display/)       quadro pequeno desenhado pelo próprio QML, ~
                                    multiview, reserva sem janela nativa); recebe App.thumbnails
 
 core/ (src/core/)                  domínio puro usado por todos: Project, Input, InputKind, Group,
-                                   InputCatalog (tipos disponíveis), InputDraft (formulário ↔ Input)
+                                   InputCatalog (tipos disponíveis), InputDraft (formulário ↔ Input),
+                                   DroppedFiles (arquivos soltos → tipo de input)
 ```
 
 Regras principais:
@@ -486,6 +489,30 @@ altura para ela aberta sem tirar o mínimo da grade, ela fica compacta sozinha (
 controles e o que está no ar). O botão Playlist do rodapé só mostra ou esconde a faixa (nunca
 põe nada no ar); tocando, mostra o item no ar e o tempo, com Parar/Retomar colado. Protótipo da
 faixa: artefato "4clip — Playlist nova".
+
+## Arrastar arquivos para a grade
+
+Como no vMix, soltar um ou vários arquivos do Finder (ou do Explorer) sobre a grade de inputs
+cria um input por arquivo. A regra é do `DroppedFiles` (domínio) e do `FileDropController`
+(`App.fileDrop`); o QML (`FileDropArea`, dentro do `InputGrid`) só passa as URLs e o ponto.
+
+- Tipo pela extensão, as mesmas do "Adicionar input" (`MediaItem`): imagem → Imagem; vídeo ou
+  áudio → Vídeo e áudio; PDF → Slides. Lista, Título, Câmera etc. não vêm de um arquivo solto.
+- Cada input nasce do `InputsController::newDraft` do tipo (padrões de áudio de inputs novos,
+  repetir desligado), com o caminho em `settings.file`, o nome do arquivo sem extensão como nome
+  e o nome completo no detalhe ("Vídeo · Abertura.mp4"), e passa pelo mesmo `add` (validação).
+- Ordem do arraste; entram na aba do operador aberta (`App.currentUserGroup`; numa aba
+  inteligente ou em Todos, sem aba). Soltar entre cartões põe o grupo ali, pelos mesmos passos
+  do `InputSelection::reorderSteps` do arraste de cartões; soltar depois do último, no fim.
+- Pasta: entram os arquivos aceitos de dentro dela (só o primeiro nível), em ordem de nome com
+  números ("2.jpg" antes de "10.jpg"); os outros arquivos, subpastas e ocultos ficam de fora sem
+  aviso. Pasta sem nenhum arquivo aceito fica de fora pelo nome.
+- O que ficou de fora (tipo que o 4clip não abre, link de site, PDF que não abriu) sai na faixa de
+  aviso (`FileDropController::notice` → `App.notice`), pelo nome.
+- Durante o arraste, a grade ganha borda de destaque, a linha de onde caem e "Soltar 3 arquivos"
+  (com "1 fica de fora" quando for o caso), pela contagem do `FileDropController::preview`.
+- Só a grade aceita arquivos: soltar nos monitores, na Programação ou na Playlist não faz nada
+  (ali o soltar teria outro sentido, como trocar a fonte de um input).
 
 ## Abas inteligentes
 
