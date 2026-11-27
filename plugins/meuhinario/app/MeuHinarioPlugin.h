@@ -78,6 +78,7 @@ public:
     void activate(plugin::PluginHost &host) override;
     void deactivate() override;
     void inputsChanged() override;
+    void frameSizeChanged() override;
     bool runAction(const QString &actionId, InputId input) override;
     bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params) override;
     // Actions::Search (HymnTitleSearch): {"results": [{hymnal, number, title}]};

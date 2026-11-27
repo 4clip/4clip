@@ -22,6 +22,9 @@ public:
 
     // Os inputs do plugin mudaram (adicionado, removido, renomeado, preset aberto).
     virtual void inputsChanged() {}
+    // A resolução do projeto (PluginHost::frameSize) mudou: redesenhe quadros e páginas nela.
+    // Acrescentado sem mudar ApiVersion: o padrão não faz nada.
+    virtual void frameSizeChanged() {}
     // Ação registrada com registerAction. `input` = NoInput: o input do plugin no ar.
     // false: nada a fazer (input de outro tipo, fim da lista...).
     virtual bool runAction(const QString &actionId, InputId input) = 0;

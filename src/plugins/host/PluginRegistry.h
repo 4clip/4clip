@@ -98,6 +98,9 @@ public:
     Q_INVOKABLE bool run(const QString &actionId, int inputId);
 
     void retranslate();
+    // Resolução do projeto (PluginHost::frameSize). Mudou: os plugins ativos são avisados
+    // (FourclipPlugin::frameSizeChanged).
+    void setFrameSize(QSize size);
     // Eventos dos plugins ativos. Nome repetido entre plugins: vale o do primeiro da lista.
     QList<DeclaredEvent> events() const;
 
@@ -164,6 +167,7 @@ private:
     std::vector<Entry> m_entries;
     PluginDraftRequests m_drafts;
     bool m_notifyPending = false;
+    QSize m_frameSize{1920, 1080};
 };
 
 } // namespace fourclip

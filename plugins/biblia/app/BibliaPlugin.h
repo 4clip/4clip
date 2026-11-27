@@ -38,6 +38,7 @@ public:
     void activate(plugin::PluginHost &host) override;
     void deactivate() override;
     void inputsChanged() override;
+    void frameSizeChanged() override;
     bool runAction(const QString &actionId, InputId input) override;
     // Parâmetros a mais numa ação que não os usa são ignorados (biblia.next&value=1 avança).
     bool runActionWith(const QString &actionId, InputId input, const QVariantMap &params) override;

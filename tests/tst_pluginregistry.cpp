@@ -70,6 +70,7 @@ public:
     }
 
     void inputsChanged() override { ++inputsChangedCalls; }
+    void frameSizeChanged() override { sizesSeen.append(m_host->frameSize()); }
 
     bool runAction(const QString &actionId, InputId input) override
     {
@@ -109,6 +110,7 @@ public:
     int deactivations = 0;
     int *deactivationsAfterRemoval = nullptr; // conta mesmo depois de o registro destruir o plugin
     int inputsChangedCalls = 0;
+    QList<QSize> sizesSeen; // PluginHost::frameSize lido em cada frameSizeChanged
     QList<QPair<QString, InputId>> ran;
     QList<QVariantMap> ranWith;
     QList<InputId> queriedInputs;
@@ -388,6 +390,19 @@ private slots:
         inputs->append(pluginInput(3));
         inputs->append(pluginInput(4)); // agrupado: um aviso só
         QTRY_COMPARE(plugin->inputsChangedCalls, before + 1);
+    }
+
+    // A resolução do projeto chega ao plugin (frameSize) e só avisa quando muda de fato.
+    void pluginDrawsAtTheProjectResolution()
+    {
+        registry->activate(PluginId);
+        QCOMPARE(plugin->m_host->frameSize(), QSize(1920, 1080));
+        registry->setFrameSize({1280, 720});
+        registry->setFrameSize({1280, 720});
+        QCOMPARE(plugin->sizesSeen, QList<QSize>{QSize(1280, 720)});
+        QCOMPARE(plugin->m_host->frameSize(), QSize(1280, 720));
+        registry->setFrameSize({}); // vazio não vale
+        QCOMPARE(plugin->m_host->frameSize(), QSize(1280, 720));
     }
 
     void stepRunsTheTypeActionOnTheInputOnAir()

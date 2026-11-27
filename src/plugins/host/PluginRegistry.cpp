@@ -31,6 +31,7 @@ PluginRegistry::PluginRegistry(QSettings *settings, PluginContext::Services serv
         return publishFromPlugin(pluginId, event, data);
     };
     m_services.stateChanged = [this] { emit apiStatesChanged(); };
+    m_services.frameSize = [this] { return m_frameSize; };
     m_services.draftFrame = [this](const QString &pluginId, int draft, const QString &imageFile) {
         m_drafts.deliver(pluginId, draft, imageFile);
     };
@@ -367,6 +368,17 @@ void PluginRegistry::saveActive(const Entry &entry)
 bool PluginRegistry::wasActive(const Entry &entry) const
 {
     return m_settings->value(activeKey(entry.manifest.id), entry.firstRun == FirstRun::Active).toBool();
+}
+
+void PluginRegistry::setFrameSize(QSize size)
+{
+    if (size == m_frameSize || size.isEmpty())
+        return;
+    m_frameSize = size;
+    for (Entry &entry : m_entries) {
+        if (entry.active)
+            entry.plugin->frameSizeChanged();
+    }
 }
 
 // Projeto aberto, input adicionado ou removido: os plugins são avisados uma vez só, depois

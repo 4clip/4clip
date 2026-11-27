@@ -133,6 +133,12 @@ void PluginContext::setInputFrame(InputId input, const QString &imageFile)
     m_services.engine->setInputFrame(input, imageFile);
 }
 
+QSize PluginContext::frameSize() const
+{
+    const QSize size = m_services.frameSize ? m_services.frameSize() : QSize();
+    return size.isValid() && !size.isEmpty() ? size : plugin::PluginHost::frameSize();
+}
+
 bool PluginContext::showsWebPages() const
 {
     return m_services.engine->supportsWebPages();

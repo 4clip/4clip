@@ -10,6 +10,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QSignalSpy>
+#include <QImage>
 #include <QTest>
 #include <QWebSocket>
 
@@ -107,6 +108,33 @@ private slots:
         m_host->pages.clear();
         QVERIFY(m_hub->runAction(Actions::Next, 1));
         QVERIFY(m_host->pages.isEmpty()); // a mesma página: só a mensagem muda
+    }
+
+    // Quadro e página na resolução do projeto (PluginHost::frameSize), não em 1920×1080 fixo: o
+    // motor ampliaria (borrando) um projeto 4K e deformaria um vertical.
+    void frameAndPageFollowTheProjectResolution()
+    {
+        m_host->webPagesShown = true;
+        m_host->projectFrame = QSize(1080, 1920);
+        present();
+        QCOMPARE(m_host->pages.value(1).size, QSize(1080, 1920));
+        QCOMPARE(QImage(m_host->frames.value(1)).size(), QSize(1080, 1920));
+    }
+
+    // Trocou a resolução: a página é pedida de novo no tamanho novo, uma vez.
+    void newResolutionAsksForThePageAgain()
+    {
+        m_host->webPagesShown = true;
+        present();
+        const QUrl url = m_host->pages.value(1).url;
+        const int requests = m_host->pageRequests;
+        m_host->projectFrame = QSize(3840, 2160);
+        m_hub->redrawAll();
+        QCOMPARE(m_host->pageRequests, requests + 1);
+        QCOMPARE(m_host->pages.value(1).size, QSize(3840, 2160));
+        QCOMPARE(m_host->pages.value(1).url, url); // o mesmo endereço: só o tamanho muda
+        m_hub->redrawAll();
+        QCOMPARE(m_host->pageRequests, requests + 1);
     }
 
     // O host volta ao quadro quando o plugin é desativado: ele precisa existir também com a página.

@@ -87,6 +87,12 @@ void BibliaPlugin::deactivate()
     m_host = nullptr;
 }
 
+void BibliaPlugin::frameSizeChanged()
+{
+    if (m_hub)
+        m_hub->frameSizeChanged();
+}
+
 void BibliaPlugin::inputsChanged()
 {
     if (m_hub)

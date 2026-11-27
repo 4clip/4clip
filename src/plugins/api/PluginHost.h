@@ -36,6 +36,11 @@ public:
     virtual void setInputState(InputId input, const QVariantMap &state) = 0;
     // Quadro desenhado pelo plugin (PNG/arquivo de imagem 16:9) que o input mostra.
     virtual void setInputFrame(InputId input, const QString &imageFile) = 0;
+    // Resolução do vídeo do projeto aberto (1920×1080, 1280×720, 1080×1920…). Desenhe quadros e
+    // páginas nela: o motor encaixa a página inteira no quadro e estica o quadro PNG, então outro
+    // tamanho sai borrado (ampliado) ou deformado (outra proporção). Muda com
+    // FourclipPlugin::frameSizeChanged. Acrescentado sem mudar ApiVersion: o padrão é 1920×1080.
+    virtual QSize frameSize() const { return {1920, 1080}; }
     // O motor desenha páginas web (fonte de navegador). Sem isso, o plugin continua com
     // setInputFrame. Acrescentado sem mudar ApiVersion: o padrão é false.
     virtual bool showsWebPages() const { return false; }

@@ -36,6 +36,8 @@ public:
         std::function<void()> stateChanged;
         // Chaves do state da API que são do próprio 4clip ("program", "inputs"…).
         std::function<bool(const QString &key)> isReservedStateKey;
+        // Resolução do projeto (frameSize); vazia: 1920×1080.
+        std::function<QSize()> frameSize;
         // Quadro da prévia do "Adicionar input" (setDraftFrame): o registro confere o pedido.
         std::function<void(const QString &pluginId, int draft, const QString &imageFile)> draftFrame;
     };
@@ -54,6 +56,7 @@ public:
     QList<plugin::InputRef> inputs() const override;
     void setInputState(InputId input, const QVariantMap &state) override;
     void setInputFrame(InputId input, const QString &imageFile) override;
+    QSize frameSize() const override;
     bool showsWebPages() const override;
     bool setInputWebPage(InputId input, const plugin::WebPage &page) override;
     void setDraftFrame(int draft, const QString &imageFile) override;

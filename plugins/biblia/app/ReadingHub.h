@@ -62,6 +62,8 @@ public:
     void syncInputs();
     // Versões baixadas, removidas ou carregadas: redesenha tudo (sem mudar a leitura).
     void versionsChanged();
+    // A resolução do projeto mudou (PluginHost::frameSize): redesenha tudo nela.
+    void frameSizeChanged() { redrawAll(); }
     bool runAction(const QString &actionId, InputId input);
 
     // C++ (BibleCommands) e invocáveis. false: sem input Bíblia, passagem inválida, posição fora

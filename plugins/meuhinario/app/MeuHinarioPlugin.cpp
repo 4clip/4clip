@@ -126,6 +126,13 @@ void MeuHinarioPlugin::inputsChanged()
         m_hub->syncInputs();
 }
 
+// Quadros e páginas na resolução nova do projeto (SlideOutput lê PluginHost::frameSize).
+void MeuHinarioPlugin::frameSizeChanged()
+{
+    if (m_hub)
+        m_hub->redrawAll();
+}
+
 bool MeuHinarioPlugin::runAction(const QString &actionId, InputId input)
 {
     return m_hub && m_hub->runAction(actionId, input);

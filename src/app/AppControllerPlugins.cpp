@@ -19,6 +19,7 @@
 #include "ShortcutRunner.h"
 #include "SwitcherController.h"
 #include "TriggerController.h"
+#include "VideoSettingsController.h"
 #include "WebhookEvents.h"
 
 #include <QCoreApplication>
@@ -46,6 +47,13 @@ void AppController::createPlugins(Engine *engine)
     services.isReservedEvent = &WebhookEvents::isReserved; // nenhum plugin publica stream.started
     services.isReservedStateKey = &ApiState::isReservedKey; // nem um estado "program"
     m_plugins = new PluginRegistry(m_settings, std::move(services), this);
+    // Os plugins desenham na resolução do projeto (PluginHost::frameSize), sem esticar.
+    const auto applyFrameSize = [this] {
+        const VideoFormat &format = m_videoSettings->format();
+        m_plugins->setFrameSize({format.width, format.height});
+    };
+    applyFrameSize();
+    connect(m_videoSettings, &VideoSettingsController::changed, m_plugins, applyFrameSize);
     m_shortcutRunner->setPluginActions(m_plugins);
     m_triggers->setPluginActions(m_plugins);
     m_shortcuts->setPluginActions(m_plugins);
