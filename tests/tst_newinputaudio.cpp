@@ -7,10 +7,15 @@
 #include "ProjectSerializer.h"
 #include "SwitcherController.h"
 
+#include <QFile>
+#include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QSignalSpy>
+#include <QTemporaryDir>
 #include <QTest>
+
+#include <algorithm>
 
 using namespace fourclip;
 using fourclip::test::FakeEngine;
@@ -27,12 +32,25 @@ private:
     SwitcherController *switcher = nullptr;
     OverlayController *overlays = nullptr;
     InputsController *library = nullptr;
+    QTemporaryDir videos;
 
     void useAudioDefaults() { library->setNewInputAudio([this] { return audio->settings().newInputs; }); }
     void muteNewCameras(bool on) { audio->update({{QStringLiteral("muteNewCameras"), on}}); }
     bool draftMuted(InputKind::Value kind) const
     {
         return library->newDraft(int(kind)).value(QStringLiteral("muted")).toBool();
+    }
+
+    // Rascunho novo de vídeo com um arquivo que existe (o add confere).
+    QVariantMap videoDraft() const
+    {
+        const QString file = videos.filePath(QStringLiteral("abertura.mp4"));
+        QFile touch(file);
+        if (!touch.open(QIODevice::WriteOnly))
+            qWarning() << "não criou" << file;
+        QVariantMap draft = library->newDraft(int(InputKind::Video));
+        draft.insert(QStringLiteral("settings"), QVariantMap{{QStringLiteral("file"), file}});
+        return draft;
     }
 
     // Rascunho novo de câmera, como o diálogo manda depois de escolher o dispositivo.
@@ -210,7 +228,8 @@ private slots:
         QVERIFY(!inputs->find(id)->muted);
     }
 
-    // Música solta nasce "Sempre ligado" e sem repetir; vídeo com imagem segue o vídeo.
+    // Música solta nasce "Sempre ligado" e sem repetir; o vídeo fica com o modo do rascunho; motor
+    // sem "Sempre ligado": todos seguem o vídeo.
     void audioFilesAreBornAlwaysOn()
     {
         Input hymn;
@@ -218,15 +237,99 @@ private slots:
         hymn.settings = {{QStringLiteral("file"), QStringLiteral("/musicas/Hino 42.mp3")}, {QStringLiteral("loop"), true}};
         Input opening = hymn;
         opening.settings.insert(QStringLiteral("file"), QStringLiteral("/videos/abertura.mp4"));
+        opening.settings.insert(QStringLiteral("loop"), true);
         Input withoutEngine = hymn;
+        withoutEngine.audio.mode = InputAudio::Mode::AlwaysOn;
 
-        NewInputAudio::applyToAudioFile(hymn, true);
-        NewInputAudio::applyToAudioFile(opening, true);
-        NewInputAudio::applyToAudioFile(withoutEngine, false);
+        NewInputAudio::applyMediaDefaults(hymn, true);
+        NewInputAudio::applyMediaDefaults(opening, true);
+        NewInputAudio::applyMediaDefaults(withoutEngine, false);
         QCOMPARE(hymn.audio.mode, InputAudio::Mode::AlwaysOn);
         QVERIFY(!hymn.settings.value(QStringLiteral("loop")).toBool());
-        QCOMPARE(opening.audio.mode, InputAudio::Mode::FollowVideo);
+        QCOMPARE(opening.audio.mode, InputAudio::Mode::FollowVideo); // o do rascunho
+        QVERIFY(opening.settings.value(QStringLiteral("loop")).toBool());
         QCOMPARE(withoutEngine.audio.mode, InputAudio::Mode::FollowVideo);
+    }
+
+    // Vídeo e lista tocam pelo ▶ fora do ar, como no vMix; câmera, NDI e o resto seguem o vídeo.
+    void newDraftModeFollowsKind()
+    {
+        const auto modeOf = [this](InputKind::Value kind) {
+            const QVariantMap audioMap = library->newDraft(int(kind)).value(QStringLiteral("audio")).toMap();
+            return audioMap.value(QStringLiteral("audioMode")).toString();
+        };
+        QCOMPARE(modeOf(InputKind::Video), QStringLiteral("alwaysOn"));
+        QCOMPARE(modeOf(InputKind::List), QStringLiteral("alwaysOn"));
+        QCOMPARE(modeOf(InputKind::Camera), QStringLiteral("followVideo"));
+        QCOMPARE(modeOf(InputKind::Network), QStringLiteral("followVideo"));
+        QCOMPARE(modeOf(InputKind::Stream), QStringLiteral("followVideo"));
+        QCOMPARE(modeOf(InputKind::Browser), QStringLiteral("followVideo"));
+    }
+
+    void addedVideoPlaysOffAirInModelAndEngine()
+    {
+        const int id = library->add(videoDraft());
+        QVERIFY(id != NoInput);
+        QCOMPARE(inputs->find(id)->audio.mode, InputAudio::Mode::AlwaysOn);
+        QCOMPARE(engine->lastAddedInput.audio.mode, InputAudio::Mode::AlwaysOn);
+    }
+
+    // A cópia de um vídeo que o operador pôs em "Segue o vídeo" continua assim.
+    void copyKeepsChosenMode()
+    {
+        QVariantMap draft = videoDraft();
+        QVariantMap audioMap = draft.value(QStringLiteral("audio")).toMap();
+        audioMap.insert(QStringLiteral("audioMode"), QStringLiteral("followVideo"));
+        draft.insert(QStringLiteral("audio"), audioMap);
+        const int id = library->add(draft);
+        QVERIFY(inputs->find(id));
+        QCOMPARE(inputs->find(id)->audio.mode, InputAudio::Mode::FollowVideo);
+    }
+
+    void engineWithoutAlwaysOnKeepsFollowVideo()
+    {
+        engine->alwaysOnAudio = false;
+        const int id = library->add(videoDraft());
+        QVERIFY(inputs->find(id));
+        QCOMPARE(inputs->find(id)->audio.mode, InputAudio::Mode::FollowVideo);
+    }
+
+    // Preset de antes do "Sempre ligado" (inputs sem audioMode): vale o padrão do tipo, então o
+    // vídeo do "Evento de domingo" toca pelo ▶. O modo gravado continua valendo.
+    void oldPresetWithoutModeUsesKindDefault()
+    {
+        Project project = makeDemoProject();
+        QJsonObject root = QJsonDocument::fromJson(ProjectSerializer::toJson(project)).object();
+        QJsonArray stripped;
+        for (const QJsonValue &value : root.value(QStringLiteral("inputs")).toArray()) {
+            QJsonObject json = value.toObject();
+            QJsonObject audioJson = json.value(QStringLiteral("audio")).toObject();
+            audioJson.remove(QStringLiteral("audioMode"));
+            if (json.value(QStringLiteral("id")).toInt() == 7) // a lista foi gravada seguindo o vídeo
+                audioJson.insert(QStringLiteral("audioMode"), QStringLiteral("followVideo"));
+            json.insert(QStringLiteral("audio"), audioJson);
+            stripped.append(json);
+        }
+        root.insert(QStringLiteral("inputs"), stripped);
+
+        Project loaded;
+        QString error;
+        QVERIFY(ProjectSerializer::fromJson(QJsonDocument(root).toJson(), &loaded, &error));
+        const auto modeOf = [&loaded](InputId id) {
+            return std::find_if(loaded.inputs.cbegin(), loaded.inputs.cend(), [id](const Input &i) { return i.id == id; })
+                ->audio.mode;
+        };
+        QCOMPARE(modeOf(6), InputAudio::Mode::AlwaysOn);    // vídeo
+        QCOMPARE(modeOf(7), InputAudio::Mode::FollowVideo); // lista com o modo gravado
+        QCOMPARE(modeOf(1), InputAudio::Mode::FollowVideo); // câmera
+        QCOMPARE(modeOf(4), InputAudio::Mode::FollowVideo); // título
+    }
+
+    void demoProjectVideoAndListPlayOffAir()
+    {
+        for (const Input &input : makeDemoProject().inputs)
+            QCOMPARE(input.audio.mode, InputAudio::defaultModeFor(input.kind));
+        QCOMPARE(InputAudio::defaultModeFor(InputKind::List), InputAudio::Mode::AlwaysOn);
     }
 
     void changingDefaultsDoesNotTouchExistingInputs()

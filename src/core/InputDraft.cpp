@@ -165,7 +165,7 @@ Input toInput(const QVariantMap &draft, InputId id)
     input.detail = detailFor(input.kind, sourceLabelOf(input, draft));
     input.image = ImageAdjust::fromMap(draft.value(ImageKey).toMap());
     input.placement = Placement::fromMap(draft.value(PlacementKey).toMap());
-    input.audio = InputAudio::fromMap(draft.value(AudioKey).toMap());
+    input.audio = InputAudio::fromMap(draft.value(AudioKey).toMap(), InputAudio::defaultModeFor(input.kind));
     input.layers = InputLayer::fromList(draft.value(LayersKey).toList());
     input.triggers = Trigger::fromList(draft.value(TriggersKey).toList());
     input.transition = Transitions::optionalFromMap(draft.value(TransitionKey).toMap());

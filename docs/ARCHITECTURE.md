@@ -748,15 +748,22 @@ referência só muda os medidores do mixer.
   com som desses inputs ficam numa cena privada no canal de saída 48, com os itens em escala 0
   (nada aparece) e a cena só no Master. A libobs mistura uma vez só a fonte que também está no
   program (marca a repetida na árvore de áudio). Enquanto o input é "Sempre ligado", o vídeo tem
-  `restart_on_activate` desligado: ao abrir o preset nada toca sozinho e, ao entrar no ar, segue
-  de onde estava; de volta a "Segue o vídeo", recomeça ao entrar no ar, como no vMix (e, fora do
-  ar, a mídia para: a libobs aplica a desativação depois, já com o recomeço religado). O ▶ começa
+  `restart_on_activate` desligado (ao abrir o preset nada toca sozinho) e o `ObsMediaOnAir` faz o
+  papel dele ouvindo a ativação da cena do input (program, transição, overlay, camada de outro
+  input): ao entrar no ar, mídia parada ou no fim começa do início, pausada continua, a que já
+  toca pelo ▶ segue de onde está; ao sair do ar, para. Lista: o `ObsSequencePlayer` carrega o
+  item parado ao abrir e no avanço do operador fora do ar (com o recomeço desligado, a troca de
+  arquivo da libobs dá play sozinha no tick: o player para de novo no sinal "update"). De volta a "Segue o vídeo", a libobs volta
+  a cuidar disso (e, fora do ar, a mídia para: a libobs aplica a desativação depois, já com o
+  recomeço religado). O ▶ começa
   do início uma mídia que nunca tocou (`ObsMediaMonitor`). Conferido com a libobs em
   `tst_obsalwayson`. A cena segura
   as fontes e entra no `ObsSourcesRebuild`. Regras no `InputAudioController`: virar "Sempre
   ligado" tocando fora do ar com algo no ar entra mudo; com algo no ar, um "Sempre ligado" soando
-  sem estar no program avisa uma vez por input. Arquivo só de som (mp3, wav...) nasce "Sempre
-  ligado" e sem repetir (`NewInputAudio::applyToAudioFile`). O ▶ do cartão
+  sem estar no program avisa uma vez por input. Padrão por tipo (`InputAudio::defaultModeFor`):
+  vídeo e lista nascem "Sempre ligado" (o ▶ fora do ar toca, como no vMix); câmera, NDI e o resto
+  seguem o vídeo. Vale no rascunho novo, nos modelos, no exemplo e em preset sem `audioMode`.
+  Arquivo só de som (mp3, wav...) nasce também sem repetir (`NewInputAudio::applyMediaDefaults`). O ▶ do cartão
   (`InputCardTransport`) toca qualquer input com mídia: em "Segue o vídeo" fora do ar o som fica
   retido. "Só vídeos e músicas" no "Som neste computador" ainda não: precisa de uma soma só dos
   inputs (um `audio_t` próprio, como o `ObsMasterBus`).

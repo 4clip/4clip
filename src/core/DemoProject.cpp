@@ -21,6 +21,7 @@ Input makeInput(InputId id, const char *name, InputKind::Value kind, const char 
     input.id = id;
     input.name = u8(name);
     input.kind = kind;
+    input.audio.mode = InputAudio::defaultModeFor(kind);
     input.detail = u8(detail);
     input.slide = std::move(slide);
     input.groups = std::move(groups);

@@ -11,12 +11,15 @@ void NewInputAudio::applyTo(Input &input) const
         input.muted = true;
 }
 
-void NewInputAudio::applyToAudioFile(Input &input, bool alwaysOnAvailable)
+void NewInputAudio::applyMediaDefaults(Input &input, bool alwaysOnAvailable)
 {
+    if (!alwaysOnAvailable) {
+        input.audio.mode = InputAudio::Mode::FollowVideo;
+        return;
+    }
     MediaItem::Type type;
     const QString file = input.settings.value(QStringLiteral("file")).toString();
-    if (!alwaysOnAvailable || input.kind != InputKind::Video || !MediaItem::typeOf(file, &type)
-        || type != MediaItem::Type::Audio)
+    if (input.kind != InputKind::Video || !MediaItem::typeOf(file, &type) || type != MediaItem::Type::Audio)
         return;
     input.audio.mode = InputAudio::Mode::AlwaysOn;
     input.settings.insert(QStringLiteral("loop"), false);

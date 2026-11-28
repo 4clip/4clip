@@ -85,7 +85,7 @@ int InputsController::add(const QVariantMap &draft)
     Input input = InputDraft::toInput(draft, m_inputs->nextId());
     if (!accept(input, draft))
         return NoInput;
-    NewInputAudio::applyToAudioFile(input, m_engine->supportsAlwaysOnInputAudio());
+    NewInputAudio::applyMediaDefaults(input, m_engine->supportsAlwaysOnInputAudio());
 
     m_inputs->append(input);
     m_engine->addInput(input);
@@ -222,6 +222,7 @@ QVariantMap InputsController::newDraft(int kind) const
         input.settings = BrowserSource().toSettings();
     if (value == InputKind::Title) // começa como lower third, o modelo marcado no mockup AddTitle
         input.slide.layout = SlideLayout::LowerThird;
+    input.audio.mode = InputAudio::defaultModeFor(value); // vídeo e lista tocam pelo ▶ fora do ar
     // Sem a fonte dos padrões (testes, ferramentas): o input nasce com som, como antes.
     (m_newInputAudio ? m_newInputAudio() : NewInputAudio{.followVideo = true, .muteCameras = false}).applyTo(input);
     return InputDraft::fromInput(input);

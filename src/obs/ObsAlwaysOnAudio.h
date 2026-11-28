@@ -1,6 +1,7 @@
 #pragma once
 
 #include "InputId.h"
+#include "ObsMediaOnAir.h"
 
 #include <QSet>
 
@@ -21,7 +22,8 @@ class ObsInputScenes;
 //
 // Como a fonte fica ativa o tempo todo, a mídia do input não pode recomeçar ao ativar: o
 // "restart_on_activate" do vídeo fica desligado enquanto o input é "Sempre ligado" (ao abrir o
-// preset, nada toca sozinho; ao entrar no ar, o vídeo segue de onde estava).
+// preset, nada toca sozinho) e o ObsMediaOnAir faz o papel dele quando o input entra e sai do
+// ar (parado começa; tocando pelo ▶ segue de onde está; ao sair, para).
 //
 // Segura as fontes dos inputs pelos itens da cena: entra no ObsSourcesRebuild (solta antes de as
 // fontes serem refeitas e volta nas novas ao sair).
@@ -54,6 +56,7 @@ private:
     QSet<InputId> m_inputs;
     std::unordered_map<InputId, std::vector<obs_sceneitem_t *>> m_items; // sem posse (da cena)
     bool m_shown = false;
+    ObsMediaOnAir m_onAir;
 };
 
 } // namespace fourclip

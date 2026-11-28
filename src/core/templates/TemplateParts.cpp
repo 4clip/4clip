@@ -15,6 +15,7 @@ Input makeInput(InputId id, const QString &name, InputKind::Value kind, const QS
     input.id = id;
     input.name = name;
     input.kind = kind;
+    input.audio.mode = InputAudio::defaultModeFor(kind);
     input.detail = detail;
     return input;
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "AudioMixes.h"
+#include "InputKind.h"
 
 #include <QVariantMap>
 
@@ -13,8 +14,12 @@ struct InputAudio
     // Quando o som do input sai no Master.
     enum class Mode {
         FollowVideo, // só no program ou num overlay ligado (o som de hoje)
-        AlwaysOn,    // sempre que tocar, mesmo fora do ar (músicas, áudio solto)
+        AlwaysOn,    // sempre que tocar, mesmo fora do ar (vídeos, listas, músicas, áudio solto)
     };
+
+    // O modo com que cada tipo nasce (e o de preset sem a chave): vídeo e lista tocam pelo ▶ fora
+    // do ar, como no vMix; câmeras, NDI e o resto seguem o vídeo.
+    static Mode defaultModeFor(InputKind::Value kind);
 
     // Faixa de cada banda do equalizador, a mesma do basic_eq_filter da libobs.
     static constexpr double MinEqDb = -20.0;
@@ -38,10 +43,10 @@ struct InputAudio
 
     // Chaves: gainDb, volumeDb, audioMode ("followVideo" | "alwaysOn"), delayMs, noiseGate,
     // compressor, equalizer, eqLowDb, eqMidDb, eqHighDb. Sem as do equalizador (preset antigo):
-    // desligado e plano; sem volumeDb e audioMode: 0 dB e "Segue o vídeo" (o som de antes).
-    // Valores fora da faixa são limitados.
+    // desligado e plano; sem volumeDb: 0 dB; sem audioMode: `missingMode` (o padrão do tipo, que
+    // quem lê o input conhece). Valores fora da faixa são limitados.
     QVariantMap toMap() const;
-    static InputAudio fromMap(const QVariantMap &map);
+    static InputAudio fromMap(const QVariantMap &map, Mode missingMode = Mode::FollowVideo);
 };
 
 } // namespace fourclip

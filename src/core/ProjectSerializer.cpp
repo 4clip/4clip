@@ -133,7 +133,9 @@ std::optional<Input> inputFromJson(const QJsonObject &json)
     input.settings = json.value(QStringLiteral("settings")).toObject().toVariantMap();
     input.image = ImageAdjust::fromMap(json.value(QStringLiteral("image")).toObject().toVariantMap());
     input.placement = Placement::fromMap(json.value(QStringLiteral("placement")).toObject().toVariantMap());
-    input.audio = InputAudio::fromMap(json.value(QStringLiteral("audio")).toObject().toVariantMap());
+    // Preset de antes do "Sempre ligado" (sem audioMode): o padrão do tipo.
+    input.audio = InputAudio::fromMap(json.value(QStringLiteral("audio")).toObject().toVariantMap(),
+                                      InputAudio::defaultModeFor(input.kind));
     input.layers = InputLayer::fromList(json.value(QStringLiteral("layers")).toArray().toVariantList());
     input.triggers = Trigger::fromList(json.value(QStringLiteral("triggers")).toArray().toVariantList());
     input.transition = Transitions::optionalFromMap(json.value(QStringLiteral("transition")).toObject().toVariantMap());

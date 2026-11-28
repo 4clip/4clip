@@ -7,6 +7,8 @@
 #include <QList>
 #include <QTimer>
 
+#include <atomic>
+
 #include <obs.hpp>
 
 #include <functional>
@@ -53,11 +55,16 @@ public:
 
 private:
     static void onMediaEnded(void *data, calldata_t *params);
+    static void onVideoUpdated(void *data, calldata_t *params);
+
+    // Vídeo do item novo: carregado parado (ao abrir, ou fora do ar e parado) ou tocando.
+    enum class Start { Cue, Play };
 
     void addSources(obs_scene_t *scene, const VideoFormat &format);
-    void showCurrent();
+    void showCurrent(Start start);
     void showImage(const MediaItem &item);
-    void showMedia(const MediaItem &item);
+    void showMedia(const MediaItem &item, Start start);
+    Start manualStart() const;
     void advanceAutomatically();
     bool currentIsMedia() const;
 
@@ -66,6 +73,10 @@ private:
     PositionCallback m_onPosition;
     SequenceCursor m_cursor;
 
+    obs_source_t *m_scene = nullptr; // a cena do input (sem posse): ativa = no ar
+    // Item carregado parado: o update do arquivo é aplicado depois, no tick da libobs, e com o
+    // recomeço desligado ("Sempre ligado") ele mesmo dá play. Parado de novo quando chega.
+    std::atomic_bool m_cueOnUpdate = false;
     OBSSourceAutoRelease m_image;
     OBSSourceAutoRelease m_video;
     obs_sceneitem_t *m_imageItem = nullptr;

@@ -242,6 +242,25 @@ private slots:
         QCOMPARE(notice.count(), 1);
     }
 
+    // Vídeo no padrão do tipo (toca pelo ▶ fora do ar) soando fora do program com a transmissão no
+    // ar: avisa uma vez, com o nome dele. Cortado para o program, o som é o do ar: sem aviso.
+    void videoPlayingOffProgramOnAirWarnsOnce()
+    {
+        QCOMPARE(InputAudio::defaultModeFor(InputKind::Video), InputAudio::Mode::AlwaysOn);
+        QVERIFY(controller->setMode(Opening, int(InputAudio::defaultModeFor(InputKind::Video))));
+        QVERIFY(controller->setMode(Hymn, int(InputAudio::defaultModeFor(InputKind::Video))));
+        controller->setOnAir(true);
+        QSignalSpy notice(controller, &InputAudioController::noticeRaised);
+        switcher->cutDirect(Hymn);
+        play({Hymn});
+        QCOMPARE(notice.count(), 0); // no program
+        play({Opening});
+        QCOMPARE(notice.count(), 1);
+        QVERIFY(notice.constFirst().constFirst().toString().contains(QStringLiteral("Abertura")));
+        play({Opening});
+        QCOMPARE(notice.count(), 1);
+    }
+
     void filterKeepsOnAirAndIsRemembered()
     {
         QCOMPARE(controller->visibleStrips()->rowCount(), 3);

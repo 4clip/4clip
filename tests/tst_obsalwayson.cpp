@@ -13,7 +13,9 @@ using fourclip::test::CaptureSink;
 // "Sempre ligado" com a libobs de verdade (ObsAlwaysOnAudio): o som de um vídeo fora do program
 // chega ao Master pelo ▶; nada toca sozinho ao abrir o preset; no program e "Sempre ligado" ao
 // mesmo tempo não soma duas vezes; o mudo cala; "Segue o vídeo" fora do ar não sai; e nunca vai
-// aos buses. O Master é ouvido por uma porta de teste (nada sai nos alto-falantes).
+// aos buses. Vídeo e lista no padrão do tipo: o ▶ fora do ar soa; cortar para um vídeo parado o
+// toca; o que já tocava segue de onde está, sem somar duas vezes. O Master é ouvido por uma porta
+// de teste (nada sai nos alto-falantes).
 class TestObsAlwaysOn : public QObject
 {
     Q_OBJECT
@@ -21,14 +23,19 @@ class TestObsAlwaysOn : public QObject
 private:
     static constexpr InputId MusicId = 1;
     static constexpr InputId TitleId = 2;
+    static constexpr InputId ClipId = 3; // vídeo curto (2 s), sem repetir, no padrão do tipo
+    static constexpr InputId ListId = 4; // lista com o mesmo vídeo, no padrão do tipo
     static constexpr int DrainMs = 300;
     static constexpr int ListenMs = 700;
     static constexpr float AudiblePeak = 0.01f;
     static constexpr float SilentPeak = 0.001f;
     static constexpr float DoubledRatio = 1.6f; // somado duas vezes, o pico quase dobra
+    static constexpr int ClipHeadMs = 800;      // tocado pelo ▶ antes do corte
+    static constexpr int RestartedMs = 600;     // posição logo depois do corte se tivesse recomeçado
 
     std::unique_ptr<ObsEngine> engine;
     CapturedRings rings;
+    QHash<int, std::pair<int, MediaState>> media; // último estado de cada input: posição, estado
 
     static InputAudio audio(InputAudio::Mode mode)
     {
@@ -48,6 +55,32 @@ private:
         input.audio = audio(InputAudio::Mode::AlwaysOn);
         return input;
     }
+
+    static Input clipInput()
+    {
+        Input input;
+        input.id = ClipId;
+        input.name = QStringLiteral("Vinheta");
+        input.kind = InputKind::Video;
+        input.settings.insert(QStringLiteral("file"), QStringLiteral(FOURCLIP_TEST_FIXTURES "/azul-com-som.mp4"));
+        input.audio.mode = InputAudio::defaultModeFor(input.kind);
+        return input;
+    }
+
+    static Input listInput()
+    {
+        Input input;
+        input.id = ListId;
+        input.name = QStringLiteral("Avisos");
+        input.kind = InputKind::List;
+        const QVariantMap item{{QStringLiteral("file"), QStringLiteral(FOURCLIP_TEST_FIXTURES "/azul-com-som.mp4")}};
+        input.settings.insert(QStringLiteral("items"), QVariantList{item});
+        input.audio.mode = InputAudio::defaultModeFor(input.kind);
+        return input;
+    }
+
+    MediaState stateOf(InputId input) const { return media.value(input).second; }
+    int positionOf(InputId input) const { return media.value(input).first; }
 
     static Input titleInput()
     {
@@ -77,9 +110,12 @@ private slots:
         if (!engine)
             QSKIP(qPrintable(QStringLiteral("libobs não iniciou: %1").arg(error)));
         QVERIFY(engine->supportsAlwaysOnInputAudio());
+        connect(engine.get(), &Engine::mediaStatusChanged, this, [this](int input, int positionMs, int, int state) {
+            media.insert(input, {positionMs, MediaState(state)});
+        });
         Project project;
         project.name = QStringLiteral("Sempre ligado");
-        project.inputs = {musicInput(), titleInput()};
+        project.inputs = {musicInput(), titleInput(), clipInput(), listInput()};
         engine->loadProject(project);
         engine->setProgramSource(TitleId);
         engine->setAudioOutputs({{AudioMixes::Master, QStringLiteral("master")}, {1, QStringLiteral("bus-a")}});
@@ -90,7 +126,8 @@ private slots:
     {
         QTest::qWait(1000);
         const float peak = masterPeak();
-        qInfo() << "Ao abrir, Master: pico" << peak;
+        qInfo() << "Ao abrir, Master: pico" << peak << "| estados: música" << int(stateOf(MusicId)) << "vinheta"
+                << int(stateOf(ClipId)) << "lista" << int(stateOf(ListId));
         QVERIFY2(peak < SilentPeak, qPrintable(QStringLiteral("tocou sozinho: pico %1").arg(peak)));
     }
 
@@ -155,6 +192,80 @@ private slots:
         const float peak = masterPeak();
         qInfo() << "Depois de refazer a fonte:" << peak;
         QVERIFY2(peak > AudiblePeak, qPrintable(QStringLiteral("Master com pico %1").arg(peak)));
+    }
+
+    // --- Vídeo e lista no padrão do tipo: o ▶ fora do ar toca; o corte toca como sempre ---
+
+    void videoPlayOffAirSoundsOnMaster()
+    {
+        engine->mediaCommand(MusicId, MediaCommand::Stop); // só a vinheta soa daqui em diante
+        QVERIFY(masterPeak() < SilentPeak);
+        engine->mediaCommand(ClipId, MediaCommand::PlayPause);
+        QTest::qWait(200);
+        const float peak = masterPeak();
+        qInfo() << "Vinheta pelo ▶ fora do ar:" << peak;
+        QVERIFY2(peak > AudiblePeak, qPrintable(QStringLiteral("Master com pico %1").arg(peak)));
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Ended, 3000);
+    }
+
+    // Parada (aqui, no fim): cortar para ela toca do início, como sempre; sair do ar para.
+    void cuttingToAStoppedVideoPlaysIt()
+    {
+        engine->setProgramSource(ClipId);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Playing, 2000);
+        const float peak = masterPeak();
+        qInfo() << "Vinheta parada cortada para o program:" << peak;
+        QVERIFY2(peak > AudiblePeak, qPrintable(QStringLiteral("Master com pico %1").arg(peak)));
+        engine->setProgramSource(TitleId);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Stopped, 2000);
+        QVERIFY(masterPeak() < SilentPeak);
+    }
+
+    // Tocando pelo ▶ fora do ar: o corte não recomeça, segue de onde está.
+    void playingVideoKeepsGoingWhenCut()
+    {
+        engine->mediaCommand(ClipId, MediaCommand::PlayPause);
+        QTest::qWait(ClipHeadMs);
+        engine->setProgramSource(ClipId);
+        QTest::qWait(300);
+        qInfo() << "Posição depois do corte:" << positionOf(ClipId);
+        QCOMPARE(stateOf(ClipId), MediaState::Playing);
+        QVERIFY2(positionOf(ClipId) > RestartedMs,
+                 qPrintable(QStringLiteral("recomeçou: posição %1 ms").arg(positionOf(ClipId))));
+        engine->setProgramSource(TitleId);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Stopped, 2000);
+    }
+
+    void videoOnAirIsNotCountedTwice()
+    {
+        engine->setMediaLooping(ClipId, true); // som contínuo para comparar
+        engine->mediaCommand(ClipId, MediaCommand::PlayPause);
+        QTest::qWait(300);
+        const float offProgram = masterPeak();
+        engine->setProgramSource(ClipId);
+        QTest::qWait(300);
+        const float inProgram = masterPeak();
+        qInfo() << "Vinheta fora do program:" << offProgram << "| no program:" << inProgram;
+        QVERIFY(offProgram > AudiblePeak);
+        QVERIFY(inProgram > AudiblePeak);
+        QVERIFY2(inProgram < offProgram * DoubledRatio,
+                 qPrintable(QStringLiteral("somou duas vezes: %1 → %2").arg(offProgram).arg(inProgram)));
+        engine->setProgramSource(TitleId);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Stopped, 2000);
+        engine->setMediaLooping(ClipId, false);
+    }
+
+    // A lista não tocou ao abrir (nothingPlaysWhenThePresetOpens) e toca ao entrar no ar.
+    void cuttingToAListPlaysIt()
+    {
+        engine->setProgramSource(ListId);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ListId), MediaState::Playing, 2000);
+        const float peak = masterPeak();
+        qInfo() << "Lista cortada para o program:" << peak;
+        QVERIFY2(peak > AudiblePeak, qPrintable(QStringLiteral("Master com pico %1").arg(peak)));
+        engine->setProgramSource(TitleId);
+        QTest::qWait(300);
+        QVERIFY(masterPeak() < SilentPeak);
     }
 
     void cleanupTestCase()

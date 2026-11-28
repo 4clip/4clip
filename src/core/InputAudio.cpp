@@ -38,12 +38,20 @@ QVariantMap InputAudio::toMap() const
     };
 }
 
-InputAudio InputAudio::fromMap(const QVariantMap &map)
+InputAudio::Mode InputAudio::defaultModeFor(InputKind::Value kind)
+{
+    return kind == InputKind::Video || kind == InputKind::List ? Mode::AlwaysOn : Mode::FollowVideo;
+}
+
+InputAudio InputAudio::fromMap(const QVariantMap &map, Mode missingMode)
 {
     InputAudio audio;
     audio.gainDb = map.value(QStringLiteral("gainDb"), audio.gainDb).toDouble();
     audio.volumeDb = std::clamp(map.value(VolumeKey, 0.0).toDouble(), AudioVolume::MinDb, AudioVolume::MaxDb);
-    audio.mode = map.value(ModeKey).toString() == AlwaysOnValue ? Mode::AlwaysOn : Mode::FollowVideo;
+    if (!map.contains(ModeKey))
+        audio.mode = missingMode;
+    else
+        audio.mode = map.value(ModeKey).toString() == AlwaysOnValue ? Mode::AlwaysOn : Mode::FollowVideo;
     audio.delayMs = map.value(QStringLiteral("delayMs"), audio.delayMs).toInt();
     audio.noiseGate = map.value(QStringLiteral("noiseGate"), false).toBool();
     audio.compressor = map.value(QStringLiteral("compressor"), false).toBool();

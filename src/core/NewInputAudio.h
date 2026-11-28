@@ -22,10 +22,11 @@ struct NewInputAudio
 
     // Aplica os padrões a um input recém-montado (ainda sem id).
     void applyTo(Input &input) const;
-    // Música ou áudio solto (input Vídeo com arquivo só de som: mp3, wav, m4a...): nasce "Sempre
-    // ligado" e sem repetir. Nada toca sozinho: o motor só toca pelo ▶. Só quando o motor tem o
-    // "Sempre ligado"; senão fica como os outros vídeos.
-    static void applyToAudioFile(Input &input, bool alwaysOnAvailable);
+    // Na hora de entrar no projeto. Vídeo e lista já vêm "Sempre ligado" do rascunho
+    // (InputAudio::defaultModeFor); música ou áudio solto (input Vídeo com arquivo só de som: mp3,
+    // wav, m4a...) também, e sem repetir. Nada toca sozinho: o motor só toca pelo ▶ ou ao entrar
+    // no ar. Motor sem "Sempre ligado": todo input segue o vídeo.
+    static void applyMediaDefaults(Input &input, bool alwaysOnAvailable);
 
 private:
     // Quem o "Mutar microfone das câmeras novas" alcança: Câmera e NDI. Stream fica de fora:

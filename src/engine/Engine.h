@@ -254,8 +254,9 @@ public:
     // Aba Áudio, volume da faixa (somado ao ganho) e quando o som sai. `mode` AlwaysOn (só quando
     // supportsAlwaysOnInputAudio): o som das fontes do input sai no Master mesmo fora do program e
     // dos overlays, sem imagem e sem somar duas vezes quando o input também está no ar; a mídia não
-    // recomeça ao entrar no ar e não toca sozinha ao abrir (só pelo ▶). FollowVideo: o som de sempre,
-    // só com o input no program ou num overlay. loadProject e addInput já aplicam o modo do Input.
+    // toca sozinha ao abrir (só pelo ▶); ao entrar no ar, a parada começa do início e a que já toca
+    // segue de onde está; ao sair do ar, para. FollowVideo: o som de sempre, só com o input no
+    // program ou num overlay. loadProject e addInput já aplicam o modo do Input.
     virtual void setInputAudio(InputId input, const InputAudio &audio)
     {
         Q_UNUSED(input)

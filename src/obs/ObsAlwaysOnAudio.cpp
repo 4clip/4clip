@@ -20,8 +20,8 @@ bool isMedia(obs_source_t *source)
     return obs_source_get_output_flags(source) & OBS_SOURCE_CONTROLLABLE_MEDIA;
 }
 
-// O vídeo único do input (input Vídeo). Lista tem um por item e o ObsSequencePlayer cuida de
-// quando cada um toca: aí o recomeço não é mexido.
+// A fonte de mídia única do input: o vídeo do input Vídeo, ou a do ObsSequencePlayer da Lista
+// (uma só para todos os itens). Mais de uma: o recomeço não é mexido.
 obs_source_t *singleMedia(const std::vector<obs_source_t *> &sources)
 {
     obs_source_t *found = nullptr;
@@ -35,11 +35,18 @@ obs_source_t *singleMedia(const std::vector<obs_source_t *> &sources)
     return found;
 }
 
+bool isRunning(obs_source_t *media)
+{
+    const obs_media_state state = obs_source_media_get_state(media);
+    return state == OBS_MEDIA_STATE_PLAYING || state == OBS_MEDIA_STATE_OPENING || state == OBS_MEDIA_STATE_BUFFERING;
+}
+
 } // namespace
 
 ObsAlwaysOnAudio::ObsAlwaysOnAudio(const ObsInputScenes &scenes)
     : m_scenes(scenes)
     , m_scene(obs_scene_create_private("4clip · sempre ligados"))
+    , m_onAir(scenes)
 {
     // Como as cenas dos inputs: o som dos inputs vai só para o Master.
     obs_source_set_audio_mixers(obs_scene_get_source(m_scene), AudioMixes::MasterOnly);
@@ -101,7 +108,9 @@ void ObsAlwaysOnAudio::attach(InputId input)
 {
     const std::vector<obs_source_t *> sources = m_scenes.meteredSources(input);
     // Antes de entrar na cena (que ativa a fonte): ativar não pode dar play sozinho.
-    if (obs_source_t *media = singleMedia(sources))
+    obs_source_t *media = singleMedia(sources);
+    const bool wasIdle = media && !isRunning(media);
+    if (media)
         setRestartOnActivate(media, false);
     std::vector<obs_sceneitem_t *> items;
     for (obs_source_t *source : sources) {
@@ -114,6 +123,12 @@ void ObsAlwaysOnAudio::attach(InputId input)
         items.push_back(item);
     }
     m_items[input] = items;
+    // O update do recomeço só vale no próximo tick da libobs: entrar na cena ainda pode pôr um
+    // "recomeçar" na fila de mídia da fonte. Um "parar" logo atrás, na mesma fila, deixa parado
+    // quem estava parado (sem isso a lista tocava sozinha ao abrir o preset).
+    if (wasIdle)
+        obs_source_media_stop(media);
+    m_onAir.watch(input);
 }
 
 void ObsAlwaysOnAudio::detach(InputId input)
@@ -121,6 +136,7 @@ void ObsAlwaysOnAudio::detach(InputId input)
     const auto found = m_items.find(input);
     if (found == m_items.end())
         return;
+    m_onAir.unwatch(input);
     for (obs_sceneitem_t *item : found->second)
         obs_sceneitem_remove(item);
     m_items.erase(found);
