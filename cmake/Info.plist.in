@@ -49,6 +49,10 @@
     <string>O 4clip usa as câmeras conectadas como inputs do evento.</string>
     <key>NSMicrophoneUsageDescription</key>
     <string>O 4clip usa microfones e interfaces de áudio no mixer e na transmissão.</string>
+    <!-- Slides em .pptx/.key: o Keynote ou o PowerPoint exportam o PDF por AppleScript
+         (AppleScriptSlideConverter); sem a frase o macOS recusa o controle do programa. -->
+    <key>NSAppleEventsUsageDescription</key>
+    <string>O 4clip pede ao Keynote ou ao PowerPoint para transformar apresentações em PDF para o input de Slides.</string>
 
     <!-- Privacidade da rede local (macOS 15+): sem elas, o anúncio Bonjour (_fourclip._tcp) fica
          esperando e o app 4clip Remoto não acha o computador; sem o _ndi._tcp, o macOS bloqueia

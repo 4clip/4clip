@@ -80,8 +80,6 @@ public:
     Q_INVOKABLE QString check(const QVariantMap &draft, int inputId = -1) const;
     // "image", "video", "audio" ou "" (não suportado), pela extensão do arquivo.
     Q_INVOKABLE QString mediaType(const QString &file) const;
-    // Páginas de um PDF (0 se não abre), para o formulário de Slides.
-    Q_INVOKABLE int pdfPageCount(const QString &file) const;
     // [{id, name}] das câmeras ou telas disponíveis para o tipo.
     Q_INVOKABLE QVariantList devices(int kind) const;
     // O tipo pode trazer som (aba Áudio mostra os controles).

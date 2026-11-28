@@ -33,6 +33,8 @@
 #include "MediaController.h"
 #include "MediaPackController.h"
 #include "MissingMediaController.h"
+#include "SlideConversionController.h"
+#include "SlideConverter.h"
 #include "MultiCorderController.h"
 #include "MultiviewController.h"
 #include "NdiDiscoveryController.h"
@@ -228,6 +230,7 @@ AppController::AppController(Engine *engine, QObject *parent)
         m_cloudSettings->retranslate();
         m_cloudUpload->retranslate();
         m_rundown->retranslate();
+        m_slideConversion->retranslate();
         emit languageChanged();
     });
 }
@@ -376,6 +379,7 @@ void AppController::createInputSources(Engine *engine)
     connect(engine, &Engine::mediaStatusChanged, m_inputs, &InputModel::setMediaStatus);
     m_inputSignals = new InputSignalWatch(engine, m_inputs, {}, this);
     m_ndiSources = new NdiDiscoveryController(engine, NdiMachineName::thisComputer(), this);
+    m_slideConversion = new SlideConversionController({engine, m_inputs, makeSystemSlideConverters()}, this);
     m_inputSecrets = std::make_unique<InputSecrets>(m_secrets.get());
     m_inputLibrary->setSecrets(m_inputSecrets.get());
     m_inputLibrary->setNewInputAudio([this] { return m_audioSettings->settings().newInputs; });

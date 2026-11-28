@@ -423,6 +423,8 @@ qt_add_qml_module(fourclipui
         qml/LayersTab.qml
         qml/TriggersTab.qml
         qml/SlidesForm.qml
+        qml/SlideConversionStatus.qml
+        qml/IndeterminateBar.qml
         qml/SequenceControls.qml
         qml/PluginsPage.qml
         qml/ExternalPluginCard.qml
@@ -538,6 +540,8 @@ qt_add_qml_module(fourclipui
         src/core/Shortcut.h
         src/core/SlideLayout.cpp
         src/core/SlideLayout.h
+        src/core/SlideFiles.cpp
+        src/core/SlideFiles.h
         src/core/SmartTabs.cpp
         src/core/SmartTabs.h
         src/core/Trigger.cpp
@@ -609,6 +613,16 @@ qt_add_qml_module(fourclipui
         src/platform/SecretStore.h
         src/platform/SleepInhibitor.cpp
         src/platform/SleepInhibitor.h
+        src/platform/AppleScriptSlideConverter.cpp
+        src/platform/AppleScriptSlideConverter.h
+        src/platform/ConversionProcess.cpp
+        src/platform/ConversionProcess.h
+        src/platform/LibreOfficeSlideConverter.cpp
+        src/platform/LibreOfficeSlideConverter.h
+        src/platform/SlideConverter.cpp
+        src/platform/SlideConverter.h
+        src/platform/WindowsPowerPointSlideConverter.cpp
+        src/platform/WindowsPowerPointSlideConverter.h
         src/platform/SystemColorScheme.cpp
         src/platform/SystemColorScheme.h
         src/platform/SystemSecretStore.cpp
@@ -705,6 +719,12 @@ qt_add_qml_module(fourclipui
         src/media/AudioTimeline.h
         src/media/SlideDeck.cpp
         src/media/SlideDeck.h
+        src/media/SlideConversion.cpp
+        src/media/SlideConversion.h
+        src/media/SlideConversionRunner.cpp
+        src/media/SlideConversionRunner.h
+        src/media/SlidePdfCache.cpp
+        src/media/SlidePdfCache.h
         src/media/TimedWavFile.cpp
         src/media/TimedWavFile.h
         src/media/WavWriter.cpp
@@ -1102,6 +1122,8 @@ qt_add_qml_module(fourclipui
         src/controllers/MediaPackController.h
         src/controllers/MissingMediaController.cpp
         src/controllers/MissingMediaController.h
+        src/controllers/SlideConversionController.cpp
+        src/controllers/SlideConversionController.h
         src/controllers/OnAirSourceUpdates.cpp
         src/controllers/OnAirSourceUpdates.h
         src/controllers/OnAirWatch.cpp

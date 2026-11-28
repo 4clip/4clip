@@ -46,7 +46,8 @@ struct Input
     //   Image: "file", "fit" (contain | fill | corner).   Video: "file", "loop".
     //   Camera, Screen, Video e Stream: "frameFit" (FrameFits), o enquadramento no quadro.
     //   List: "items" = [{file, seconds}] (ver MediaItem), "loop", "shuffle".
-    //   Slides: "file" = PDF; as páginas viram itens de uma sequência avançada pelo operador.
+    //   Slides: "file" = PDF ou apresentação (.pptx, .ppt, .key, .odp, convertida em PDF no cache:
+    //           SlidePdfCache); as páginas viram itens de uma sequência avançada pelo operador.
     //   Stream: "url", "srtMode", "latencyMs", "reconnect", "buffering", "secretId",
     //           "receiveAudio" (ausente = ligado) (StreamSource).
     //   Browser: "url", "width", "height", "fps", "zoom", "transparent", "css", "pageAudio",

@@ -2,20 +2,28 @@ import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
-// Formulário de Slides: um PDF; cada página vira um slide que o operador avança.
+// Formulário de Slides: um PDF ou uma apresentação (PowerPoint, Keynote, Impress), que vira PDF
+// neste computador (App.slideConversion); cada página vira um slide que o operador avança.
 FormSection {
     id: root
 
     property InputDraftState form
+    readonly property SlideConversionController conversion: App.slideConversion
     readonly property string file: form.setting("file", "")
-    readonly property int pages: file.length > 0 ? App.inputLibrary.pdfPageCount(file) : 0
+    // `conversion.pages` é do arquivo acompanhado (watch), que é sempre este.
+    readonly property int pages: file.length > 0 ? conversion.pages : 0
+    readonly property bool busy: conversion.converting || conversion.error.length > 0
 
     title: qsTr("Apresentação")
 
+    onFileChanged: conversion.watch(file)
+    Component.onCompleted: conversion.watch(file)
+    Component.onDestruction: conversion.watch("")
+
     FileDialog {
         id: picker
-        title: qsTr("Escolher apresentação em PDF")
-        nameFilters: [qsTr("PDF (*.pdf)")]
+        title: qsTr("Escolher apresentação")
+        nameFilters: [qsTr("PDF ou apresentação (%1)").arg(root.conversion.filePatterns)]
         onAccepted: {
             const path = root.form.localPath(selectedFile)
             root.form.setSetting("file", path)
@@ -25,12 +33,12 @@ FormSection {
 
     FormField {
         Layout.fillWidth: true
-        label: qsTr("Arquivo PDF")
-        info: qsTr("No PowerPoint, Keynote ou Google Slides: Arquivo › Exportar › PDF. Animações viram páginas paradas. Durante o evento, avance com ‹ › no cartão.")
+        label: qsTr("Arquivo")
+        info: qsTr("PDF, PowerPoint (.pptx, .ppt), Keynote (.key) ou Impress (.odp). A apresentação vira PDF neste computador, pelo Keynote, PowerPoint ou LibreOffice. Animações e transições do arquivo não passam: cada slide vira uma página parada. Durante o evento, avance com ‹ › no cartão.")
         statusIsWarning: root.file.length > 0 && root.pages === 0
-        status: root.file.length === 0 ? ""
+        status: root.file.length === 0 || root.busy ? ""
               : root.pages > 0 ? qsTr("%n página(s)", "", root.pages)
-                               : qsTr("Este PDF não abriu. Exporte de novo e tente outra vez.")
+                               : qsTr("Este arquivo não abriu. Exporte em PDF e tente outra vez.")
 
         RowLayout {
             Layout.fillWidth: true
@@ -53,6 +61,10 @@ FormSection {
                     picker.open()
                 }
             }
+        }
+
+        SlideConversionStatus {
+            Layout.fillWidth: true
         }
     }
 }

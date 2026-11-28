@@ -5,6 +5,7 @@
 #include "MediaItem.h"
 #include "NdiSource.h"
 #include "PluginInput.h"
+#include "SlideFiles.h"
 #include "StreamUrl.h"
 
 #include <QCoreApplication>
@@ -79,9 +80,10 @@ QString validateSlides(const Input &input)
 {
     const QString file = setting(input, "file");
     if (!fileExists(input))
-        return Text::tr("Escolha um arquivo PDF que exista neste computador.");
-    if (QFileInfo(file).suffix().compare(QLatin1String("pdf"), Qt::CaseInsensitive) != 0)
-        return Text::tr("Por enquanto só PDF. No PowerPoint ou Keynote, exporte a apresentação como PDF.");
+        return Text::tr("Escolha um PDF ou uma apresentação que exista neste computador.");
+    if (!SlideFiles::accepts(file))
+        return Text::tr("Use um PDF ou uma apresentação do PowerPoint, Keynote ou Impress "
+                        "(.pptx, .ppt, .key, .odp).");
     return {};
 }
 
