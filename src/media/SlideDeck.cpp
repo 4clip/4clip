@@ -1,5 +1,8 @@
 #include "SlideDeck.h"
 
+#include "SlideFiles.h"
+#include "SlidePdfCache.h"
+
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDateTime>
@@ -52,19 +55,21 @@ QImage renderPage(QPdfDocument &document, int page, QSize size)
 
 } // namespace
 
-int pageCount(const QString &pdfFile)
+int pageCount(const QString &file)
 {
+    const QString pdfFile = SlidePdfCache::resolve(file);
     QPdfDocument document;
-    return document.load(pdfFile) == QPdfDocument::Error::None ? document.pageCount() : 0;
+    return !pdfFile.isEmpty() && document.load(pdfFile) == QPdfDocument::Error::None ? document.pageCount() : 0;
 }
 
-QStringList renderPages(const QString &pdfFile, QSize size, QString *error)
+QStringList renderPages(const QString &file, QSize size, QString *error)
 {
-    if (pdfFile.isEmpty())
-        return {}; // ainda sem arquivo: não é falha
+    if (file.isEmpty() || (SlideFiles::isPresentation(file) && !SlidePdfCache::isReady(file)))
+        return {}; // ainda sem arquivo ou ainda convertendo: não é falha
+    const QString pdfFile = SlideFiles::isPdf(file) ? file : SlidePdfCache::pdfFor(file);
     QPdfDocument document;
     if (document.load(pdfFile) != QPdfDocument::Error::None) {
-        *error = Text::tr("Não foi possível abrir o PDF: %1").arg(QFileInfo(pdfFile).fileName());
+        *error = Text::tr("Não foi possível abrir o PDF: %1").arg(QFileInfo(file).fileName());
         return {};
     }
 

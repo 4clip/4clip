@@ -55,6 +55,7 @@ class MissingMediaController;
 class MultiCorderController;
 class MultiviewController;
 class NdiDiscoveryController;
+class SlideConversionController;
 class OnAirWatch;
 class OnboardingController;
 class OutputHealth;
@@ -114,6 +115,7 @@ class WorkspaceController;
 //   App.fileDrop  arquivos arrastados do Finder/Explorer para a grade viram inputs
 //   App.draftPreview  prévia ao vivo do diálogo "Adicionar input" (VideoTarget.Draft)
 //   App.ndiSources  fontes NDI na rede (aba NDI do "Adicionar input")
+//   App.slideConversion  apresentações (.pptx, .key…) convertidas em PDF para o input Slides
 //   App.browser   input Navegador: recarregar a página
 //   App.language  idioma da interface (escolha guardada, troca ao vivo)
 //   App.preferences  preferências deste computador (pasta de mídia, fechar, repouso, tema)
@@ -206,6 +208,7 @@ Q_MOC_INCLUDE("FileDropController.h")
     Q_MOC_INCLUDE("SampleRateController.h")
     Q_MOC_INCLUDE("DraftPreviewController.h")
     Q_MOC_INCLUDE("NdiDiscoveryController.h")
+    Q_MOC_INCLUDE("SlideConversionController.h")
     Q_MOC_INCLUDE("StreamingController.h")
     Q_MOC_INCLUDE("SwitcherController.h")
     Q_MOC_INCLUDE("TourController.h")
@@ -237,6 +240,7 @@ Q_MOC_INCLUDE("FileDropController.h")
     Q_PROPERTY(fourclip::ReplayController *replay READ replay CONSTANT)
     Q_PROPERTY(fourclip::DraftPreviewController *draftPreview READ draftPreview CONSTANT)
     Q_PROPERTY(fourclip::NdiDiscoveryController *ndiSources READ ndiSources CONSTANT)
+    Q_PROPERTY(fourclip::SlideConversionController *slideConversion READ slideConversion CONSTANT)
     Q_PROPERTY(fourclip::BrowserController *browser READ browser CONSTANT)
     Q_PROPERTY(fourclip::BrowserInteractionController *browserInteraction READ browserInteraction CONSTANT)
     Q_PROPERTY(fourclip::CloudSettingsController *cloudSettings READ cloudSettings CONSTANT)
@@ -349,6 +353,7 @@ public:
     ReplayController *replay() const { return m_replay; }
     DraftPreviewController *draftPreview() const { return m_draftPreview; }
     NdiDiscoveryController *ndiSources() const { return m_ndiSources; }
+    SlideConversionController *slideConversion() const { return m_slideConversion; }
     BrowserController *browser() const { return m_browser; }
     BrowserInteractionController *browserInteraction() const { return m_browserInteraction; }
     CloudSettingsController *cloudSettings() const { return m_cloudSettings; }
@@ -487,6 +492,7 @@ private:
     std::unique_ptr<InputSecrets> m_inputSecrets;
     InputSignalWatch *m_inputSignals = nullptr;
     NdiDiscoveryController *m_ndiSources = nullptr;
+    SlideConversionController *m_slideConversion = nullptr;
     TriggerController *m_triggers = nullptr;
     GroupsController *m_groupLibrary = nullptr;
     OutputHealth *m_health = nullptr;

@@ -10,8 +10,8 @@ namespace fourclip {
 
 // Arquivos soltos na janela (arrastados do Finder ou do Explorer), já com o tipo de input de cada
 // um. Regras:
-//   - imagem → Imagem; vídeo ou áudio → Vídeo e áudio; PDF → Slides (as mesmas extensões do
-//     "Adicionar input", ver MediaItem);
+//   - imagem → Imagem; vídeo ou áudio → Vídeo e áudio; PDF ou apresentação (.pptx, .ppt, .key,
+//     .odp, ver SlideFiles) → Slides (as mesmas extensões do "Adicionar input", ver MediaItem);
 //   - a ordem é a do arraste;
 //   - uma pasta entra com os arquivos aceitos de dentro dela, em ordem de nome ("2" antes de
 //     "10"); os outros arquivos dela, as subpastas e os ocultos ficam de fora sem aviso (uma

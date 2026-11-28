@@ -1,6 +1,7 @@
 #include "DroppedFiles.h"
 
 #include "MediaItem.h"
+#include "SlideFiles.h"
 
 #include <QCollator>
 #include <QDir>
@@ -12,7 +13,7 @@ namespace fourclip {
 
 bool DroppedFiles::kindOf(const QString &path, InputKind::Value *kind)
 {
-    if (QFileInfo(path).suffix().compare(QLatin1String("pdf"), Qt::CaseInsensitive) == 0) {
+    if (SlideFiles::accepts(path)) {
         *kind = InputKind::Slides;
         return true;
     }

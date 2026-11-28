@@ -84,6 +84,10 @@ private slots:
         QTest::newRow("áudio") << "hino.mp3" << int(InputKind::Video);
         QTest::newRow("imagem") << "logo.png" << int(InputKind::Image);
         QTest::newRow("pdf") << "louvor.pdf" << int(InputKind::Slides);
+        QTest::newRow("powerpoint") << "liturgia.PPTX" << int(InputKind::Slides);
+        QTest::newRow("powerpoint antigo") << "avisos.ppt" << int(InputKind::Slides);
+        QTest::newRow("keynote") << "sermao.key" << int(InputKind::Slides);
+        QTest::newRow("impress") << "letras.odp" << int(InputKind::Slides);
     }
 
     void kindComesFromTheExtension()

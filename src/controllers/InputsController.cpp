@@ -13,7 +13,6 @@
 #include "Logging.h"
 #include "MediaItem.h"
 #include "InputAvailability.h"
-#include "SlideDeck.h"
 #include "StreamSource.h"
 #include "StreamUrl.h"
 #include "OverlayController.h"
@@ -257,11 +256,6 @@ QString InputsController::mediaType(const QString &file) const
     case MediaItem::Type::Audio: return QStringLiteral("audio");
     }
     return {};
-}
-
-int InputsController::pdfPageCount(const QString &file) const
-{
-    return SlideDeck::pageCount(file);
 }
 
 QVariantList InputsController::devices(int kind) const
