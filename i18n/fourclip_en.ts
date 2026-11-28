@@ -18931,8 +18931,8 @@
     </message>
     <message>
         <location filename="../src/controllers/ComputerOutputController.cpp" line="92"/>
-        <source>Para ouvir os vídeos e músicas neste computador, ligue em Aqui, no Master.</source>
-        <translation>To hear videos and music on this computer, turn on Here, on the Master.</translation>
+        <source>O som do 4clip toca em %1. Se a igreja já ouve pela mesa, ou se um microfone estiver perto dessa saída, desligue em Aqui, no Master.</source>
+        <translation>4clip sound plays on %1. If the church already hears it through the mixing desk, or a microphone is near this output, turn it off in Here, on the Master.</translation>
     </message>
     <message>
         <location filename="../src/controllers/ComputerOutputController.cpp" line="116"/>

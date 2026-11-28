@@ -61,18 +61,27 @@ private slots:
         QCOMPARE(notice.count(), 1);
     }
 
-    void firstTimeWithDeskStaysOffAndInvites()
+    void firstTimeWithDeskAlsoTurnsOnAndWarns()
     {
         ComputerOutputController *output = make();
         QSignalSpy notice(output, &ComputerOutputController::noticeRaised);
         output->projectOpened(true);
-        QVERIFY(!output->enabled());
-        QVERIFY(lastRoutes().isEmpty());
+        QVERIFY(output->enabled());
+        QCOMPARE(lastRoutes(), (QList<AudioOutputRoute>{{AudioMixes::Master, Speakers}}));
         QCOMPARE(notice.count(), 1);
-        // A escolha fica: o próximo preset (sem mesa) não liga sozinho.
+        QVERIFY(notice.first().first().toString().contains(QStringLiteral("microfone")));
+    }
+
+    void turnedOffStaysOffOnTheNextPreset()
+    {
+        ComputerOutputController *output = make();
+        output->projectOpened(false);
+        output->setEnabled(false);
+        QSignalSpy notice(output, &ComputerOutputController::noticeRaised);
         output->projectOpened(false);
         QVERIFY(!output->enabled());
-        QCOMPARE(notice.count(), 1);
+        QVERIFY(lastRoutes().isEmpty());
+        QCOMPARE(notice.count(), 0);
     }
 
     void choiceIsRememberedOnThisComputer()

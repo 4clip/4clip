@@ -18,8 +18,8 @@ class AudioSettingsController;
 // "Som neste computador": o Master tocando numa saída deste computador (a padrão do sistema, que
 // acompanha a escolha do macOS ou do Windows, ou uma escolhida). É deste computador, nunca do
 // preset (QSettings audio/computerOutput/*). Regras:
-// - padrão na primeira vez: ligado, a não ser que o preset tenha canal de mesa ou microfone
-//   (o som da igreja já sai por lá e tocaria duas vezes); aí desligado, com um convite;
+// - padrão na primeira vez: ligado (com um aviso; com mesa ou microfone no preset, o aviso fala de
+//   som em dobro e microfonia);
 // - mesmo dispositivo dos fones: os fones ganham e esta saída cala;
 // - saída escolhida que some volta à padrão (na saída, cair no padrão é o seguro).
 // Enquanto os inputs não têm mixagem própria (etapa 3), toca "Tudo do Master".
@@ -62,7 +62,7 @@ public:
 
     Q_INVOKABLE void setEnabled(bool on);
     Q_INVOKABLE void setDevice(const QString &device);
-    // Projeto aberto: decide o padrão da primeira vez neste computador.
+    // Projeto aberto: liga na primeira vez neste computador; com mesa ou microfone, o aviso muda.
     void projectOpened(bool hasDeskOrMicrophone);
     // A saída que toca agora (vazio: nenhuma).
     QString resolvedDevice() const;

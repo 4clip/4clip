@@ -763,8 +763,8 @@ referência só muda os medidores do mixer.
 - **Som neste computador** (`ComputerOutputController`, `App.computerOutput`): mais uma rota de
   `Engine::setAudioOutputs` (Master → saída escolhida ou a padrão do sistema, que acompanha o
   macOS/Windows), somada às rotas do preset por `AudioSettingsController::setExtraRoutes`. Na
-  primeira vez neste computador: ligado, a não ser que o preset tenha canal de mesa ou microfone
-  (aí desligado, com um convite). Fones no mesmo dispositivo: os fones ganham e esta saída cala.
+  primeira vez neste computador: ligado, com um aviso (com canal de mesa ou microfone no preset, o
+  aviso fala de som em dobro e microfonia). Fones no mesmo dispositivo: os fones ganham e esta saída cala.
   Saída escolhida que some volta à padrão (conferido a cada 3 s, como as outras saídas). Toca
   "Tudo do Master" até a mixagem própria dos inputs (etapa 3).
 - **Saídas** (`AudioSettings::outputRoutes`): cada bus ativo com saída física e os fones (Master

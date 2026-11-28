@@ -79,17 +79,18 @@ void ComputerOutputController::setDevice(const QString &device)
 void ComputerOutputController::projectOpened(bool hasDeskOrMicrophone)
 {
     if (!m_decided) {
-        // Primeira vez neste computador. Com mesa ou microfone no preset, o som da igreja já sai
-        // por eles: tocar aqui também daria eco.
+        // Primeira vez neste computador: liga, para quem usa um computador só ouvir o que toca.
         m_decided = true;
-        m_enabled = !hasDeskOrMicrophone && available();
+        m_enabled = available();
         save();
-        if (m_enabled)
+        if (m_enabled && hasDeskOrMicrophone)
+            emit noticeRaised(tr("O som do 4clip toca em %1. Se a igreja já ouve pela mesa, ou se um microfone "
+                                 "estiver perto dessa saída, desligue em Aqui, no Master.")
+                                  .arg(playingOn()));
+        else if (m_enabled)
             emit noticeRaised(tr("O som dos vídeos e músicas toca em %1. Se a igreja já ouve o 4clip por outro "
                                  "caminho (mesa, HDMI), desligue em Aqui, no Master.")
                                   .arg(playingOn()));
-        else if (available())
-            emit noticeRaised(tr("Para ouvir os vídeos e músicas neste computador, ligue em Aqui, no Master."));
         emit changed();
     }
     send();

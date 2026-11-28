@@ -62,7 +62,7 @@ void AppController::createComputerOutput(Engine *engine)
     };
     m_computerOutput = new ComputerOutputController({engine, m_audioSettings, m_settings, systemDefault}, this);
     connect(m_computerOutput, &ComputerOutputController::noticeRaised, this, &AppController::showNotice);
-    // Primeira vez neste computador: com mesa ou microfone no preset, começa desligado.
+    // Primeira vez neste computador: liga; com mesa ou microfone no preset, o aviso fala de microfonia.
     connect(this, &AppController::projectOpened, m_computerOutput, [this] {
         const QList<AudioChannel> channels = m_audio->channels();
         const bool hasSource = std::any_of(channels.cbegin(), channels.cend(), [](const AudioChannel &channel) {
