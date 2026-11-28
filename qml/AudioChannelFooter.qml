@@ -98,7 +98,7 @@ ColumnLayout {
         Layout.fillWidth: true
         color: Theme.textSecondary
         font.family: Theme.sans
-        font.pixelSize: 11.5
+        font.pixelSize: 12
         wrapMode: Text.WordWrap
     }
     component FooterButton: TButton {

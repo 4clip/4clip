@@ -540,3 +540,7 @@ foreach(test tst_externalplugins tst_pluginstore)
         FOURCLIP_EXEMPLO_PACKAGE="${CMAKE_BINARY_DIR}/plugins/exemplo-externo/exemplo-externo.fourclipplugin")
     add_dependencies(${test} fourclip-plugin-exemplo exemplo-externo-pacote)
 endforeach()
+
+# Compila todos os arquivos QML do módulo: um erro em qualquer um impede a janela de abrir.
+fourclip_add_test(tst_qmlfiles)
+target_link_libraries(tst_qmlfiles PRIVATE fourclipuiplugin Qt6::Qml)

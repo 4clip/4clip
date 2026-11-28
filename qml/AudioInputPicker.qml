@@ -82,7 +82,7 @@ ColumnLayout {
             text: qsTr("Nenhuma entrada de som encontrada. Ligue a interface ou o cabo da mesa e clique em Ouvir de novo.")
             color: Theme.textSecondary
             font.family: Theme.sans
-            font.pixelSize: 11.5
+            font.pixelSize: 12
             wrapMode: Text.WordWrap
         }
     }

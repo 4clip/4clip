@@ -31,7 +31,7 @@ RowLayout {
             text: qsTr("Fale no microfone ou toque algo na mesa de som. O aparelho que está recebendo o som acende.")
             color: Theme.textSecondary
             font.family: Theme.sans
-            font.pixelSize: 11.5
+            font.pixelSize: 12
             wrapMode: Text.WordWrap
         }
     }

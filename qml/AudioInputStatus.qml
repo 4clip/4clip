@@ -23,7 +23,7 @@ RowLayout {
         text: status.receiving ? qsTr("Recebendo som") : qsTr("Sem som chegando. Fale no microfone ou confira o cabo.")
         color: status.receiving ? Theme.success : Theme.textSecondary
         font.family: Theme.sans
-        font.pixelSize: 11.5
+        font.pixelSize: 12
         wrapMode: Text.WordWrap
     }
 }

@@ -80,7 +80,7 @@ RowLayout {
                 text: qsTr("%1 removido").arg(App.audioChannels.removedName)
                 color: Theme.textButton
                 font.family: Theme.sans
-                font.pixelSize: 11.5
+                font.pixelSize: 12
             }
             TButton {
                 implicitHeight: 24
