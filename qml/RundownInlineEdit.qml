@@ -14,6 +14,8 @@ Item {
     property string accessibleName
     // Limite de caracteres do campo (o padrão do TextInput: sem limite prático).
     property int maximumLength: 32767
+    // Filtro do que pode ser digitado (nulo: qualquer texto).
+    property alias validator: field.validator
 
     signal committed(string text)
 

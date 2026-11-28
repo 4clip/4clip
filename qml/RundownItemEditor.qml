@@ -47,6 +47,7 @@ RundownEditorFrame {
 
     RundownTimeField {
         Layout.fillWidth: true
+        format: RundownTimeField.Format.Duration
         label: qsTr("Fica no ar por")
         info: qsTr("Quando o tempo acaba, o próximo item da programação vai ao ar. Deixe vazio para o item ficar no ar até você trocar (bom para câmeras).")
         placeholder: qsTr("Até você trocar")
@@ -59,6 +60,7 @@ RundownEditorFrame {
         Layout.fillWidth: true
         // Mídia com duração conhecida e tempo no ar já dizem quanto o item dura.
         visible: editor.details.hasMedia === false && (editor.details.airLimit ?? "").length === 0
+        format: RundownTimeField.Format.Duration
         label: qsTr("Duração prevista")
         info: qsTr("Só para calcular os horários da programação: não tira o item do ar.")
         invalidText: qsTr("Use minutos e segundos, como 4:30.")

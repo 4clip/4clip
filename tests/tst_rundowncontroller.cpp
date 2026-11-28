@@ -313,6 +313,28 @@ private slots:
         QCOMPARE(RundownTime::parseDurationMs(text), ms);
     }
 
+    void clockParsing_data()
+    {
+        QTest::addColumn<QString>("text");
+        QTest::addColumn<int>("minute");
+        QTest::newRow("hh:mm") << QStringLiteral("19:30") << 19 * 60 + 30;
+        QTest::newRow("só a hora") << QStringLiteral("19") << 19 * 60;
+        QTest::newRow("três números") << QStringLiteral("930") << 9 * 60 + 30;
+        QTest::newRow("quatro números") << QStringLiteral("1930") << 19 * 60 + 30;
+        QTest::newRow("meia-noite") << QStringLiteral("0000") << 0;
+        QTest::newRow("hora demais") << QStringLiteral("2500") << -1;
+        QTest::newRow("minuto demais") << QStringLiteral("1975") << -1;
+        QTest::newRow("cinco números") << QStringLiteral("19300") << -1;
+        QTest::newRow("texto") << QStringLiteral("sete e meia") << -1;
+    }
+
+    void clockParsing()
+    {
+        QFETCH(QString, text);
+        QFETCH(int, minute);
+        QCOMPARE(RundownTime::parseClock(text), minute);
+    }
+
     // Bug: ao abrir outro preset, as marcas de no ar/preview do anterior ficavam (os ids de
     // item se repetem entre programações) e o item errado aparecia NO AR.
     void openingAnotherRundownForgetsOldMarks()

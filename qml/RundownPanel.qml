@@ -80,6 +80,9 @@ Item {
                 mono: true
                 color: Theme.textSecondary
                 accessibleName: qsTr("Hora de início da programação")
+                // Hora: só números e ":" ("19:30" ou "1930").
+                maximumLength: 5
+                validator: RegularExpressionValidator { regularExpression: /^(\d{0,4}|\d{1,2}:\d{0,2})$/ }
                 onCommitted: value => App.rundown.setStartTime(value)
             }
             Text {
