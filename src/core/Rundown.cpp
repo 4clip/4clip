@@ -117,7 +117,7 @@ RundownBlock blockFromMap(const QVariantMap &map)
 
 bool RundownItem::hasOverlays() const
 {
-    return std::any_of(overlays.cbegin(), overlays.cend(), [](InputId input) { return input != NoInput; });
+    return std::any_of(overlays.cbegin(), overlays.cend(), [](InputId overlayId) { return overlayId != NoInput; });
 }
 
 int Rundown::indexOf(RundownItemId id) const
