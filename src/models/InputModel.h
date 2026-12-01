@@ -42,6 +42,7 @@ public:
         MissingFilesRole,  // quantos arquivos do input não existem no disco (movidos ou apagados)
         SignalRole,        // Stream: valor de InputSignal (conectando, ao vivo, sem sinal, porta em uso); None nos outros
         AudioRole,         // InputAudio::toMap (volume da faixa, modo do som, ganho...)
+        MinimizedRole,     // cartão estreito na grade (Input::minimized)
     };
     Q_ENUM(Role)
 
@@ -90,6 +91,9 @@ public:
     Q_INVOKABLE QString label(int inputId) const;
     // Só o modelo; o ♪ do cartão passa pelo InputsController::toggleMute, que leva ao motor.
     void toggleMute(int inputId);
+    // Cartão estreito ou normal na grade: avisa só MinimizedRole. False se o id não existe ou
+    // nada mudou.
+    bool setMinimized(InputId id, bool minimized);
     // Uma configuração (Input::settings[key]) sem refazer o resto: avisa só SettingsRole. Quem
     // chama leva ao motor (ex.: MediaController::toggleLoop). False se o id não existe.
     bool setSetting(InputId id, const QString &key, const QVariant &value);

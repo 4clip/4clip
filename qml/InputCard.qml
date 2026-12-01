@@ -7,7 +7,7 @@ import QtQuick.Layouts
 // Cmd/Ctrl-clique e Shift-clique só selecionam (não mexem no preview); arrastar a miniatura leva
 // o cartão (ou a seleção) para outra posição ou para uma aba. Quem decide é a grade (InputGrid).
 // "Cut": manda direto para o program. 1–3: liga ou desliga como overlay. Engrenagem: as opções do
-// input, como o botão direito.
+// input. Botão direito: minimiza (coluna estreita com o nome na vertical) ou restaura.
 Rectangle {
     id: card
 
@@ -26,6 +26,7 @@ Rectangle {
     required property int missingFiles
     required property int signalState
     required property var audio // InputAudio::toMap (modo do som, volume da faixa)
+    required property bool minimized
 
     // Marcado com Cmd/Shift-clique (a grade guarda a seleção).
     property bool selected: false
@@ -35,8 +36,12 @@ Rectangle {
     readonly property bool isProgram: App.switcher.programId === inputId
     readonly property bool isPreview: App.switcher.previewId === inputId
 
-    // Clique no nome, botão direito em qualquer parte do cartão ou a engrenagem.
+    // Clique no nome ou a engrenagem.
     signal propertiesRequested(int inputId)
+    // Botão direito em qualquer parte do cartão.
+    signal minimizeRequested(int inputId)
+    // Minimizado com o mouse em cima: a grade mostra o InputCardPeek ao lado.
+    readonly property bool peeking: minimized && minimizedView.hovered
     // Clique simples (já mandou ao preview), Cmd-clique e Shift-clique.
     signal clicked(int inputId)
     signal toggleRequested(int inputId)
@@ -82,9 +87,38 @@ Rectangle {
     // altura e a grade não desalinha quando o program ou o preview mudam.
     readonly property int thumbInset: 2
 
+    // O mouse no cartão, igual no normal e no minimizado (a grade decide o resto).
+    component CardPointer: InputCardPointer {
+        inputId: card.inputId
+        onClicked: id => card.clicked(id)
+        onToggleRequested: id => card.toggleRequested(id)
+        onExtendRequested: id => card.extendRequested(id)
+        onDragStarted: id => card.dragStarted(id)
+        onDragMoved: point => card.dragMoved(point)
+        onDragFinished: card.dragFinished()
+        onMinimizeRequested: id => card.minimizeRequested(id)
+    }
+
+    InputCardMinimized {
+        id: minimizedView
+        anchors.fill: parent
+        visible: card.minimized
+        number: card.number
+        name: card.name
+        isProgram: card.isProgram
+        isPreview: card.isPreview
+        selected: card.selected
+        Accessible.role: Accessible.Button
+        Accessible.name: qsTr("%1, minimizado. Mandar ao preview").arg(card.name)
+        Accessible.onPressAction: App.switcher.selectPreview(card.inputId)
+
+        CardPointer { anchors.fill: parent }
+    }
+
     // Miniatura dentro da borda; os cantos arredondados vêm do CardFrame, por cima.
     Rectangle {
         id: thumb
+        visible: !card.minimized
         x: card.thumbInset
         y: card.thumbInset
         width: parent.width - 2 * card.thumbInset
@@ -209,20 +243,11 @@ Rectangle {
             signalState: card.signalState
         }
 
-        InputCardPointer {
-            anchors.fill: parent
-            inputId: card.inputId
-            onClicked: id => card.clicked(id)
-            onToggleRequested: id => card.toggleRequested(id)
-            onExtendRequested: id => card.extendRequested(id)
-            onDragStarted: id => card.dragStarted(id)
-            onDragMoved: point => card.dragMoved(point)
-            onDragFinished: card.dragFinished()
-            onPropertiesRequested: id => card.propertiesRequested(id)
-        }
+        CardPointer { anchors.fill: parent }
     }
 
     ColumnLayout {
+        visible: !card.minimized
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: thumb.bottom
@@ -238,8 +263,11 @@ Rectangle {
             spacing: 1
 
             TapHandler {
-                acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onTapped: card.propertiesRequested(card.inputId)
+            }
+            TapHandler {
+                acceptedButtons: Qt.RightButton
+                onTapped: card.minimizeRequested(card.inputId)
             }
             HoverHandler { cursorShape: Qt.PointingHandCursor }
 

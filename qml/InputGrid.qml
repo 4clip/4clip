@@ -95,8 +95,38 @@ Flickable {
     ScrollBar.vertical: ScrollBar {}
 
     readonly property int spacing: 8
-    readonly property int columns: Math.max(3, Math.floor((width + spacing) / (180 + spacing)))
+    // Largura mínima do cartão: cabe a linha de botões do rodapé (1–3, opções, som e Cut, ~172 px).
+    // Com 3 colunas forçadas, numa janela estreita (Windows a 125%) os botões passavam da borda.
+    readonly property int minCardWidth: 180
+    readonly property int columns: Math.max(1, Math.floor((width + spacing) / (minCardWidth + spacing)))
     readonly property real cardWidth: Math.floor((width - spacing * (columns - 1)) / columns)
+    // Todos com a mesma altura: o minimizado só fica estreito (alvo de clique de 36 px).
+    readonly property real cardHeight: 2 + Math.round((cardWidth - 4) * 9 / 16) + Theme.inputCardFooter
+    readonly property int minimizedWidth: 36
+
+    // Cartão minimizado sob o mouse (InputCard.peeking) e o detalhe dele ao lado.
+    function peekAt(card: InputCard, peeking: bool) {
+        if (peeking) {
+            peekHide.stop()
+            peek.card = card
+        } else if (peek.card === card) {
+            peekHide.restart()
+        }
+    }
+
+    // À direita do cartão; sem espaço, à esquerda; e sempre dentro do trecho visível da grade.
+    function peekX(card: InputCard): real {
+        const right = card.x + card.width + spacing
+        if (right + peek.width <= width)
+            return right
+        return Math.max(0, Math.min(card.x - spacing - peek.width, width - peek.width))
+    }
+
+    function peekY(card: InputCard): real {
+        const top = contentY + spacing
+        const bottom = contentY + height - peek.height - spacing
+        return Math.max(top, Math.min(card.y, bottom))
+    }
 
     Flow {
         id: grid
@@ -107,10 +137,14 @@ Flickable {
             id: cards
             model: App.visibleInputs
             delegate: InputCard {
-                width: scroller.cardWidth
+                id: inputCard
+                width: minimized ? scroller.minimizedWidth : scroller.cardWidth
+                height: scroller.cardHeight
                 selected: selection.ids.includes(inputId)
                 opacity: scroller.draggedIds.includes(inputId) ? 0.5 : 1
                 onPropertiesRequested: id => scroller.propertiesRequested(id)
+                onMinimizeRequested: id => App.inputLibrary.toggleMinimized(id)
+                onPeekingChanged: scroller.peekAt(inputCard, peeking)
                 onClicked: id => selection.setAnchor(id)
                 onToggleRequested: id => selection.toggle(id)
                 onExtendRequested: id => selection.extendTo(id)
@@ -124,7 +158,7 @@ Flickable {
         Rectangle {
             id: addCard
             width: scroller.cardWidth
-            height: 2 + Math.round((scroller.cardWidth - 4) * 9 / 16) + Theme.inputCardFooter
+            height: scroller.cardHeight
             radius: Theme.radiusCard
             color: "transparent"
             border.color: addHover.hovered ? Theme.accent : Theme.fieldBorder
@@ -161,6 +195,29 @@ Flickable {
                 }
             }
         }
+    }
+
+    InputCardPeek {
+        id: peek
+        x: card ? scroller.peekX(card) : 0
+        y: card ? scroller.peekY(card) : 0
+        onHoveredChanged: hovered ? peekHide.stop() : peekHide.restart()
+        onPropertiesRequested: id => {
+            peek.card = null
+            scroller.propertiesRequested(id)
+        }
+        // O cartão saiu da grade (outra aba, removido, restaurado): o detalhe some junto.
+        Connections {
+            target: peek.card
+            function onMinimizedChanged() { if (!peek.card.minimized) peek.card = null }
+        }
+    }
+
+    // Do cartão para o detalhe o mouse atravessa o vão entre os dois: um instante de folga.
+    Timer {
+        id: peekHide
+        interval: 200
+        onTriggered: if (!peek.hovered) peek.card = null
     }
 
     // Reordenar: a grade inteira recebe o arraste e calcula a posição pelo ponteiro.

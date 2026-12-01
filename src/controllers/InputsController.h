@@ -66,6 +66,9 @@ public:
     Q_INVOKABLE void reconnect(int inputId);
     // ♪ do cartão: inverte o mudo do input no modelo e no motor (cala todas as fontes dele).
     Q_INVOKABLE void toggleMute(int inputId);
+    // Botão direito no cartão: estreito (nome na vertical) ou normal. Só a grade muda; o motor não
+    // sabe disso.
+    Q_INVOKABLE void toggleMinimized(int inputId);
 
     // Rascunho preenchido com o input atual, para o painel de propriedades.
     Q_INVOKABLE QVariantMap draftFor(int inputId) const;

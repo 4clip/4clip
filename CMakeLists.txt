@@ -390,6 +390,8 @@ qt_add_qml_module(fourclipui
         qml/InputCardActions.qml
         qml/InputCardBadges.qml
         qml/InputCardTransport.qml
+        qml/InputCardMinimized.qml
+        qml/InputCardPeek.qml
         qml/InputCardPointer.qml
         qml/InputSignalBadge.qml
         qml/LoudnessReadout.qml

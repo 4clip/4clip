@@ -101,6 +101,7 @@ QJsonObject inputToJson(const Input &input)
         {QStringLiteral("slide"), slideToJson(input.slide)},
         {QStringLiteral("groups"), QJsonArray::fromStringList(input.groups)},
         {QStringLiteral("muted"), input.muted},
+        {QStringLiteral("minimized"), input.minimized},
         {QStringLiteral("settings"), QJsonObject::fromVariantMap(input.settings)},
         {QStringLiteral("image"), QJsonObject::fromVariantMap(input.image.toMap())},
         {QStringLiteral("placement"), QJsonObject::fromVariantMap(input.placement.toMap())},
@@ -130,6 +131,7 @@ std::optional<Input> inputFromJson(const QJsonObject &json)
     input.slide = slideFromJson(json.value(QStringLiteral("slide")).toObject(), oldLayout);
     input.groups = json.value(QStringLiteral("groups")).toVariant().toStringList();
     input.muted = json.value(QStringLiteral("muted")).toBool();
+    input.minimized = json.value(QStringLiteral("minimized")).toBool(); // ausente: cartão normal
     input.settings = json.value(QStringLiteral("settings")).toObject().toVariantMap();
     input.image = ImageAdjust::fromMap(json.value(QStringLiteral("image")).toObject().toVariantMap());
     input.placement = Placement::fromMap(json.value(QStringLiteral("placement")).toObject().toVariantMap());

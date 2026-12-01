@@ -128,6 +128,19 @@ private slots:
         QVERIFY(inputs->find(1)->muted);
     }
 
+    // Botão direito no cartão: só o papel do minimizado muda (a grade não refaz o resto).
+    void setMinimizedNotifiesOnlyItsRole()
+    {
+        QSignalSpy spy(inputs, &QAbstractItemModel::dataChanged);
+        QVERIFY(inputs->setMinimized(1, true));
+        QCOMPARE(spy.count(), 1);
+        QCOMPARE(spy.constFirst().at(2).value<QList<int>>(), QList<int>{InputModel::MinimizedRole});
+        QVERIFY(inputs->find(1)->minimized);
+        QVERIFY(!inputs->setMinimized(1, true)); // já estava: nada a avisar
+        QVERIFY(!inputs->setMinimized(999, true));
+        QCOMPARE(spy.count(), 1);
+    }
+
     void filterByGroup()
     {
         QCOMPARE(visibleIds().size(), 9);

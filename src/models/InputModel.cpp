@@ -57,6 +57,7 @@ QVariant InputModel::data(const QModelIndex &index, int role) const
     case MissingFilesRole: return m_missingFiles.value(input.id);
     case SignalRole: return m_signals.value(input.id);
     case AudioRole: return input.audio.toMap();
+    case MinimizedRole: return input.minimized;
     default: return {};
     }
 }
@@ -74,6 +75,7 @@ QHash<int, QByteArray> InputModel::roleNames() const
         {SlideLayoutRole, "slideLayout"},
         {GroupsRole, "groups"},
         {MutedRole, "muted"},
+        {MinimizedRole, "minimized"},
         {SettingsRole, "settings"},
         {SequenceIndexRole, "sequenceIndex"},
         {SequenceCountRole, "sequenceCount"},
@@ -310,6 +312,17 @@ void InputModel::toggleMute(int inputId)
     m_inputs[row].muted = !m_inputs[row].muted;
     const QModelIndex changed = index(row);
     emit dataChanged(changed, changed, {MutedRole});
+}
+
+bool InputModel::setMinimized(InputId id, bool minimized)
+{
+    const int row = rowOf(id);
+    if (row < 0 || m_inputs[row].minimized == minimized)
+        return false;
+    m_inputs[row].minimized = minimized;
+    const QModelIndex changed = index(row);
+    emit dataChanged(changed, changed, {MinimizedRole});
+    return true;
 }
 
 bool InputModel::setSetting(InputId id, const QString &key, const QVariant &value)

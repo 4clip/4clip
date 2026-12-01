@@ -2,7 +2,7 @@ import QtQuick
 
 // Mouse na miniatura do cartão: clique manda ao preview, duplo clique leva ao ar, Cmd/Ctrl- e
 // Shift-clique só selecionam, arrastar leva o cartão (a grade decide onde cai) e o botão
-// direito abre as propriedades.
+// direito minimiza ou restaura o cartão (como no vMix; as propriedades ficam na engrenagem).
 Item {
     id: pointer
 
@@ -13,7 +13,7 @@ Item {
     signal dragStarted(int inputId)
     signal dragMoved(point scenePosition)
     signal dragFinished()
-    signal propertiesRequested(int inputId)
+    signal minimizeRequested(int inputId)
 
     TapHandler {
         acceptedModifiers: Qt.NoModifier
@@ -60,6 +60,6 @@ Item {
 
     TapHandler {
         acceptedButtons: Qt.RightButton
-        onTapped: pointer.propertiesRequested(pointer.inputId)
+        onTapped: pointer.minimizeRequested(pointer.inputId)
     }
 }

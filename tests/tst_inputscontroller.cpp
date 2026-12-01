@@ -235,6 +235,23 @@ private slots:
         QVERIFY(engine->streamAudioCalls.isEmpty());
     }
 
+    // Minimizar é só da grade: o motor não refaz a fonte, e salvar as propriedades não desfaz.
+    void minimizingStaysInTheGridAndSurvivesEdits()
+    {
+        library->toggleMinimized(1);
+        QVERIFY(inputs->find(1)->minimized);
+        QVERIFY(engine->updatedInputs.isEmpty());
+
+        QVariantMap draft = library->draftFor(1);
+        draft.insert(QStringLiteral("name"), QStringLiteral("Câmera do púlpito"));
+        QVERIFY(library->update(1, draft));
+        QVERIFY(inputs->find(1)->minimized);
+
+        library->toggleMinimized(1);
+        QVERIFY(!inputs->find(1)->minimized);
+        library->toggleMinimized(999); // id do QML que não existe: nada acontece
+    }
+
     void reconnectRebuildsAnNdiInput()
     {
         const int id = library->add(ndiDraft(QStringLiteral("PULPITO-CAM (Câmera 1)")));

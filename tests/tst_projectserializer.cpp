@@ -62,6 +62,7 @@ private:
         camera.image.luma = {true, 25, 10};
         camera.placement = {0.5, 0.2, -0.1, 10.0, {1, 2, 3, 4}};
         camera.audio = {3.0, 80, true, true};
+        camera.minimized = true;
         camera.layers = {{9, {}}};
         camera.triggers = {{Trigger::When::OnAir, Trigger::Action::OverlayIn, 1, 9, {}, {}}};
         camera.settings.insert(QStringLiteral("items"),
@@ -133,6 +134,7 @@ private slots:
             QCOMPARE(b.slide, a.slide);
             QCOMPARE(b.groups, a.groups);
             QCOMPARE(b.muted, a.muted);
+            QCOMPARE(b.minimized, a.minimized);
             QCOMPARE(b.image, a.image);
             QCOMPARE(b.placement, a.placement);
             QCOMPARE(b.audio, a.audio);

@@ -38,6 +38,7 @@ struct Input
     SlideContent slide;
     QStringList groups;  // chaves das abas em que o input aparece
     bool muted = false;
+    bool minimized = false; // cartão estreito na grade (botão direito), como no vMix
 
     // Configuração da fonte, por tipo. Chaves conhecidas:
     //   Camera: "device" = id do dispositivo, ou "default" para a primeira câmera do sistema;

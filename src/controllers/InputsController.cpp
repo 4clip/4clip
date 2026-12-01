@@ -111,6 +111,7 @@ bool InputsController::update(int inputId, const QVariantMap &draft)
     if (input.kind == InputKind::Plugin)
         input.settings = current->settings;
     input.muted = current->muted; // só o ♪ do cartão muda o mudo (toggleMute), nunca o rascunho
+    input.minimized = current->minimized; // idem o botão direito (toggleMinimized)
     VideoLoop::keepCurrent(input, *current, draft);
     keepSecret(input, *current, draft);
     if (!accept(input, draft))
@@ -194,6 +195,12 @@ void InputsController::toggleMute(int inputId)
         return;
     m_inputs->toggleMute(inputId);
     m_engine->setInputMuted(inputId, m_inputs->find(inputId)->muted);
+}
+
+void InputsController::toggleMinimized(int inputId)
+{
+    if (const Input *input = m_inputs->find(inputId))
+        m_inputs->setMinimized(inputId, !input->minimized);
 }
 
 QVariantMap InputsController::draftFor(int inputId) const
