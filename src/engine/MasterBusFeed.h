@@ -14,9 +14,9 @@ namespace fourclip {
 // O encoder de áudio da libobs conta amostras para o tempo de cada pacote (o timestamp só vale
 // para o primeiro): a saída precisa ter exatamente um bloco por ciclo, sem buracos e sem pulos.
 // Por isso, sem bloco na hora (a libobs atrasou), sai um bloco de silêncio com o timestamp
-// seguinte e fica uma dívida: o bloco atrasado, quando chegar, é descartado no lugar do
-// silêncio. Assim cada posição da saída continua sendo a do mesmo bloco da libobs, e o som segue
-// alinhado com o vídeo. Nunca descarta blocos guardados por excesso: isso adiantaria o som.
+// seguinte e fica uma dívida: blocos atrasados que chegarem além da folga (PrefillBlocks) são
+// descartados no lugar do silêncio, e o som volta a ficar alinhado com o vídeo. Sem sobra, o
+// bloco atrasado toca (o som fica um bloco atrás, ~21 ms), nunca silêncio no lugar dele.
 class MasterBusFeed
 {
 public:

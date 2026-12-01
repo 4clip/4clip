@@ -58,16 +58,20 @@ bool MasterBusFeed::pull(std::uint64_t *timestampNs, float *left, float *right)
     const Block &block = m_blocks[std::size_t(read % std::uint64_t(Capacity))];
     std::copy(block.left.begin(), block.left.end(), left);
     std::copy(block.right.begin(), block.right.end(), right);
-    *timestampNs = block.timestamp;
-    m_lastTimestamp = block.timestamp;
+    // Com dívida, o bloco sai atrasado: o timestamp segue a saída (sem voltar no tempo).
+    m_lastTimestamp = m_debt > 0 ? m_lastTimestamp + m_blockNs : block.timestamp;
+    *timestampNs = m_lastTimestamp;
     m_read.store(read + 1, std::memory_order_release);
     return true;
 }
 
-// Blocos que chegaram atrasados: no lugar deles já saiu silêncio.
+// Blocos que chegaram atrasados: no lugar deles já saiu silêncio. Só os que sobram além da folga
+// (PrefillBlocks) são descartados. Descartar o único bloco da fila deixava a saída vazia de novo:
+// com a libobs um pouco atrás do audio_t (fase das threads, comum no Windows), cada bloco chegava
+// "atrasado", era descartado, e o Master ficava em silêncio para sempre.
 void MasterBusFeed::repayDebt(std::uint64_t &read, std::uint64_t written)
 {
-    while (m_debt > 0 && read < written) {
+    while (m_debt > 0 && written - read > std::uint64_t(PrefillBlocks)) {
         ++read;
         --m_debt;
     }

@@ -133,8 +133,9 @@ private slots:
         QCOMPARE(pulledBlocks, 6); // seis ciclos, seis blocos: 0, 1, silêncio, silêncio, 4, 5
     }
 
-    // A dívida espera: com só um bloco atrasado chegando, a próxima saída ainda é silêncio.
-    void partialRepaymentKeepsSilence()
+    // Só um bloco atrasado na fila: ele toca (atrasado, com o timestamp da saída), em vez de pagar
+    // a dívida e deixar a saída vazia de novo. A dívida espera blocos de sobra.
+    void lateBlockPlaysWhenNothingElseIsQueued()
     {
         MasterBusFeed feed(SampleRate);
         pushBlock(feed, 0);
@@ -144,13 +145,35 @@ private slots:
         QVERIFY(pullBlock(feed).ok); // silêncio no lugar do 2
         QVERIFY(pullBlock(feed).ok); // silêncio no lugar do 3
         pushBlock(feed, 2);
-        const Pulled stillSilent = pullBlock(feed); // o 2 paga uma dívida; falta o 4
-        QCOMPARE(stillSilent.left, 0.0f);
-        QCOMPARE(stillSilent.timestamp, StartNs + 4 * BlockNs);
-        pushBlock(feed, 3);
-        pushBlock(feed, 4);
-        pushBlock(feed, 5);
-        QCOMPARE(pullBlock(feed).left, 5.0f); // o 3 e o 4 pagam as dívidas que sobraram
+        const Pulled late = pullBlock(feed);
+        QCOMPARE(late.left, 2.0f);
+        QCOMPARE(late.timestamp, StartNs + 4 * BlockNs);
+        for (int n = 3; n < 7; ++n)
+            pushBlock(feed, n);
+        QCOMPARE(pullBlock(feed).left, 5.0f); // o 3 e o 4 sobram e pagam as duas dívidas
+        QCOMPARE(pullBlock(feed).left, 6.0f);
+    }
+
+    // A libobs sempre um pouco atrás do audio_t (cada bloco chega logo depois do pedido): depois
+    // de um silêncio, o som volta. Antes, cada bloco pagava a dívida e o Master ficava mudo.
+    void producerJustBehindStillPlays()
+    {
+        MasterBusFeed feed(SampleRate);
+        pushBlock(feed, 0);
+        pushBlock(feed, 1);
+        QVERIFY(pullBlock(feed).ok);
+        QVERIFY(pullBlock(feed).ok);
+        QCOMPARE(pullBlock(feed).left, 0.0f); // silêncio: o 2 atrasou
+        constexpr int Cycles = 20;
+        std::uint64_t lastTimestamp = StartNs + 2 * BlockNs;
+        for (int n = 2; n < 2 + Cycles; ++n) {
+            pushBlock(feed, n);
+            const Pulled pulled = pullBlock(feed);
+            QCOMPARE(pulled.left, float(n));
+            QCOMPARE(pulled.timestamp, lastTimestamp + BlockNs); // contínuo, sem voltar
+            lastTimestamp = pulled.timestamp;
+        }
+        QCOMPARE(feed.underruns(), std::uint64_t(1));
     }
 
     // A fila nunca descarta blocos guardados (adiantaria o som): cheia, recusa o novo e conta.

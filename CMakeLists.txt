@@ -1613,6 +1613,7 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/ObsSignalProbe.cpp
         src/obs/ObsMediaMonitor.cpp
         src/obs/ObsMediaOnAir.cpp
+        src/obs/ObsMediaResume.cpp
         src/obs/ObsMergeTransition.cpp
         src/obs/ObsNdiAudioFeed.cpp
         src/obs/ObsNdiCapture.cpp
@@ -1688,6 +1689,7 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/ObsSignalProbe.h
         src/obs/ObsMediaMonitor.h
         src/obs/ObsMediaOnAir.h
+        src/obs/ObsMediaResume.h
         src/obs/ObsMergeTransition.h
         src/obs/ObsNdiAudioFeed.h
         src/obs/ObsNdiCapture.h
