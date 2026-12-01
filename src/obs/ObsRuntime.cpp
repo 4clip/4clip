@@ -17,6 +17,7 @@
 #include <cmath>
 #include <cstdarg>
 #include <cstdio>
+#include <utility>
 
 namespace fourclip {
 
@@ -34,7 +35,26 @@ void forwardLog(int level, const char *format, va_list args, void *)
     if (level <= LOG_WARNING)
         qCWarning(lcEngine).noquote() << "[libobs]" << text;
     else if (level <= LOG_INFO)
-        qCDebug(lcEngine).noquote() << "[libobs]" << text;
+        qCInfo(lcLibobs).noquote() << text; // CPU, GPU, memória, formatos das câmeras: diagnóstico
+}
+
+// Erro fatal da libobs (falta de memória, dispositivo gráfico perdido). O tratador padrão dela
+// escreve no stderr e chama exit(0): no Windows, sem console, o 4clip sumia sem deixar rastro.
+// qCFatal grava a mensagem no log, o minidump (LogFile::setFatalHook) e aborta.
+void onFatalError(const char *format, va_list args, void *)
+{
+    char message[4096];
+    std::vsnprintf(message, sizeof(message), format, args);
+    qCFatal(lcEngine).noquote() << "[libobs] erro fatal:" << QString::fromUtf8(message);
+}
+
+// A libobs aceita um tratador só por processo (os testes criam vários ObsRuntime).
+void installFatalErrorHandler()
+{
+    static bool installed = false;
+    if (std::exchange(installed, true))
+        return;
+    base_set_crash_handler(onFatalError, nullptr);
 }
 
 // 30 -> 30/1; 29,97 -> 30000/1001 (taxas NTSC)
@@ -77,6 +97,7 @@ bool ObsRuntime::start(const Paths &paths, const VideoFormat &format, QString *e
     Q_ASSERT(!m_started);
     m_paths = paths;
     base_set_log_handler(forwardLog, nullptr);
+    installFatalErrorHandler();
 
     QDir().mkpath(paths.moduleConfig);
     ObsPlatform::addDataPaths(paths);

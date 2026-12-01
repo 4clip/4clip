@@ -39,6 +39,7 @@ set_tests_properties(tst_inputsignals tst_portinuse tst_inputscontroller PROPERT
 fourclip_add_test(tst_languagecontroller)
 fourclip_add_test(tst_thirdpartynotices)
 fourclip_add_test(tst_appmenucontroller)
+fourclip_add_test(tst_logfile)
 # THIRD-PARTY-NOTICES.txt dentro do 4clip.app, com as seções que o build escolheu (propriedades
 # que fourclip_add_third_party_notices deixa no alvo fourclip).
 if(APPLE)

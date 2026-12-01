@@ -2,6 +2,7 @@
 
 Q_LOGGING_CATEGORY(lcSwitcher, "fourclip.switcher", QtInfoMsg)
 Q_LOGGING_CATEGORY(lcEngine, "fourclip.engine", QtInfoMsg)
+Q_LOGGING_CATEGORY(lcLibobs, "fourclip.libobs", QtInfoMsg)
 Q_LOGGING_CATEGORY(lcOutput, "fourclip.output", QtInfoMsg)
 Q_LOGGING_CATEGORY(lcApp, "fourclip.app", QtInfoMsg)
 Q_LOGGING_CATEGORY(lcApi, "fourclip.api", QtInfoMsg)

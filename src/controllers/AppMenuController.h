@@ -15,6 +15,7 @@ struct AboutFacts
     QString version;  // FOURCLIP_VERSION ("0.1.2")
     QString build;    // commit do build (FOURCLIP_BUILD_ID); vazio fora do git
     QUrl noticesUrl;  // THIRD-PARTY-NOTICES.txt do pacote; vazio sem o arquivo
+    QUrl logsUrl;     // pasta dos logs e dos minidumps (LogFolder)
 };
 
 // Menu do sistema (barra do macOS, barra da janela no Windows e no Linux) e a janela "Sobre o
@@ -63,6 +64,8 @@ public:
     Q_INVOKABLE bool openWebsite();
     // false sem o arquivo de avisos no pacote.
     Q_INVOKABLE bool openThirdPartyNotices();
+    // A pasta dos logs no gerenciador de arquivos, para mandar ao suporte depois de um problema.
+    Q_INVOKABLE bool openLogsFolder();
 
 signals:
     void aboutRequested();

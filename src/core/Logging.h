@@ -6,6 +6,7 @@
 //   QT_LOGGING_RULES="fourclip.switcher.debug=true"
 Q_DECLARE_LOGGING_CATEGORY(lcSwitcher)
 Q_DECLARE_LOGGING_CATEGORY(lcEngine)
+Q_DECLARE_LOGGING_CATEGORY(lcLibobs) // mensagens informativas da própria libobs
 Q_DECLARE_LOGGING_CATEGORY(lcOutput)
 Q_DECLARE_LOGGING_CATEGORY(lcApp)
 Q_DECLARE_LOGGING_CATEGORY(lcApi)

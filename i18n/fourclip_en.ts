@@ -1244,6 +1244,11 @@
         <translation>Third-party licenses</translation>
     </message>
     <message>
+        <location filename="../qml/AppMenuBar.qml" line="127"/>
+        <source>Abrir pasta de logs</source>
+        <translation>Open logs folder</translation>
+    </message>
+    <message>
         <location filename="../qml/AppMenuBar.qml" line="129"/>
         <source>Sobre o 4clip</source>
         <translation>About 4clip</translation>
@@ -7094,6 +7099,11 @@
         <location filename="../qml/MacMenuBar.qml" line="45"/>
         <source>Licenças de terceiros</source>
         <translation>Third-party licenses</translation>
+    </message>
+    <message>
+        <location filename="../qml/MacMenuBar.qml" line="49"/>
+        <source>Abrir pasta de logs</source>
+        <translation>Open logs folder</translation>
     </message>
 </context>
 <context>

@@ -46,5 +46,9 @@ Platform.MenuBar {
             enabled: AppMenu.noticesAvailable
             onTriggered: AppMenu.openThirdPartyNotices()
         }
+        Platform.MenuItem {
+            text: qsTr("Abrir pasta de logs")
+            onTriggered: AppMenu.openLogsFolder()
+        }
     }
 }

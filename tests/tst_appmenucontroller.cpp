@@ -23,7 +23,7 @@ private:
     std::unique_ptr<AppMenuController> menu(const QUrl &notices = {})
     {
         return std::make_unique<AppMenuController>(
-            AboutFacts{QStringLiteral("0.1.2"), QStringLiteral("1d90655"), notices}, recorder());
+            AboutFacts{QStringLiteral("0.1.2"), QStringLiteral("1d90655"), notices, {}}, recorder());
     }
 
 private slots:
@@ -103,6 +103,22 @@ private slots:
         const auto controller = menu();
         QVERIFY(!controller->noticesAvailable());
         QVERIFY(!controller->openThirdPartyNotices());
+        QVERIFY(m_opened.isEmpty());
+    }
+
+    void opensTheLogsFolder()
+    {
+        const QUrl logs = QUrl::fromLocalFile(QStringLiteral("/dados/4clip/logs"));
+        const auto controller = std::make_unique<AppMenuController>(
+            AboutFacts{QStringLiteral("0.1.2"), QStringLiteral("1d90655"), {}, logs}, recorder());
+        QVERIFY(controller->openLogsFolder());
+        QCOMPARE(m_opened, QList<QUrl>{logs});
+    }
+
+    void ignoresTheLogsFolderWhenUnknown()
+    {
+        const auto controller = menu();
+        QVERIFY(!controller->openLogsFolder());
         QVERIFY(m_opened.isEmpty());
     }
 };

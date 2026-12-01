@@ -1,10 +1,13 @@
 #include "AppController.h"
 #include "BibliaPlugin.h"
+#include "CrashDump.h"
 #include "DemoProject.h"
 #include "ExternalPluginsController.h"
 #include "IncomingLinks.h"
 #include "LanguageController.h"
 #include "LegacyAiroData.h"
+#include "LogFile.h"
+#include "LogFolder.h"
 #include "Logging.h"
 #include "MeuHinarioPlugin.h"
 #include "PackageQmlGuard.h"
@@ -29,6 +32,7 @@
 #include <QQuickItem>
 #include <QQuickWindow>
 #include <QSettings>
+#include <QSysInfo>
 #include <QTimer>
 #include <QtQml/qqmlextensionplugin.h>
 
@@ -65,6 +69,20 @@ void describeApplication()
 void logStart()
 {
     qCInfo(lcApp).noquote() << QStringLiteral("4clip %1: sessão iniciada").arg(QCoreApplication::applicationVersion());
+    qCInfo(lcApp).noquote() << "Sistema:" << QSysInfo::prettyProductName() << QSysInfo::currentCpuArchitecture();
+}
+
+// Log em arquivo e minidump das quedas, na pasta de logs (Ajuda › Abrir pasta de logs). No Windows
+// o 4clip é um app de janela: sem isto, uma queda não deixa rastro nenhum.
+void startDiagnostics(fourclip::LogFile &log)
+{
+    const QString folder = fourclip::LogFolder::path();
+    if (log.open())
+        log.install();
+    fourclip::LogFolder::keepNewest(folder, QString::fromLatin1(fourclip::CrashDump::NameFilter),
+                                    fourclip::CrashDump::DumpsKept - 1);
+    fourclip::CrashDump::install(folder);
+    log.setFatalHook(fourclip::CrashDump::writeNow);
 }
 
 void loadInterface(QQmlApplicationEngine &qml)
@@ -198,6 +216,9 @@ int main(int argc, char *argv[])
     // o link e este processo termina aqui, antes de criar motor ou janela.
     if (fourclip::IncomingLinks::handedOver(app.arguments()))
         return EXIT_SUCCESS;
+    // Depois do teste acima: o processo que só passa o link adiante não gira os logs.
+    fourclip::LogFile logFile(fourclip::LogFolder::path());
+    startDiagnostics(logFile);
     logStart();
     // Antes de ler qualquer configuração: o que a 0.1.x (Airo) gravou vem para o 4clip.
     fourclip::LegacyAiroData::migrate();

@@ -1,5 +1,6 @@
 #include "AppMenuController.h"
 
+#include "LogFolder.h"
 #include "ThirdPartyNotices.h"
 
 #include <QCoreApplication>
@@ -20,7 +21,8 @@ namespace {
 AboutFacts runningAppFacts()
 {
     const ThirdPartyNotices notices(QCoreApplication::applicationDirPath(), nullptr);
-    return {QCoreApplication::applicationVersion(), QStringLiteral(FOURCLIP_BUILD_ID), notices.url()};
+    return {QCoreApplication::applicationVersion(), QStringLiteral(FOURCLIP_BUILD_ID), notices.url(),
+            QUrl::fromLocalFile(LogFolder::path())};
 }
 
 } // namespace
@@ -84,6 +86,11 @@ bool AppMenuController::openWebsite()
 bool AppMenuController::openThirdPartyNotices()
 {
     return noticesAvailable() && m_open(m_facts.noticesUrl);
+}
+
+bool AppMenuController::openLogsFolder()
+{
+    return !m_facts.logsUrl.isEmpty() && m_open(m_facts.logsUrl);
 }
 
 } // namespace fourclip

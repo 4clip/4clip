@@ -1178,6 +1178,10 @@ qt_add_qml_module(fourclipui
         src/app/AppController.h
         src/app/AppPaths.cpp
         src/app/AppPaths.h
+        src/app/LogFile.cpp
+        src/app/LogFile.h
+        src/app/LogFolder.cpp
+        src/app/LogFolder.h
         src/app/LegacyAiroData.cpp
         src/app/LegacyAiroData.h
         src/app/NdiMachineName.cpp
@@ -1400,6 +1404,14 @@ if(APPLE)
     target_link_libraries(fourclipui PUBLIC "-framework CoreServices" "-framework Foundation")
 else()
     target_sources(fourclipui PRIVATE src/platform/UrlEventHandlerGuardNone.cpp src/platform/UrlEventHandlerGuard.h)
+endif()
+
+# Minidump das quedas (CrashDump). Windows: dbghelp (MiniDumpWriteDump), ainda não compilado aqui.
+if(WIN32)
+    target_sources(fourclipui PRIVATE src/platform/CrashDumpWindows.cpp src/platform/CrashDump.h)
+    target_link_libraries(fourclipui PUBLIC dbghelp)
+else()
+    target_sources(fourclipui PRIVATE src/platform/CrashDumpNone.cpp src/platform/CrashDump.h)
 endif()
 
 if(APPLE)

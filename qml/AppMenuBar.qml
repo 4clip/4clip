@@ -124,6 +124,10 @@ MenuBar {
             enabled: AppMenu.noticesAvailable
             onTriggered: AppMenu.openThirdPartyNotices()
         }
+        Action {
+            text: qsTr("Abrir pasta de logs")
+            onTriggered: AppMenu.openLogsFolder()
+        }
         BarSeparator {}
         Action {
             text: qsTr("Sobre o 4clip")
