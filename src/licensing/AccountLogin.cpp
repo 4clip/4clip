@@ -123,6 +123,8 @@ void AccountLogin::setState(State state)
     if (state == m_state)
         return;
     m_state = state;
+    // No log de quem não conseguiu ativar a conta: até onde o login chegou.
+    qCInfo(lcLicense) << "login da conta:" << state;
     emit stateChanged();
 }
 

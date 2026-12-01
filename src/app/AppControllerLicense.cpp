@@ -6,6 +6,7 @@
 #include "FileLicenseStorage.h"
 #include "HttpLicenseServer.h"
 #include "LicenseController.h"
+#include "Logging.h"
 #include "SecretStore.h"
 
 #include <QDateTime>
@@ -29,7 +30,10 @@ void AppController::createLicense()
     env.machine = MachineIdentity::current();
     env.keys = LicenseKeys::builtIn();
     env.accountUrl = base.resolved(QUrl(QStringLiteral("/assinatura")));
-    env.openUrl = [](const QUrl &url) { QDesktopServices::openUrl(url); };
+    env.openUrl = [](const QUrl &url) {
+        if (!QDesktopServices::openUrl(url))
+            qCWarning(lcLicense) << "O navegador não abriu a página da conta:" << url.host();
+    };
     m_license = new LicenseController(std::move(env), this);
     m_license->start();
 }
