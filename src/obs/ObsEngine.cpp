@@ -253,7 +253,7 @@ bool ObsEngine::resetVideo(const VideoFormat &format)
         return true;
     cancelPerformanceTest(); // a saída do teste seguraria o vídeo (obs_reset_video recusaria)
     // obs_reset_video joga fora as tarefas da fila de vídeo: uma captura de miniatura descartada
-    // deixaria as miniaturas paradas, as fontes dela presas e o destrutor esperando para sempre.
+    // deixaria as miniaturas paradas até reabrir e as fontes dela presas (câmera aberta).
     finishPendingThumbnails();
     QString error;
     // As saídas NDI seguram o vídeo (callbacks e views): soltam e voltam no formato que ficar
