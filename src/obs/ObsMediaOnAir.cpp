@@ -75,8 +75,8 @@ void ObsMediaOnAir::changed(const void *scene)
         qCDebug(lcEngine) << "Mídia do input" << input << (onAir ? "entrou no ar" : "saiu do ar");
         if (onAir)
             enterAir(media);
-        else
-            obs_source_media_stop(media);
+        else if (obs_source_media_get_state(media) == OBS_MEDIA_STATE_PLAYING)
+            obs_source_media_play_pause(media, true); // guarda o ponto: volta ao ar de onde parou
         return;
     }
 }

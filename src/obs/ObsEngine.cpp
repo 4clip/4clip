@@ -28,9 +28,6 @@ constexpr int ProgressIntervalMs = 16;
 constexpr int TransitionWaitIntervalMs = 10; // o vídeo do stinger abrindo: confere a cada quadro
 constexpr int StatsIntervalMs = 1000;
 constexpr double UnknownGpu = -1.0;
-// 5 quadros por segundo bastam para a grade. Cada ciclo desenha cenas com o contexto gráfico da
-// libobs preso, na thread de vídeo: numa GPU integrada, 10 por segundo pesam no vídeo.
-constexpr int ThumbnailIntervalMs = 200;
 constexpr int FadeToBlackMs = 500;
 constexpr int MediaPollIntervalMs = 250; // tempo restante e barra de progresso fluidos o bastante
 
@@ -63,7 +60,7 @@ ObsEngine::ObsEngine(QObject *parent)
     m_statsTimer.setInterval(StatsIntervalMs);
     connect(&m_statsTimer, &QTimer::timeout, this, &ObsEngine::publishStats);
 
-    m_thumbnailTimer.setInterval(ThumbnailIntervalMs);
+    m_thumbnailTimer.setInterval(ThumbnailRotation::CardIntervalMs);
     connect(&m_thumbnailTimer, &QTimer::timeout, this, &ObsEngine::publishThumbnails);
 
     m_mediaTimer.setInterval(MediaPollIntervalMs);
@@ -115,6 +112,7 @@ bool ObsEngine::initialize(const Options &options, QString *error)
     m_obs->encoders.setMasterAudio(m_obs->masterBus->audio());
     m_obs->factory = std::make_unique<ObsSourceFactory>();
     m_obs->alwaysOn = std::make_unique<ObsAlwaysOnAudio>(m_obs->scenes);
+    m_obs->mediaResume = std::make_unique<ObsMediaResume>(m_obs->scenes);
     m_obs->scenes.setCallbacks(
         [this](InputId input, int index, int count) { emit sequencePositionChanged(input, index, count); },
         [this](const QString &message) { emit errorOccurred(message); });
@@ -171,12 +169,15 @@ void ObsEngine::loadProject(const Project &requested)
     const bool formatRefused = !resetVideo(project.format);
     m_obs->shown.clear(); // solta as cenas antigas junto com o rebuild
     m_obs->alwaysOn->clear(); // os do preset anterior saem; os deste entram pelo modo de cada input
+    m_obs->mediaResume->clear();
     {
         const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), NoInput);
         m_obs->scenes.rebuild(project.inputs, *m_obs->factory, m_format);
     }
-    for (const Input &input : project.inputs)
+    for (const Input &input : project.inputs) {
         applyAudioMode(input.id, input.audio);
+        m_obs->mediaResume->follow(input);
+    }
     retargetDisplays(); // cenas novas: displays de um input deixam de mostrar a cena antiga
     refreshShown();
     applyNdiTally();
@@ -291,6 +292,7 @@ void ObsEngine::addInput(const Input &input)
 {
     m_obs->scenes.add(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
     applyAudioMode(input.id, input.audio);
+    m_obs->mediaResume->follow(input);
     retargetDisplays();
     refreshShown();
     applyNdiTally();
@@ -303,6 +305,7 @@ void ObsEngine::updateInput(const Input &input)
         m_obs->scenes.update(ObsDeviceGate::filter(input), *m_obs->factory, m_format);
     }
     applyAudioMode(input.id, input.audio); // as propriedades podem ter trocado o modo
+    m_obs->mediaResume->follow(input); // fonte nova: guarda o ponto de novo
     refreshShown(); // "Pausar fora do ar" pode ter mudado
     applyNdiTally(); // fonte nova: a luz volta a valer
 }
@@ -315,6 +318,7 @@ void ObsEngine::removeInput(InputId input)
     m_obs->iso->dropInput(input); // o view do ISO seguraria a cena (e a câmera) do input
     m_obs->ndi->dropInput(input); // idem o view da saída NDI, que para
     m_obs->alwaysOn->forget(input);
+    m_obs->mediaResume->forget(input);
     {
         const ObsSourcesRebuild rebuild(m_obs->sourceHolders(), input); // o solo de `input` fica mudo
         m_obs->scenes.remove(input);
@@ -357,6 +361,7 @@ void ObsEngine::setInputAudio(InputId input, const InputAudio &audio)
 void ObsEngine::applyAudioMode(InputId input, const InputAudio &audio)
 {
     m_obs->alwaysOn->setAlwaysOn(input, audio.mode == InputAudio::Mode::AlwaysOn);
+    m_obs->mediaResume->reapply(input); // sair do "Sempre ligado" religa o recomeço na fonte
 }
 
 void ObsEngine::setInputMuted(InputId input, bool muted)
@@ -477,6 +482,8 @@ void ObsEngine::saveReplay(const QString &path)
 void ObsEngine::setThumbnailKeys(const QList<int> &keys)
 {
     m_obs->thumbnails->setKeys(keys);
+    // Program e preview no lugar do vídeo nativo andam a ~30 por segundo (ThumbnailRotation).
+    m_thumbnailTimer.setInterval(ThumbnailRotation::intervalFor(keys));
     if (m_obs->thumbnails->isEmpty())
         m_thumbnailTimer.stop();
     else if (!m_thumbnailTimer.isActive())

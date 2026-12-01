@@ -29,12 +29,25 @@ private slots:
         QCOMPARE(rotation.next(keys), (QList<int>{2, 3}));
     }
 
-    void fixedKeysAlwaysEnter()
+    // Program e preview no lugar do vídeo (diálogo aberto): entram todo ciclo, no ritmo rápido;
+    // os cartões continuam a 5 por segundo, revezando.
+    void fixedKeysEveryCycleCardsAtTheirPace()
     {
         ThumbnailRotation rotation(1);
         const QList<int> keys{PreviewThumbnailKey, ProgramThumbnailKey, 1, 2};
-        QCOMPARE(rotation.next(keys), (QList<int>{PreviewThumbnailKey, ProgramThumbnailKey, 1}));
-        QCOMPARE(rotation.next(keys), (QList<int>{PreviewThumbnailKey, ProgramThumbnailKey, 2}));
+        const QList<int> monitors{PreviewThumbnailKey, ProgramThumbnailKey};
+        QCOMPARE(rotation.next(keys), monitors + QList<int>{1}); // o primeiro ciclo leva cartão
+        for (int cycle = 1; cycle < ThumbnailRotation::CyclesPerCard; ++cycle)
+            QCOMPARE(rotation.next(keys), monitors);
+        QCOMPARE(rotation.next(keys), monitors + QList<int>{2});
+    }
+
+    void intervalFollowsTheFixedKeys()
+    {
+        QCOMPARE(ThumbnailRotation::intervalFor({1, 2}), ThumbnailRotation::CardIntervalMs);
+        QCOMPARE(ThumbnailRotation::intervalFor({}), ThumbnailRotation::CardIntervalMs);
+        QCOMPARE(ThumbnailRotation::intervalFor({ProgramThumbnailKey, 1}), ThumbnailRotation::MonitorIntervalMs);
+        QCOMPARE(ThumbnailRotation::intervalFor({DraftThumbnailKey}), ThumbnailRotation::MonitorIntervalMs);
     }
 
     // Um input saiu no meio da rodada: o revezamento continua sem pular nem travar.

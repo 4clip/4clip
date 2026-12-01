@@ -208,7 +208,7 @@ private slots:
         QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Ended, 3000);
     }
 
-    // Parada (aqui, no fim): cortar para ela toca do início, como sempre; sair do ar para.
+    // Parada (aqui, no fim): cortar para ela toca do início, como sempre; sair do ar pausa.
     void cuttingToAStoppedVideoPlaysIt()
     {
         engine->setProgramSource(ClipId);
@@ -217,7 +217,7 @@ private slots:
         qInfo() << "Vinheta parada cortada para o program:" << peak;
         QVERIFY2(peak > AudiblePeak, qPrintable(QStringLiteral("Master com pico %1").arg(peak)));
         engine->setProgramSource(TitleId);
-        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Stopped, 2000);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Paused, 2000);
         QVERIFY(masterPeak() < SilentPeak);
     }
 
@@ -233,7 +233,7 @@ private slots:
         QVERIFY2(positionOf(ClipId) > RestartedMs,
                  qPrintable(QStringLiteral("recomeçou: posição %1 ms").arg(positionOf(ClipId))));
         engine->setProgramSource(TitleId);
-        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Stopped, 2000);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Paused, 2000);
     }
 
     void videoOnAirIsNotCountedTwice()
@@ -251,8 +251,35 @@ private slots:
         QVERIFY2(inProgram < offProgram * DoubledRatio,
                  qPrintable(QStringLiteral("somou duas vezes: %1 → %2").arg(offProgram).arg(inProgram)));
         engine->setProgramSource(TitleId);
-        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Stopped, 2000);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Paused, 2000);
         engine->setMediaLooping(ClipId, false);
+    }
+
+    // Saiu do ar no meio: volta de onde parou, não do começo. A igreja passa o vídeo até um ponto
+    // e continua depois; o botão de reiniciar é que recomeça.
+    void videoResumesWhereItLeftOff()
+    {
+        engine->mediaCommand(ClipId, MediaCommand::Stop);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Stopped, 2000);
+        engine->setProgramSource(ClipId);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Playing, 2000);
+        QTest::qWait(ClipHeadMs);
+        engine->setProgramSource(TitleId);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Paused, 2000);
+        const int leftAt = positionOf(ClipId);
+        qInfo() << "Saiu do ar em" << leftAt << "ms";
+        QVERIFY(leftAt > RestartedMs);
+
+        engine->setProgramSource(ClipId);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Playing, 2000);
+        QTest::qWait(200);
+        QVERIFY2(positionOf(ClipId) >= leftAt,
+                 qPrintable(QStringLiteral("recomeçou: saiu em %1 ms, voltou em %2 ms").arg(leftAt).arg(positionOf(ClipId))));
+
+        engine->mediaCommand(ClipId, MediaCommand::Restart);
+        QTRY_VERIFY_WITH_TIMEOUT(positionOf(ClipId) < leftAt, 2000);
+        engine->setProgramSource(TitleId);
+        QTRY_COMPARE_WITH_TIMEOUT(stateOf(ClipId), MediaState::Paused, 2000);
     }
 
     // A lista não tocou ao abrir (nothingPlaysWhenThePresetOpens) e toca ao entrar no ar.

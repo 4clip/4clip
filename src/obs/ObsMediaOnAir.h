@@ -12,12 +12,13 @@ namespace fourclip {
 
 class ObsInputScenes;
 
-// O vídeo de um input "Sempre ligado" ao entrar e sair do ar. A fonte dele fica ativa o tempo todo
-// (ObsAlwaysOnAudio), então o "restart_on_activate" da libobs não age mais: esta classe faz o papel
-// dele, ouvindo a cena do input (que só fica ativa no program, numa transição ou num overlay):
+// A mídia de um input ao entrar e sair do ar, no lugar do "restart_on_activate" da libobs (que
+// recomeça ao ativar e para ao desativar). Usada pelos vídeos (ObsMediaResume) e pelos inputs
+// "Sempre ligado" (ObsAlwaysOnAudio), ouvindo a cena do input (que só fica ativa no program, numa
+// transição ou num overlay):
 // - entrou no ar: mídia parada, no fim ou nunca tocada começa do início; pausada continua de onde
 //   está; tocando (pelo ▶ fora do ar) segue sem recomeçar;
-// - saiu do ar: para, como sempre.
+// - saiu do ar: tocando, pausa (volta de onde parou; o botão de reiniciar recomeça).
 // Lista: age no item atual (numa imagem, nada). Os sinais vêm da thread da libobs; a mídia é
 // mexida na thread do Qt, conferindo de novo se a cena ainda está (ou não) no ar.
 class ObsMediaOnAir

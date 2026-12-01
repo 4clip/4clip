@@ -257,7 +257,8 @@ std::vector<ObsLayer> ObsSourceFactory::videoLayers(const Input &input, const Vi
     obs_data_set_bool(settings, "is_local_file", true);
     obs_data_set_string(settings, "local_file", utf8(file).constData());
     obs_data_set_bool(settings, "looping", input.settings.value(QStringLiteral("loop"), false).toBool());
-    // Como no vMix: o vídeo recomeça ao entrar no ar e para ao sair.
+    // Nasce com o recomeço para não tocar sozinho ao ser criado; o ObsMediaResume o desliga em
+    // seguida e o vídeo passa a guardar o ponto onde parou ao sair do ar.
     obs_data_set_bool(settings, "restart_on_activate", true);
     obs_data_set_bool(settings, "close_when_inactive", false);
     obs_data_set_bool(settings, "hw_decode", m_hardwareDecoding);

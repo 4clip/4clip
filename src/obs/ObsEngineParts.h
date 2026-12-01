@@ -7,6 +7,7 @@
 #include "NdiDiscovery.h"
 #include "NdiRuntime.h"
 #include "ObsAlwaysOnAudio.h"
+#include "ObsMediaResume.h"
 #include "ObsAudioMixer.h"
 #include "ObsDeviceProbe.h"
 #include "ObsDisplays.h"
@@ -70,6 +71,7 @@ struct ObsEngine::Parts
     ObsInputScenes scenes;
     ObsInputMeters meters; // medidores por input nas fontes de `scenes`: sai antes delas
     std::unique_ptr<ObsAlwaysOnAudio> alwaysOn; // segura fontes de `scenes`: sai antes delas
+    std::unique_ptr<ObsMediaResume> mediaResume; // ouve as cenas de `scenes`: sai antes delas
     std::unique_ptr<ObsTransitionSet> transitions; // antes do bus: ele usa as fontes daqui
     std::unique_ptr<ObsProgramBus> bus;
     ObsDisplays displays;

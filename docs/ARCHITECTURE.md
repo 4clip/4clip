@@ -163,8 +163,13 @@ a espera do `ObsSourceRelease` continua valendo. O mudo do input continua medind
 esmaece); "Áudio da página" ou "Receber o áudio do stream" desligados não contam
 (`ObsInputScenes::meteredSources`).
 
-Só o que está no ar toca: a libobs recomeça o vídeo ao entrar no ar, então os controles de
-mídia sob o preview só mostram tempo (os slides trocam de página no preview normalmente).
+Só o que está no ar toca. O vídeo guarda o ponto onde parou (`ObsMediaResume`, teste
+`tst_obsalwayson`): ao sair do ar pausa e, ao voltar, continua de onde estava; parado, no fim ou
+nunca tocado começa do início, e o botão de reiniciar recomeça. A fonte nasce com
+`restart_on_activate` (para não tocar sozinha ao ser criada) e o `ObsMediaResume` o desliga logo
+depois, deixando o `ObsMediaOnAir` no papel dele. Listas e Slides ainda recomeçam o item ao entrar
+no ar. Os controles de mídia sob o preview só mostram tempo (os slides trocam de página no preview
+normalmente).
 
 Mensagens de erro do motor: o detalhe técnico (função da libobs, código, id interno como
 `ffmpeg_muxer`) vai ao log com `qCWarning(lcEngine)`; o texto para o operador (`tr()`) fala na
@@ -598,10 +603,11 @@ miniatura é a cena do input desenhada de novo, com o contexto gráfico da libob
 roda na thread de vídeo (`obs_queue_task` de gráfico); a interface só recebe a imagem pronta, porque
 esperar o Present do Direct3D na thread do Qt trava o Windows. Como `obs_reset_video` joga fora a fila de
 tarefas de vídeo, `ObsEngine::finishPendingThumbnails` espera a captura pendente antes de refazer o
-vídeo e ao sair (teste `tst_obsvideo`). Por isso: o ciclo é de 200 ms (5 por
-segundo); `ThumbnailRotation` (engine, puro,
-teste `tst_thumbnailrotation`) deixa no máximo 6 cartões por ciclo, revezando os outros (program,
-preview e rascunho entram sempre); cada quadro lido sai da GPU uma vez só; e o lado da miniatura
+vídeo e ao sair (teste `tst_obsvideo`). Por isso: os cartões andam a 5 por
+segundo; `ThumbnailRotation` (engine, puro,
+teste `tst_thumbnailrotation`) deixa no máximo 6 cartões por ciclo, revezando os outros. Program,
+preview e rascunho só são pedidos quando a miniatura faz o papel do vídeo (diálogo aberto por cima
+do monitor) e aí andam a ~30 por segundo, com os cartões ainda a 5: a 5, o program parecia travado; cada quadro lido sai da GPU uma vez só; e o lado da miniatura
 segue a densidade da tela (`ThumbnailSizes::forKey(..., pixelRatio)`): numa tela comum, cartão de
 192 px e monitor de 640. Os medidores dos canais do mixer seguem a mesma ideia: o callback da
 libobs só grava atomics e `ObsAudioMixer::publishLevels` entrega um lote a cada 50 ms. O mesmo
@@ -617,9 +623,7 @@ Atalhos continuarem valendo dentro do menu aberto.
 No Windows o 4clip é um app de janela: o stderr não vai para lugar nenhum. `LogFile` (app, teste
 `tst_logfile`) recebe as mensagens do Qt (`qInstallMessageHandler`, sem tirar o tratador de antes)
 e grava em `LogFolder::path()` (`<dados>/logs`; no Windows `%APPDATA%\4clip\4clip\logs`), uma
-linha por mensagem; aviso, erro e fatal são descarregados na hora, e o resto sai em lote (descarregar
-cada linha de informação trava a thread, e no Windows o Defender ainda olha o arquivo). As 5 últimas
-sessões ficam (`4clip.log`, `4clip.1.log`...).
+linha por mensagem, descarregada na hora, de qualquer nível; as 5 últimas sessões ficam (`4clip.log`, `4clip.1.log`...).
 As mensagens informativas da libobs (CPU, GPU, memória, formatos) vão para `fourclip.libobs`.
 `CrashDump` (platform; só Windows, com dbghelp) grava `4clip-crash-<data>.dmp` na mesma pasta numa
 exceção não tratada e numa mensagem fatal: o erro fatal da libobs (`base_set_crash_handler`, que
@@ -817,7 +821,7 @@ referência só muda os medidores do mixer.
   `restart_on_activate` desligado (ao abrir o preset nada toca sozinho) e o `ObsMediaOnAir` faz o
   papel dele ouvindo a ativação da cena do input (program, transição, overlay, camada de outro
   input): ao entrar no ar, mídia parada ou no fim começa do início, pausada continua, a que já
-  toca pelo ▶ segue de onde está; ao sair do ar, para. Lista: o `ObsSequencePlayer` carrega o
+  toca pelo ▶ segue de onde está; ao sair do ar, pausa. Lista: o `ObsSequencePlayer` carrega o
   item parado ao abrir e no avanço do operador fora do ar (com o recomeço desligado, a troca de
   arquivo da libobs dá play sozinha no tick: o player para de novo no sinal "update"). De volta a "Segue o vídeo", a libobs volta
   a cuidar disso (e, fora do ar, a mídia para: a libobs aplica a desativação depois, já com o
