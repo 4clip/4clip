@@ -78,13 +78,9 @@ void LogFile::write(QtMsgType type, const QMessageLogContext &context, const QSt
         const QMutexLocker locker(&m_lock);
         if (m_file.isOpen()) {
             m_file.write(formatLine(QDateTime::currentDateTime(), type, context.category, message).toUtf8());
-            // Informação da libobs chega o tempo todo. Descarregar cada linha faz o Windows
-            // inspecionar o arquivo na thread que logou (a da interface, quando é ela).
-            const bool urgent = type == QtWarningMsg || type == QtCriticalMsg || type == QtFatalMsg;
-            if (urgent || ++m_bufferedLines >= 32) {
-                m_file.flush();
-                m_bufferedLines = 0;
-            }
+            // Cada linha vai ao sistema na hora (flush entrega ao sistema, não força o disco): numa
+            // queda, as últimas linhas antes dela, as que dizem o que aconteceu, estão no arquivo.
+            m_file.flush();
         }
     }
     if (type == QtFatalMsg && m_onFatal)

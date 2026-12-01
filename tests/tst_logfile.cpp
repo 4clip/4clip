@@ -36,6 +36,16 @@ class TestLogFile : public QObject
     Q_OBJECT
 
 private slots:
+    // Informação também vai ao arquivo na hora: numa queda, a última linha antes dela fica.
+    void infoLineIsInTheFileRightAway()
+    {
+        QTemporaryDir dir;
+        LogFile log(dir.path());
+        QVERIFY(log.open());
+        log.write(QtInfoMsg, QMessageLogContext(), QStringLiteral("antes da queda"));
+        QVERIFY(readAll(log.path()).contains(QStringLiteral("antes da queda")));
+    }
+
     void formatsLevelCategoryAndMessage()
     {
         const QDateTime when(QDate(2026, 11, 30), QTime(14, 3, 22, 123));

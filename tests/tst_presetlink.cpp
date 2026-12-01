@@ -60,6 +60,18 @@ private slots:
         dir.reset();
     }
 
+    // A URL do seletor de arquivos vira caminho do sistema: espaços e acentos decodificados e, no
+    // Windows, sem a barra antes da letra do disco ("/C:/..." não existe).
+    void localPathFromTheFileDialog()
+    {
+        QCOMPARE(presets->localPath(url("file:///Users/ana/V%C3%ADdeo%201.mp4")),
+                 QStringLiteral("/Users/ana/Vídeo 1.mp4"));
+#ifdef Q_OS_WIN
+        // Só no Windows o Qt tira a barra antes da letra do disco; o CI do Windows confere.
+        QCOMPARE(presets->localPath(url("file:///C:/Users/Jo%C3%A3o/culto.mp4")), QStringLiteral("C:/Users/João/culto.mp4"));
+#endif
+    }
+
     void parsesThePresetName_data()
     {
         QTest::addColumn<QUrl>("address");

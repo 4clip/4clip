@@ -15,9 +15,8 @@ namespace fourclip {
 // o stderr não vai para lugar nenhum: sem este arquivo, uma queda no culto não deixa rastro.
 //
 // Cada sessão começa um 4clip.log novo; as anteriores viram 4clip.1.log, 4clip.2.log... e só as
-// SessionsKept mais novas ficam. Aviso, erro e fatal vão para o disco na hora (a última linha
-// antes de uma queda). Informação e depuração ficam no buffer e saem em lote: descarregar cada
-// linha trava a thread que logou, e no Windows o Defender ainda inspeciona o arquivo.
+// SessionsKept mais novas ficam. Cada linha, de qualquer nível, é gravada e descarregada na hora,
+// para que a última coisa antes de uma queda esteja no arquivo.
 class LogFile
 {
 public:
@@ -55,7 +54,6 @@ private:
     QMutex m_lock;
     FatalHook m_onFatal;
     bool m_installed = false;
-    int m_bufferedLines = 0; // informação e depuração ainda não descarregadas
 };
 
 } // namespace fourclip

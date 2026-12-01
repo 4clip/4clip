@@ -1,7 +1,7 @@
 #include "AppController.h"
+#include "BasicTemplates.h"
 #include "BibliaPlugin.h"
 #include "CrashDump.h"
-#include "DemoProject.h"
 #include "ExternalPluginsController.h"
 #include "IncomingLinks.h"
 #include "LanguageController.h"
@@ -237,10 +237,12 @@ int main(int argc, char *argv[])
     // Plugins antes do primeiro projeto: os inputs deles já chegam com quem os desenhe.
     loadPlugins(controller);
 
-    // O preset marcado para abrir ao iniciar; sem ele, o projeto de exemplo por trás da
-    // tela de presets (o QML mostra a tela quando nenhum preset foi aberto).
+    // O preset marcado para abrir ao iniciar; sem ele, um preset vazio por trás da tela de
+    // presets (o QML mostra a tela quando nenhum preset foi aberto). Vazio, e não o exemplo: o
+    // exemplo tem câmera e microfone no aparelho padrão, que acenderiam antes de o operador
+    // escolher qualquer coisa.
     if (!controller.presets()->openAtStartup())
-        controller.openProject(fourclip::makeDemoProject());
+        controller.openProject(fourclip::BasicTemplates::empty());
 
     // Atalhos de teclado valem em todas as janelas do 4clip (principal e telão).
     fourclip::ShortcutKeyFilter shortcutKeys(controller.shortcuts());

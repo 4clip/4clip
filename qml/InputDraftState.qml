@@ -46,9 +46,10 @@ QtObject {
         set(key, map)
     }
 
-    // Caminho local a partir da URL devolvida pelo FileDialog.
+    // Caminho local a partir da URL devolvida pelo FileDialog, pelo QUrl::toLocalFile do C++:
+    // tirar só o "file://" deixava "/C:/..." no Windows, um caminho que não existe.
     function localPath(url) {
-        return decodeURIComponent(url.toString().replace(/^file:\/\//, ""))
+        return App.presets.localPath(url)
     }
 
     function fileName(path) {
