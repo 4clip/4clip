@@ -26,10 +26,14 @@ permissions:
 
 env:
   PUBLIC_REPO: 4clip/downloads
+  # Os pacotes da atualização automática (o feed descreve um por sistema).
   PACKAGES: >-
     4clip-macOS-arm64.dmg
     4clip-Windows-x64.zip
     4clip-Linux-x86_64.AppImage
+  # Só para baixar pelo site: o instalador do Windows (a atualização usa o zip).
+  INSTALLERS: >-
+    4clip-Windows-x64-setup.exe
 
 jobs:
   build:
@@ -63,10 +67,10 @@ jobs:
             src/update/UpdateKeys.cpp
           sparse-checkout-cone-mode: false
 
-      - name: Conferir os três arquivos
+      - name: Conferir os pacotes
         run: |
           rm -f dist/*.png dist/*.log
-          for name in $PACKAGES; do
+          for name in $PACKAGES $INSTALLERS; do
             test -s "dist/$name" || { echo "::error::Falta dist/$name"; exit 1; }
           done
           ls -l dist
@@ -76,7 +80,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
-          read -ra names <<< "$PACKAGES"
+          read -ra names <<< "$PACKAGES $INSTALLERS"
           files=("${names[@]/#/dist/}")
           gh release create "$TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" \
             --title "4clip ${TAG#v}" --generate-notes --verify-tag
@@ -115,7 +119,7 @@ jobs:
             echo "::warning::Sem o secret PUBLIC_RELEASES_TOKEN: a release não foi copiada para $PUBLIC_REPO. Copie à mão (docs/BUILD.md)."
             exit 0
           fi
-          read -ra names <<< "$PACKAGES"
+          read -ra names <<< "$PACKAGES $INSTALLERS"
           files=("${names[@]/#/dist/}")
           # O feed vai junto quando existe: é dele que os 4clip instalados sabem da versão nova.
           for feed in dist/4clip-update.json dist/4clip-update.json.sig; do

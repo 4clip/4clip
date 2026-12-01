@@ -1,6 +1,8 @@
 # Monta o pacote portátil do 4clip para Windows x64 a partir de um build Release (com ou sem a
-# libobs): <OutDir>/4clip/ com o 4clip.exe e tudo de que ele precisa, e <OutDir>/4clip-Windows-x64.zip.
-# Precisa do ambiente do MSVC (VCToolsRedistDir, para as DLLs do runtime do Visual C++).
+# libobs): <OutDir>/4clip/ com o 4clip.exe e tudo de que ele precisa, <OutDir>/4clip-Windows-x64.zip
+# (o pacote da atualização automática) e <OutDir>/4clip-Windows-x64-setup.exe (o instalador, o que
+# o site oferece; installer/4clip.iss). Precisa do ambiente do MSVC (VCToolsRedistDir, para as DLLs
+# do runtime do Visual C++) e do Inno Setup 6 (iscc.exe no PATH ou na pasta padrão).
 #   -BuildDir     pasta do build (onde está o 4clip.exe; fourclip_bundle_libobs já pôs a libobs ali)
 #   -QtDir        pasta do kit do Qt (a que tem bin/windeployqt.exe)
 #   -VcpkgPrefix  pasta com bin/ do OpenSSL e do zlib (vcpkg installed/x64-windows)
@@ -72,3 +74,17 @@ try {
 }
 $Size = [math]::Round((Get-Item $Zip).Length / 1MB, 1)
 Write-Host "Pronto: $Zip ($Size MB)"
+
+# Instalador: a versão vem do project() do CMakeLists.txt, a mesma do 4clip.exe.
+$Version = (Select-String -Path (Join-Path $Root 'CMakeLists.txt') -Pattern '^\s*VERSION\s+(\d+\.\d+\.\d+)' |
+    Select-Object -First 1).Matches[0].Groups[1].Value
+if (-not $Version) { throw 'Versão não encontrada no CMakeLists.txt' }
+$Iscc = (Get-Command iscc.exe -ErrorAction SilentlyContinue).Source
+if (-not $Iscc) { $Iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6/ISCC.exe' }
+if (-not (Test-Path $Iscc)) { throw 'Inno Setup 6 não encontrado (choco install innosetup)' }
+& $Iscc /Q "/DAppVersion=$Version" "/DSourceDir=$((Resolve-Path $Stage).Path)" "/DOutputDir=$((Resolve-Path $OutDir).Path)" `
+    (Join-Path $Root 'installer/4clip.iss')
+if ($LASTEXITCODE) { throw 'Inno Setup falhou' }
+$Setup = Join-Path $OutDir '4clip-Windows-x64-setup.exe'
+$Size = [math]::Round((Get-Item $Setup).Length / 1MB, 1)
+Write-Host "Pronto: $Setup ($Size MB)"

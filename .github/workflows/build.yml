@@ -159,7 +159,7 @@ jobs:
           cmake --build build/linux --target fourclip
 
   windows:
-    name: Windows x64 (zip)
+    name: Windows x64 (zip e instalador)
     runs-on: windows-2022
     timeout-minutes: 150
     env:
@@ -320,13 +320,36 @@ jobs:
             exit 1
           }
 
-      - name: Montar 4clip-Windows-x64.zip
+      # O runner costuma trazer o Inno Setup 6; se não trouxer, vem do Chocolatey.
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}/Inno Setup 6/ISCC.exe")) {
+            choco install innosetup -y --no-progress
+          }
+
+      - name: Montar 4clip-Windows-x64.zip e o instalador
         shell: pwsh
         run: tools/package-windows.ps1 -BuildDir build/tests -QtDir $env:QT_ROOT_DIR -VcpkgPrefix $env:FOURCLIP_VCPKG_PREFIX -OutDir dist
 
       - name: Teste de fumaça do pacote
         shell: pwsh
         run: tools/smoke-windows.ps1 -Zip dist/4clip-Windows-x64.zip -WorkDir smoke -QtDir $env:QT_ROOT_DIR
+
+      # O instalador sem perguntas, numa pasta de teste: os arquivos e o desinstalador no lugar.
+      - name: Teste do instalador
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP '4clip-instalado'
+          $setup = Start-Process -Wait -PassThru dist/4clip-Windows-x64-setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', "/DIR=$dir", '/TASKS=desktopicon'
+          if ($setup.ExitCode) { throw "Instalador saiu com $($setup.ExitCode)" }
+          foreach ($file in @('4clip.exe', 'unins000.exe', 'Qt6Core.dll')) {
+            if (-not (Test-Path (Join-Path $dir $file))) { throw "Instalador não deixou $file" }
+          }
+          $command = (Get-ItemProperty 'HKCU:/Software/Classes/fourclip/shell/open/command').'(default)'
+          if ($command -notlike "*$dir*") { throw "Link fourclip:// não registrado: $command" }
+          $uninstall = Start-Process -Wait -PassThru (Join-Path $dir 'unins000.exe') -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES'
+          if ($uninstall.ExitCode) { throw "Desinstalador saiu com $($uninstall.ExitCode)" }
 
       - name: Capturas do teste de fumaça
         if: always()
@@ -342,7 +365,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: 4clip-Windows-x64
-          path: dist/4clip-Windows-x64.zip
+          path: |
+            dist/4clip-Windows-x64.zip
+            dist/4clip-Windows-x64-setup.exe
           if-no-files-found: error
           compression-level: 0
 

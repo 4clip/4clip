@@ -10,7 +10,7 @@ Nomes fixos dos arquivos (o site aponta para eles nas releases do repositório p
 | Sistema | Arquivo |
 |---|---|
 | macOS (Apple Silicon) | `4clip-macOS-arm64.dmg` |
-| Windows (x64) | `4clip-Windows-x64.zip` (pasta `4clip/` com `4clip.exe`) |
+| Windows (x64) | `4clip-Windows-x64-setup.exe` (instalador, o que o site oferece) e `4clip-Windows-x64.zip` (pasta `4clip/` com `4clip.exe`, o pacote da atualização automática) |
 | Linux (x86_64) | `4clip-Linux-x86_64.AppImage` |
 
 ## GitHub Actions
@@ -239,12 +239,15 @@ O pacote é montado pelo job `windows` do `.github/workflows/build.yml`. O job:
 2. compila uma vez só, com a libobs e com os testes (`FOURCLIP_WITH_LIBOBS=ON`,
    `FOURCLIP_WITH_BROWSER=OFF`, `FOURCLIP_BUILD_TESTS=ON`), e roda o `ctest` (dois por vez, com uma
    segunda chance; os testes que só valem no macOS pulam com o motivo no próprio teste);
-3. monta `4clip-Windows-x64.zip` (`tools/package-windows.ps1`);
+3. monta `4clip-Windows-x64.zip` e o instalador `4clip-Windows-x64-setup.exe` (`tools/package-windows.ps1`,
+   com o Inno Setup 6 e `installer/4clip.iss`);
 4. abre o pacote descompactado (`tools/smoke-windows.ps1`, com `QT_QPA_PLATFORM=offscreen` e
    `FOURCLIP_SCREENSHOT`): uma vez com o motor simulado e uma com a libobs, que precisa dizer no log
    que iniciou. Nas duas, o log tem de estar em UTF-8 com a linha acentuada do início
    (`sessão iniciada`; veja "Logs em UTF-8" abaixo). As capturas e os logs vão no artifact `4clip-Windows-smoke`; o zip, no artifact
-   `4clip-Windows-x64`.
+   `4clip-Windows-x64`;
+5. instala o `setup.exe` sem perguntas numa pasta de teste, confere os arquivos e o link `fourclip://`
+   no registro, e desinstala.
 
 ### Na própria máquina
 
@@ -307,12 +310,16 @@ procura essa linha: sem o manifesto, o "ã" sai como um byte só e o teste falha
 
 - Fonte de navegador (obs-browser + CEF em `core/obs-browser`): fora do pacote por enquanto
   (`FOURCLIP_WITH_BROWSER=OFF`); o input Navegador vira um quadro de aviso.
-- Resoluções da câmera: o DirectShow só diz os formatos de uma câmera aberta, então o formulário
-  oferece todas as resoluções conhecidas; uma que o aparelho recusar fica preta.
+- Resoluções da câmera: a lista vem dos formatos que o win-dshow lê do aparelho (as propriedades
+  da fonte com a câmera escolhida). A automática pede a mais perto do canvas, com o FPS do canvas e
+  decodificação do MJPEG na placa de vídeo: o formato padrão do DirectShow costuma ser o mais lento
+  (placas USB-HDMI em 1080p a 5 quadros, câmeras virtuais como o Iriun em 4K).
 - Testes com a libobs de verdade (`tst_obs*`): são `.app` do macOS; no Windows o pacote é
   conferido pelo teste de fumaça.
 - Avisos do compilador: o build do Windows ainda não usa `FOURCLIP_WARNINGS_AS_ERRORS`.
-- Instalador (Inno Setup): só o zip portátil por enquanto.
+- Instalador (Inno Setup): só para o usuário atual, sem administrador, em
+  `%LOCALAPPDATA%\Programs\4clip`. Depois de uma atualização automática (pelo zip), a versão em
+  Configurações › Aplicativos fica a da instalação até o próximo `setup.exe`.
 - O teste de fumaça só confere que o app abre e que a libobs inicia; câmera, captura de tela,
   áudio WASAPI e saídas (gravação, transmissão, NDI) ainda precisam de um teste numa máquina
   Windows de verdade.
