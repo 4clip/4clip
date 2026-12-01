@@ -4,7 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 
 // Mixer de áudio à direita dos monitores: Master fixo à esquerda e, rolando, os CANAIS (mesa e
-// microfones; "+ Canal" no fim) e os INPUTS com som. O nome de cada faixa abre o popover dela.
+// microfones; o "+" do cabeçalho adiciona) e os INPUTS com som. O nome de cada faixa abre o popover dela.
 // Remover canal deixa "Desfazer" no cabeçalho, que também conta o que está no ar.
 Rectangle {
     id: root
@@ -22,8 +22,7 @@ Rectangle {
 
         MixerHeader {
             Layout.fillWidth: true
-            showAdd: scroll.scrolling
-            onAddRequested: popover.openNew(scroll.addAnchor())
+            onAddRequested: anchor => popover.openNew(anchor)
         }
 
         RowLayout {
@@ -47,7 +46,6 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 onChannelEditRequested: (strip, mode) => popover.openEdit(strip, mode)
-                onAddRequested: anchor => popover.openNew(anchor)
                 onInputSoundRequested: strip => soundPopover.openFor(strip)
                 onPropertiesRequested: inputId => root.propertiesRequested(inputId)
             }

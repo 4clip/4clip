@@ -3,13 +3,13 @@ import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 // Cabeçalho do mixer: "ÁUDIO", quantos inputs estão com o som no ar (vermelho quando algum soa
-// sem estar no program), o "+" de canal novo (só com rolagem, quando a faixa "+ Canal" pode
-// estar fora de vista), o "Desfazer" depois de remover um canal (8 s) e os buses ativos.
+// sem estar no program), o "+" de canal novo (o único lugar de adicionar canal), o "Desfazer"
+// depois de remover um canal (8 s) e os buses ativos.
 RowLayout {
     id: header
 
-    property bool showAdd: false
-    signal addRequested
+    // `anchor`: o botão, onde o popover do canal novo abre ao lado.
+    signal addRequested(var anchor)
 
     spacing: 8
 
@@ -36,7 +36,7 @@ RowLayout {
     }
 
     TButton {
-        visible: header.showAdd
+        id: addButton
         enabled: App.audioChannels.canAdd
         // Desenho de 28 px; o alvo clicável tem 36 px (as margens ficam de fora do fundo).
         implicitWidth: 36
@@ -53,7 +53,7 @@ RowLayout {
         ToolTip.text: App.audioChannels.canAdd
                       ? qsTr("Adicionar canal: microfone, mesa de som ou interface")
                       : qsTr("Limite de %n canais. Remova um canal para adicionar outro.", "", App.audioChannels.maxChannels)
-        onClicked: header.addRequested()
+        onClicked: header.addRequested(addButton)
         contentItem: Item {
             LineIcon {
                 anchors.centerIn: parent

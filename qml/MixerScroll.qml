@@ -4,14 +4,13 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
-// Parte rolável do mixer: CANAIS (mesa e microfones, com a faixa "+ Canal" no fim) e INPUTS (uma
-// faixa por input com som, com o filtro "Todos ▾"). Rola na horizontal; a sobra de largura é
+// Parte rolável do mixer: CANAIS (mesa e microfones; sem canal, o grupo some e o "+" do cabeçalho
+// adiciona) e INPUTS (uma faixa por input com som, com o filtro "Todos ▾"). Rola na horizontal; a sobra de largura é
 // repartida até 80 px por canal e 64 px por input. Faixa no ar fora de vista: pílula na borda.
 Item {
     id: scroll
 
     signal channelEditRequested(var strip, string mode)
-    signal addRequested(var anchor)
     signal inputSoundRequested(var strip)
     signal propertiesRequested(int inputId)
 
@@ -22,11 +21,6 @@ Item {
     readonly property real share: spare / Math.max(1, channelCount + inputCount)
     readonly property real channelWidth: Math.min(80, 64 + share)
     readonly property real inputWidth: Math.min(64, 56 + share)
-
-    function addAnchor() {
-        flick.contentX = Math.max(0, flick.contentWidth - flick.width)
-        return addStrip
-    }
 
     function flashChannel(row) {
         const added = channels.itemAt(row) as ChannelStrip
@@ -63,9 +57,14 @@ Item {
             height: flick.height - (scroll.scrolling ? 8 : 0)
             spacing: 0
             // Largura sem a sobra repartida (canais de 64, inputs de 56).
-            readonly property real naturalWidth: scroll.channelCount * 70 + 50 + (scroll.inputCount > 0 ? 13 + scroll.inputCount * 62 : 0)
+            readonly property bool showsChannels: scroll.channelCount > 0
+            readonly property bool showsInputs: App.inputAudio.stripFilter !== 2 // NoStrips
+            readonly property real naturalWidth: scroll.channelCount * 70
+                                                 + (scroll.inputCount > 0 ? scroll.inputCount * 62 : 0)
+                                                 + (showsChannels && scroll.inputCount > 0 ? 13 : 0)
 
             MixerGroup {
+                visible: groups.showsChannels
                 height: groups.height
                 title: qsTr("CANAIS")
 
@@ -81,16 +80,10 @@ Item {
                         onEditRequested: mode => scroll.channelEditRequested(channelStrip, mode)
                     }
                 }
-                AddChannelStrip {
-                    id: addStrip
-                    height: parent.height
-                    alone: scroll.channelCount === 0
-                    onClicked: scroll.addRequested(addStrip)
-                }
             }
 
             Rectangle {
-                visible: App.inputAudio.stripFilter !== 2 // NoStrips
+                visible: groups.showsChannels && groups.showsInputs
                 width: 13
                 height: groups.height
                 color: "transparent"
@@ -98,7 +91,7 @@ Item {
             }
 
             MixerGroup {
-                visible: App.inputAudio.stripFilter !== 2
+                visible: groups.showsInputs
                 height: groups.height
                 title: qsTr("INPUTS · %1").arg(inputs.count)
                 header: InputFilterButton {}

@@ -100,7 +100,6 @@ qt_add_qml_module(fourclipui
         qml/TransitionsPage.qml
         qml/InputTransitionField.qml
         qml/AudioMeter.qml
-        qml/AddChannelStrip.qml
         qml/AudioChannelFooter.qml
         qml/AudioChannelNameField.qml
         qml/AudioChannelPopover.qml
