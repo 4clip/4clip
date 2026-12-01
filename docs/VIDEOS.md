@@ -7,6 +7,9 @@ própria. Não gravamos a tela.
 
 O primeiro vídeo nesse padrão é o `4clip-explainer`, de novembro de 2026, que está na home de
 4clip.io. Use-o como modelo: `~/4clip-conteudo/editor/src/explainer/`.
+O segundo, `src/natal/` (cantata de Natal, 32 s), mostra a versão curta: os cartões já entram
+prontos, sem o menu "+ Input", e o vídeo reusa `explainer/anim.ts`. É o melhor ponto de partida
+para vídeos de 30 s.
 
 **Por que não gravar a tela:** nas tentativas de gravação apareceram rosto, nome, pastas e
 notificações, os cliques ficaram lentos e o resultado precisou de muitos cortes. A animação sai
@@ -135,19 +138,39 @@ tempo, como num switcher de verdade.
 
 ## 7. Trilha original
 
-`music/trilha.py` gera tudo por síntese, sem nenhum sample de terceiros: um pad com acordes
-C–G–Am–F, bumbo, palma, hi-hat, baixo e arpejo a 100 BPM. Ele também faz o riser e o impacto da
-abertura, um whoosh em cada troca de título e o acorde final.
+`music/trilha.py` gera tudo por síntese, sem nenhum sample de terceiros: pad, bateria, baixo,
+arpejo e outros instrumentos, mais o riser e o golpe da abertura, um whoosh em cada troca de título e
+o acorde final. Como a trilha é nossa, não há risco de Content ID, de vídeo silenciado ou de receita
+desviada.
 
 ```bash
 cd ~/4clip-conteudo/editor
-python3 music/trilha.py public/trilha.wav 48 "5.2,9.4,13.0,16.6,21.0,27.6,31.2,35.6,39.6,43.4"
+python3 music/trilha.py public/trilha.wav 48 "5.2,9.4,13.0,16.6,21.0,27.6,31.2,35.6,39.6,43.4" --estilo recurso
+python3 music/trilha.py public/natal/trilha.wav 32 "2.8,5.0,8.8,12.2,15.6,20.0,23.6,27.4" --estilo natal
 ```
 
 - 2º argumento: a duração total (`T.total`).
 - 3º argumento: os tempos dos whooshes, que são os tempos de entrada dos títulos (`HEADLINES`) e do
   fecho (`T.endIn`). Mudou o roteiro? Gere a trilha de novo com os tempos novos.
-- Para mudar o clima, ajuste `BPM`, `CHORDS` e os volumes no próprio arquivo.
+- `--estilo`: o clima da trilha, de acordo com a série do vídeo (tabela abaixo).
+- `--semente N`: muda a sequência de acordes, o desenho do arpejo e a melodia dos sinos dentro do
+  estilo. A semente 0 é a versão base, e a mesma semente sempre gera a mesma trilha. **Use uma semente
+  nova a cada vídeo**, para dois vídeos da mesma série não soarem iguais. Anote a semente no
+  roteiro do vídeo.
+
+| Estilo | Clima | Para | Andamento e instrumentos |
+| --- | --- | --- | --- |
+| `recurso` | animado | série A (recursos), explainer | 100 BPM, Dó maior: pad, bumbo, palma, hi-hat, baixo e arpejo |
+| `natal` | festivo e calmo | Natal, cantatas | 76 BPM, Ré maior: pad mais cheio, sinos, celesta, guizos, bumbo leve e baixo longo; abre com um sino |
+| `dica` | calmo, lo-fi | série B (dicas), conteúdo de ensino | 84 BPM, Sol maior com swing: piano elétrico, aro, hi-hat, chiado de vinil |
+| `virada` | forte | culto da virada, congressos | 120 BPM, Mi maior: bumbo em todo tempo, baixo em colcheias, palma e arpejo |
+
+Amostras de cada estilo, em 32 s e já em −17 LUFS: `~/4clip-conteudo/musica/amostras/`.
+
+Para criar um estilo, acrescente uma entrada em `ESTILOS`, no começo do arquivo: andamento, tom
+(0 = Dó, 2 = Ré...), progressões em graus da escala maior e o peso de cada instrumento (0 desliga).
+O resto do código não muda. Para a Páscoa, por exemplo, vale um estilo próprio, mais solene, com
+sinos e sem guizos.
 
 ### Efeitos de interface
 
