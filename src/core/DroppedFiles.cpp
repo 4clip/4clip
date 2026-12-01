@@ -3,14 +3,44 @@
 #include "MediaItem.h"
 #include "SlideFiles.h"
 
-#include <QCollator>
 #include <QDir>
 #include <QFileInfo>
-#include <QLocale>
 
 #include <algorithm>
 
 namespace fourclip {
+
+namespace {
+
+// Comparação natural de strings: "2.jpg" vem antes de "10.jpg".
+// Implementação portável que não depende de locale do sistema.
+bool naturalLessThan(const QString &a, const QString &b)
+{
+    int i = 0, j = 0;
+    while (i < a.size() && j < b.size()) {
+        const QChar ca = a[i], cb = b[j];
+        if (ca.isDigit() && cb.isDigit()) {
+            // Extrai os números e compara numericamente
+            qsizetype numStartA = i, numStartB = j;
+            while (i < a.size() && a[i].isDigit())
+                ++i;
+            while (j < b.size() && b[j].isDigit())
+                ++j;
+            const qulonglong numA = QStringView(a).mid(numStartA, i - numStartA).toULongLong();
+            const qulonglong numB = QStringView(b).mid(numStartB, j - numStartB).toULongLong();
+            if (numA != numB)
+                return numA < numB;
+        } else {
+            if (ca != cb)
+                return ca < cb;
+            ++i;
+            ++j;
+        }
+    }
+    return a.size() < b.size();
+}
+
+} // namespace
 
 bool DroppedFiles::kindOf(const QString &path, InputKind::Value *kind)
 {
@@ -48,9 +78,7 @@ void DroppedFiles::addPath(const QString &path)
 void DroppedFiles::addFolder(const QString &path)
 {
     QStringList names = QDir(path).entryList(QDir::Files | QDir::Readable);
-    QCollator collator(QLocale::c());
-    collator.setNumericMode(true);
-    std::sort(names.begin(), names.end(), collator);
+    std::sort(names.begin(), names.end(), naturalLessThan);
 
     const qsizetype before = accepted.size();
     InputKind::Value kind;
