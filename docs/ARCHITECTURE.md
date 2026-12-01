@@ -593,6 +593,31 @@ proporção do projeto (`ObsThumbnails::setCanvas` refaz as texturas quando o fo
 miniaturas dos monitores só são desenhadas enquanto aparecem (o `ThumbnailView` assina a chave só
 visível), então o custo maior fica restrito a quando há um painel aberto.
 
+Custo em máquina fraca (primeiro teste no Windows, i5 de 6ª geração com GPU integrada): cada
+miniatura é a cena do input desenhada de novo, com o contexto gráfico da libobs preso, na thread
+da interface. Por isso: o ciclo é de 200 ms (5 por segundo); `ThumbnailRotation` (engine, puro,
+teste `tst_thumbnailrotation`) deixa no máximo 6 cartões por ciclo, revezando os outros (program,
+preview e rascunho entram sempre); cada quadro lido sai da GPU uma vez só; e o lado da miniatura
+segue a densidade da tela (`ThumbnailSizes::forKey(..., pixelRatio)`): numa tela comum, cartão de
+192 px e monitor de 640. Os medidores dos canais do mixer seguem a mesma ideia: o callback da
+libobs só grava atomics e `ObsAudioMixer::publishLevels` entrega um lote a cada 50 ms.
+
+Os menus da barra do Windows e do Linux (`AppMenuBar`) também caem por cima dos monitores:
+`ModalState.menusOpen` suspende o vídeo nativo sem contar como diálogo, para Configurações e
+Atalhos continuarem valendo dentro do menu aberto.
+
+## Log em arquivo e quedas
+
+No Windows o 4clip é um app de janela: o stderr não vai para lugar nenhum. `LogFile` (app, teste
+`tst_logfile`) recebe as mensagens do Qt (`qInstallMessageHandler`, sem tirar o tratador de antes)
+e grava em `LogFolder::path()` (`<dados>/logs`; no Windows `%APPDATA%\4clip\4clip\logs`), uma
+linha por mensagem, descarregada na hora; as 5 últimas sessões ficam (`4clip.log`, `4clip.1.log`...).
+As mensagens informativas da libobs (CPU, GPU, memória, formatos) vão para `fourclip.libobs`.
+`CrashDump` (platform; só Windows, com dbghelp) grava `4clip-crash-<data>.dmp` na mesma pasta numa
+exceção não tratada e numa mensagem fatal: o erro fatal da libobs (`base_set_crash_handler`, que
+por padrão chama `exit(0)` e fazia o 4clip sumir sem rastro) vira `qCFatal`, e o `LogFile` chama o
+minidump depois de gravar a linha. Ajuda › Abrir pasta de logs (`AppMenu.openLogsFolder`).
+
 ## Luma key (fundo preto)
 
 Letra clara sobre fundo **preto** (comum nas configurações do Meu Hinário) não sai com o chroma

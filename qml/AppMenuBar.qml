@@ -20,6 +20,9 @@ MenuBar {
             border.color: Theme.panelBorder
         }
         delegate: BarItem {}
+        // O vídeo nativo dos monitores fica por cima do QML: suspenso enquanto o menu está aberto.
+        onAboutToShow: ModalState.menusOpen += 1
+        onAboutToHide: ModalState.menusOpen -= 1
     }
 
     component BarItem: MenuItem {
