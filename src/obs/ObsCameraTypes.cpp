@@ -23,11 +23,13 @@ QString sessionPreset(QSize size)
 
 bool applyResolution(obs_data_t *settings, const QString &wanted, const QStringList &supported)
 {
-    const QString resolution = CameraResolution::effective(wanted, supported);
+    QString resolution = CameraResolution::effective(wanted, supported);
+    const bool accepted = resolution == wanted;
     if (resolution == CameraResolution::automatic())
-        return wanted == CameraResolution::automatic();
-    ObsPlatform::setCameraResolution(settings, CameraResolution::size(resolution));
-    return true;
+        resolution = ObsPlatform::automaticCameraResolution(supported);
+    if (resolution != CameraResolution::automatic())
+        ObsPlatform::setCameraResolution(settings, CameraResolution::size(resolution));
+    return accepted;
 }
 
 } // namespace fourclip::ObsCameraTypes

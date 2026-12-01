@@ -31,9 +31,9 @@ bool isCameraType(const char *unversionedId);
 QString sessionPreset(QSize size);
 
 // Grava em `settings` da câmera a resolução que vai ao plugin: `wanted` (id de CameraResolution)
-// se o aparelho a aceita (`supported`), no formato do sistema (ObsPlatform); senão nada (a automática, o
-// padrão do plugin), porque o plugin recusaria o preset e a câmera ficaria preta. Devolve false
-// quando a pedida não foi aceita e caiu na automática.
+// se o aparelho a aceita (`supported`), no formato do sistema (ObsPlatform); senão a automática
+// do sistema (ObsPlatform::automaticCameraResolution), porque o plugin recusaria o preset e a
+// câmera ficaria preta. Devolve false quando a pedida não foi aceita e caiu na automática.
 bool applyResolution(obs_data_t *settings, const QString &wanted, const QStringList &supported);
 
 } // namespace ObsCameraTypes

@@ -46,4 +46,20 @@ QString effective(const QString &id, const QStringList &supported)
     return known().contains(id) && supported.contains(id) ? id : automatic();
 }
 
+QString closestTo(QSize target, const QStringList &supported)
+{
+    const qint64 wanted = qint64(target.width()) * target.height();
+    QString above;
+    // known() vai da maior para a menor: a primeira que cabe é a maior abaixo (ou a igual).
+    for (const QString &id : known()) {
+        if (!supported.contains(id))
+            continue;
+        const QSize candidate = size(id);
+        if (qint64(candidate.width()) * candidate.height() <= wanted)
+            return id;
+        above = id;
+    }
+    return above.isEmpty() ? automatic() : above;
+}
+
 } // namespace fourclip::CameraResolution

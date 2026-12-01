@@ -3,7 +3,7 @@
 #include "CameraResolution.h"
 #include "ObsPlatformNames.h"
 
-#include <obs.h>
+#include <obs.hpp>
 
 namespace fourclip {
 namespace PlatformDevices {
@@ -47,12 +47,46 @@ QString defaultCameraId()
     return all.isEmpty() ? QString() : all.constFirst().id;
 }
 
-// O DirectShow só diz os formatos de uma câmera aberta: as resoluções conhecidas valem todas, e a
-// que o aparelho recusar fica preta até o operador trocar (limitação do Windows por enquanto).
+namespace {
+
+// As resoluções da lista "resolution" do win-dshow para a câmera `id`: o plugin preenche a lista
+// pelos formatos do aparelho quando a câmera é escolhida nas propriedades (o callback de mudança
+// de "video_device_id"), sem abrir a câmera.
+QStringList deviceResolutions(const QString &id)
+{
+    obs_properties_t *properties = obs_get_source_properties(ObsPlatformNames::CameraTypes.front());
+    if (!properties)
+        return {};
+    OBSDataAutoRelease settings = obs_data_create();
+    obs_data_set_string(settings, ObsPlatformNames::CameraDeviceSetting, id.toUtf8().constData());
+    obs_properties_apply_settings(properties, settings);
+    QStringList result;
+    obs_property_t *list = obs_properties_get(properties, "resolution");
+    const size_t count = list ? obs_property_list_item_count(list) : 0;
+    for (size_t index = 0; index < count; ++index)
+        result.append(QString::fromUtf8(obs_property_list_item_string(list, index)));
+    obs_properties_destroy(properties);
+    return result;
+}
+
+} // namespace
+
 QStringList cameraResolutions(const QString &deviceId)
 {
     const QString id = deviceId == QLatin1String("default") ? defaultCameraId() : deviceId;
-    return id.isEmpty() ? QStringList() : CameraResolution::known();
+    if (id.isEmpty())
+        return {};
+    const QStringList offered = deviceResolutions(id);
+    // Lista vazia (plugin de outra versão, aparelho sem formatos declarados): todas as conhecidas,
+    // como antes; a que o aparelho recusar fica preta até o operador trocar.
+    if (offered.isEmpty())
+        return CameraResolution::known();
+    QStringList result;
+    for (const QString &resolution : CameraResolution::known()) {
+        if (offered.contains(resolution))
+            result.append(resolution);
+    }
+    return result;
 }
 
 QList<DeviceInfo> displays()

@@ -1,6 +1,8 @@
 // Compilado como Objective-C++ no macOS (os cabeçalhos da libobs usam `id`).
 #include "ObsPlatform.h"
 
+#include "CameraResolution.h"
+
 #include "ObsCameraTypes.h"
 
 #include <QCoreApplication>
@@ -46,6 +48,11 @@ void setCameraResolution(obs_data_t *settings, QSize size)
 {
     obs_data_set_bool(settings, "use_preset", true);
     obs_data_set_string(settings, "preset", ObsCameraTypes::sessionPreset(size).toUtf8().constData());
+}
+
+QString automaticCameraResolution(const QStringList &)
+{
+    return CameraResolution::automatic();
 }
 
 } // namespace fourclip::ObsPlatform

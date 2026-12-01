@@ -23,6 +23,20 @@ private:
     }
 
 private slots:
+    // A automática do Windows: a igual ao canvas; senão a maior abaixo; senão a menor acima.
+    void closestResolutionToTheCanvas()
+    {
+        const QSize canvas(1920, 1080);
+        const QString fullHd = QStringLiteral("1920x1080");
+        const QString hd = QStringLiteral("1280x720");
+        const QString uhd = QStringLiteral("3840x2160");
+        QCOMPARE(CameraResolution::closestTo(canvas, {uhd, fullHd, hd}), fullHd);
+        QCOMPARE(CameraResolution::closestTo(canvas, {uhd, hd, QStringLiteral("640x480")}), hd);
+        QCOMPARE(CameraResolution::closestTo(canvas, {uhd}), uhd);
+        QCOMPARE(CameraResolution::closestTo(canvas, {QStringLiteral("800x600")}), CameraResolution::automatic());
+        QCOMPARE(CameraResolution::closestTo(canvas, {}), CameraResolution::automatic());
+    }
+
     // Preset antigo (sem a chave): Ajustar, sem a margem de 8% de antes.
     void missingKeyIsFit() { QCOMPARE(FrameFits::of(inputOf(InputKind::Camera)), FrameFit::Fit); }
 

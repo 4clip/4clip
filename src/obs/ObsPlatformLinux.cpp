@@ -1,5 +1,7 @@
 #include "ObsPlatform.h"
 
+#include "CameraResolution.h"
+
 #include <QCoreApplication>
 #include <QDir>
 #include <QStandardPaths>
@@ -88,6 +90,11 @@ void setCameraResolution(obs_data_t *settings, QSize size)
     const quint64 packed = (quint64(size.width()) << PackShift) | (quint64(size.height()) & PackMask);
     obs_data_set_int(settings, "resolution", static_cast<long long>(packed));
     obs_data_set_int(settings, "framerate", AnyFramerate);
+}
+
+QString automaticCameraResolution(const QStringList &)
+{
+    return CameraResolution::automatic();
 }
 
 } // namespace fourclip::ObsPlatform
