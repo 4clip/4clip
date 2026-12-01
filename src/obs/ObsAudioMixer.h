@@ -21,7 +21,7 @@ namespace fourclip {
 class ObsAudioMixer
 {
 public:
-    // Níveis de um canal, em dBFS. Atenção: chega na thread de áudio da libobs.
+    // Níveis de um canal, em dBFS. Chamado por publishLevels, na thread do Qt.
     using LevelsCallback = std::function<void(AudioChannelId channel, double leftDb, double rightDb)>;
 
     explicit ObsAudioMixer(LevelsCallback onLevels);
@@ -51,6 +51,11 @@ public:
     // (interface reconectada) ou caído.
     void reapplyMonitoring(const QStringList &devices);
 
+    // Entrega os níveis medidos desde a última vez: um por canal que mediu e um do Master.
+    // Chamar num timer da thread do Qt. O medidor da libobs dispara ~47 vezes por segundo por
+    // canal; repassar cada um (e o Master a cada canal) enchia a fila da interface de eventos.
+    void publishLevels() const;
+
     // Saídas de áudio do computador onde a libobs consegue monitorar.
     static QList<DeviceInfo> outputDevices();
 
@@ -68,13 +73,13 @@ private:
         OBSVolMeter meter;
         std::atomic<float> leftDb{-60.0f};
         std::atomic<float> rightDb{-60.0f};
+        mutable std::atomic<bool> measured{false}; // mediu desde o último publishLevels
     };
 
     static void onMeter(void *data, const float magnitude[], const float peak[], const float inputPeak[]);
     Strip *strip(AudioChannelId channel) const;
     uint32_t freeOutputChannel() const;
     static void release(Strip &strip);
-    void report(const Strip &strip) const;
     void reportMaster() const;
     std::unique_ptr<Strip> createStrip(const AudioChannel &channel, uint32_t outputChannel);
     void apply(Strip &strip) const;

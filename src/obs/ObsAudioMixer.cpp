@@ -210,18 +210,26 @@ QList<DeviceInfo> ObsAudioMixer::outputDevices()
     return devices;
 }
 
+// Thread de áudio da libobs: só grava atomics (publishLevels entrega na thread do Qt).
 void ObsAudioMixer::onMeter(void *data, const float[], const float peak[], const float[])
 {
     auto *strip = static_cast<Strip *>(data);
     strip->leftDb = clampDb(peak[0]);
     strip->rightDb = clampDb(peak[1]);
-    strip->owner->report(*strip);
-    strip->owner->reportMaster();
+    strip->measured = true;
 }
 
-void ObsAudioMixer::report(const Strip &strip) const
+void ObsAudioMixer::publishLevels() const
 {
-    m_onLevels(strip.id, strip.leftDb.load(), strip.rightDb.load());
+    bool anyMeasured = false;
+    for (const std::unique_ptr<Strip> &strip : m_strips) {
+        if (!strip->measured.exchange(false))
+            continue;
+        anyMeasured = true;
+        m_onLevels(strip->id, strip->leftDb.load(), strip->rightDb.load());
+    }
+    if (anyMeasured)
+        reportMaster();
 }
 
 void ObsAudioMixer::reportMaster() const

@@ -12,11 +12,18 @@ namespace fourclip {
 namespace ThumbnailSizes {
 
 // Lado maior de cada miniatura (a largura num projeto deitado, a altura num vertical).
+// Lados numa tela Retina (pixelRatio 2). Numa tela comum (1) a miniatura cai pela metade, até o
+// mínimo: o cartão tem ~180 px lógicos. Copiar 4x mais pixels do que a tela mostra pesa numa GPU
+// integrada (cada miniatura sai da GPU para a memória).
 inline constexpr int CardSide = 320;
 inline constexpr int MonitorSide = 1280; // ~o tamanho do monitor numa tela Retina
+inline constexpr int MinCardSide = 192;
+inline constexpr int MinMonitorSide = 640;
+inline constexpr double ReferencePixelRatio = 2.0;
 
 // `key`: a chave do ThumbnailHost (input, ProgramThumbnailKey, PreviewThumbnailKey...).
-QSize forKey(int key, QSize canvas);
+// `pixelRatio`: devicePixelRatio da tela principal.
+QSize forKey(int key, QSize canvas, double pixelRatio = ReferencePixelRatio);
 
 } // namespace ThumbnailSizes
 } // namespace fourclip

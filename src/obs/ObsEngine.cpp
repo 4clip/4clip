@@ -9,6 +9,8 @@
 #include "ObsScaleFilter.h"
 #include "VideoFormats.h"
 
+#include <QGuiApplication>
+#include <QScreen>
 #include <QStringList>
 
 #include <functional>
@@ -22,9 +24,18 @@ constexpr int ProgressIntervalMs = 16;
 constexpr int TransitionWaitIntervalMs = 10; // o vídeo do stinger abrindo: confere a cada quadro
 constexpr int StatsIntervalMs = 1000;
 constexpr double UnknownGpu = -1.0;
-constexpr int ThumbnailIntervalMs = 100; // 10 quadros por segundo bastam para a grade
+// 5 quadros por segundo bastam para a grade. Cada ciclo desenha cenas com o contexto gráfico da
+// libobs preso, na thread da interface: numa GPU integrada, 10 por segundo pesam no vídeo.
+constexpr int ThumbnailIntervalMs = 200;
 constexpr int FadeToBlackMs = 500;
 constexpr int MediaPollIntervalMs = 250; // tempo restante e barra de progresso fluidos o bastante
+
+// Densidade da tela principal, para o tamanho das miniaturas (1 sem tela: testes, offscreen).
+double screenPixelRatio()
+{
+    const QScreen *screen = QGuiApplication::primaryScreen();
+    return screen ? screen->devicePixelRatio() : 1.0;
+}
 
 } // namespace
 
@@ -69,6 +80,7 @@ ObsEngine::~ObsEngine()
     m_statsTimer.stop();
     m_mediaTimer.stop();
     m_thumbnailTimer.stop();
+    m_channelMeterTimer.stop();
     m_meterTimer.stop();
     m_blackFade.stop();
 }
@@ -89,7 +101,7 @@ bool ObsEngine::initialize(const Options &options, QString *error)
         [this](const QString &message) { emit errorOccurred(message); });
     // Callbacks da libobs chegam em outras threads: tudo volta para a thread do Qt.
     createTransitions();
-    m_obs->thumbnails = std::make_unique<ObsThumbnails>(QSize(m_format.width, m_format.height));
+    m_obs->thumbnails = std::make_unique<ObsThumbnails>(QSize(m_format.width, m_format.height), screenPixelRatio());
     createAudio(options.audioSinks);
     createRecorder();
 
@@ -519,7 +531,8 @@ void ObsEngine::publishThumbnails()
             return m_obs->draft.source();
         return m_obs->scenes.sceneSource(key == PreviewThumbnailKey ? m_preview : key);
     };
-    for (const auto &[key, image] : m_obs->thumbnails->capture(sourceFor))
+    const QList<int> due = m_obs->thumbnailRotation.next(m_obs->thumbnails->keys());
+    for (const auto &[key, image] : m_obs->thumbnails->capture(sourceFor, due))
         emit thumbnailReady(key, image);
 }
 

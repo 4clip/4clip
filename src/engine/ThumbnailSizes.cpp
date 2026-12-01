@@ -21,12 +21,21 @@ int even(int length)
     return std::max(2, length - length % 2);
 }
 
+// O lado da chave para a densidade da tela, entre o mínimo e o da tela Retina.
+int sideFor(int key, double pixelRatio)
+{
+    const int full = isMonitor(key) ? MonitorSide : CardSide;
+    const int minimum = isMonitor(key) ? MinMonitorSide : MinCardSide;
+    const double ratio = std::clamp(pixelRatio, 1.0, ReferencePixelRatio) / ReferencePixelRatio;
+    return std::max(minimum, static_cast<int>(full * ratio));
+}
+
 } // namespace
 
-QSize forKey(int key, QSize canvas)
+QSize forKey(int key, QSize canvas, double pixelRatio)
 {
     const QSize frame = canvas.isEmpty() ? Fallback : canvas;
-    const int side = isMonitor(key) ? MonitorSide : CardSide;
+    const int side = sideFor(key, pixelRatio);
     if (frame.width() >= frame.height())
         return {side, even(side * frame.height() / frame.width())};
     return {even(side * frame.width() / frame.height()), side};

@@ -23,8 +23,9 @@ public:
 
 } // namespace
 
-ObsThumbnails::ObsThumbnails(QSize canvas)
+ObsThumbnails::ObsThumbnails(QSize canvas, double pixelRatio)
     : m_canvas(canvas)
+    , m_pixelRatio(pixelRatio)
 {
 }
 
@@ -70,7 +71,7 @@ QList<int> ObsThumbnails::keys() const
     return keys;
 }
 
-QList<QPair<int, QImage>> ObsThumbnails::capture(const SourceForKey &sourceFor)
+QList<QPair<int, QImage>> ObsThumbnails::capture(const SourceForKey &sourceFor, const QList<int> &due)
 {
     QList<QPair<int, QImage>> frames;
     GraphicsScope graphics;
@@ -78,7 +79,8 @@ QList<QPair<int, QImage>> ObsThumbnails::capture(const SourceForKey &sourceFor)
         QImage image = read(slot);
         if (!image.isNull())
             frames.append({key, std::move(image)});
-        render(slot, key, key == ProgramThumbnailKey ? nullptr : sourceFor(key));
+        if (due.contains(key))
+            render(slot, key, key == ProgramThumbnailKey ? nullptr : sourceFor(key));
     }
     return frames;
 }
@@ -86,7 +88,7 @@ QList<QPair<int, QImage>> ObsThumbnails::capture(const SourceForKey &sourceFor)
 ObsThumbnails::Slot ObsThumbnails::createSlot(int key) const
 {
     Slot slot;
-    slot.size = ThumbnailSizes::forKey(key, m_canvas);
+    slot.size = ThumbnailSizes::forKey(key, m_canvas, m_pixelRatio);
     slot.render = gs_texrender_create(GS_BGRA, GS_ZS_NONE);
     slot.stage = gs_stagesurface_create(static_cast<uint32_t>(slot.size.width()),
                                         static_cast<uint32_t>(slot.size.height()), GS_BGRA);
@@ -100,10 +102,11 @@ void ObsThumbnails::destroySlot(Slot &slot)
     slot = {};
 }
 
-QImage ObsThumbnails::read(Slot &slot) const
+QImage ObsThumbnails::read(Slot &slot)
 {
     if (!slot.staged)
         return {};
+    slot.staged = false; // lida uma vez: até desenhar de novo, não há quadro novo
 
     uint8_t *data = nullptr;
     uint32_t lineSize = 0;

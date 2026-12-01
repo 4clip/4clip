@@ -213,6 +213,9 @@ void AudioModel::setLevels(AudioChannelId channel, double leftDb, double rightDb
         return;
 
     Strip &strip = m_strips[row];
+    // Silêncio chega a cada lote (-60 dB repetido): sem mudança, os medidores do QML não reavaliam.
+    if (strip.levelLeftDb == leftDb && strip.levelRightDb == rightDb)
+        return;
     strip.levelLeftDb = leftDb;
     strip.levelRightDb = rightDb;
     notify(row, {LevelLeftRole, LevelRightRole});

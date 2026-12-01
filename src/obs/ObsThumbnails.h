@@ -26,7 +26,8 @@ public:
 
     // Tamanho de cada chave pela proporção do projeto (ThumbnailSizes): cartões pequenos, preview e
     // program grandes. Trocar o canvas refaz as texturas.
-    explicit ObsThumbnails(QSize canvas);
+    // `pixelRatio`: densidade da tela principal (ThumbnailSizes::forKey).
+    ObsThumbnails(QSize canvas, double pixelRatio);
     ~ObsThumbnails();
     ObsThumbnails(const ObsThumbnails &) = delete;
     ObsThumbnails &operator=(const ObsThumbnails &) = delete;
@@ -36,7 +37,9 @@ public:
     bool isEmpty() const { return m_slots.empty(); }
     QList<int> keys() const;
 
-    QList<QPair<int, QImage>> capture(const SourceForKey &sourceFor);
+    // Entrega o que foi desenhado no ciclo anterior e desenha só as chaves de `due`
+    // (ThumbnailRotation): cada chave desenhada sai no ciclo seguinte.
+    QList<QPair<int, QImage>> capture(const SourceForKey &sourceFor, const QList<int> &due);
 
 private:
     struct Slot
@@ -49,10 +52,11 @@ private:
 
     Slot createSlot(int key) const;
     static void destroySlot(Slot &slot);
-    QImage read(Slot &slot) const;
+    static QImage read(Slot &slot);
     void render(Slot &slot, int key, obs_source_t *source) const;
 
     QSize m_canvas;
+    double m_pixelRatio;
     std::map<int, Slot> m_slots;
 };
 

@@ -244,6 +244,18 @@ private slots:
         QCOMPARE(channels->data(index, AudioModel::LevelLeftRole).toDouble(), -20.0);
     }
 
+    // O motor manda um lote a cada 50 ms mesmo em silêncio: nível repetido não avisa o QML.
+    void repeatedLevelsDoNotNotify()
+    {
+        const AudioChannelId desk = channels->idAt(DeskRow);
+        channels->setLevels(desk, -60.0, -60.0);
+        QSignalSpy changed(channels, &QAbstractItemModel::dataChanged);
+        channels->setLevels(desk, -60.0, -60.0);
+        QCOMPARE(changed.count(), 0);
+        channels->setLevels(desk, -60.0, -40.0);
+        QCOMPARE(changed.count(), 1);
+    }
+
     void audibleOnAirNeedsSoundMasterAndNoMute()
     {
         channels->setLevels(channels->idAt(PulpitRow), -20.0, -20.0);

@@ -33,6 +33,7 @@
 #include "ObsThumbnails.h"
 #include "ObsTransitionSet.h"
 #include "ObsVideoReset.h"
+#include "ThumbnailRotation.h"
 
 #include <memory>
 
@@ -75,6 +76,7 @@ struct ObsEngine::Parts
     ObsDraftPreview draft{factory, displays}; // prévia do "Adicionar input", fora de `scenes`
     ObsShownInputs shown; // segura cenas de `scenes`: sai antes delas
     std::unique_ptr<ObsThumbnails> thumbnails;
+    ThumbnailRotation thumbnailRotation{ThumbnailRotation::DefaultCardsPerCycle};
     std::unique_ptr<ObsAudioMixer> audio;
     ObsDeviceProbe probe; // escuta de aparelhos, fora das mixagens
     std::unique_ptr<AudioMixOutputs> audioOutputs; // buses e fones em dispositivos (raw callbacks)

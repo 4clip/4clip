@@ -27,10 +27,11 @@ AudioChannel gated(AudioChannel channel)
 
 void ObsEngine::createAudio(const AudioSinkFactory &sinks)
 {
-    m_obs->audio = std::make_unique<ObsAudioMixer>([this](AudioChannelId channel, double left, double right) {
-        QMetaObject::invokeMethod(
-            this, [this, channel, left, right] { emit audioLevels(channel, left, right); }, Qt::QueuedConnection);
-    });
+    m_obs->audio = std::make_unique<ObsAudioMixer>(
+        [this](AudioChannelId channel, double left, double right) { emit audioLevels(channel, left, right); });
+    m_channelMeterTimer.setInterval(MeterIntervalMs);
+    connect(&m_channelMeterTimer, &QTimer::timeout, this, [this] { m_obs->audio->publishLevels(); });
+    m_channelMeterTimer.start();
     const int sampleRate = m_obs->runtime.audioSampleRate();
     // Fones no Master ouvem o Master do 4clip (depois do limiter); os buses vêm da libobs.
     audio_t *master = m_obs->masterBus->audio();

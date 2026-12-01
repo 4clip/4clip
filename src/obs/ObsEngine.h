@@ -207,6 +207,7 @@ private:
     QTimer m_statsTimer;
     QTimer m_mediaTimer;
     QTimer m_thumbnailTimer;
+    QTimer m_channelMeterTimer; // medidores dos canais do mixer, em lote
     QTimer m_meterTimer; // medidores por input, só com pedido
     QTimer m_probeTimer; // escuta de aparelhos (Novo canal de áudio), só enquanto ligada
     QVariantAnimation m_blackFade;

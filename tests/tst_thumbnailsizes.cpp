@@ -27,6 +27,17 @@ private slots:
         QCOMPARE(ThumbnailSizes::forKey(3, QSize(1440, 1080)), QSize(320, 240));
         QCOMPARE(ThumbnailSizes::forKey(3, QSize()), QSize(320, 180)); // sem canvas: 16:9
     }
+
+    // Tela comum (Windows a 100%): metade dos pixels de cada lado, até o mínimo do cartão.
+    void shrinkOnLowDensityScreens()
+    {
+        const QSize hd(1920, 1080);
+        QCOMPARE(ThumbnailSizes::forKey(ProgramThumbnailKey, hd, 1.0), QSize(640, 360));
+        QCOMPARE(ThumbnailSizes::forKey(7, hd, 1.0), QSize(192, 108));
+        QCOMPARE(ThumbnailSizes::forKey(ProgramThumbnailKey, hd, 1.5), QSize(960, 540));
+        QCOMPARE(ThumbnailSizes::forKey(7, hd, 1.5), QSize(240, 134));
+        QCOMPARE(ThumbnailSizes::forKey(7, hd, 3.0), QSize(320, 180)); // nunca acima da Retina
+    }
 };
 
 QTEST_MAIN(TestThumbnailSizes)

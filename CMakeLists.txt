@@ -711,6 +711,8 @@ qt_add_qml_module(fourclipui
         src/engine/MasterBusFeed.h
         src/engine/ThumbnailSizes.cpp
         src/engine/ThumbnailSizes.h
+        src/engine/ThumbnailRotation.cpp
+        src/engine/ThumbnailRotation.h
         src/engine/NdiSourceInfo.h
         src/engine/PluginOutputs.cpp
         src/engine/PluginOutputs.h
