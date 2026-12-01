@@ -145,6 +145,28 @@ private slots:
         QCOMPARE(ovi.range, VIDEO_RANGE_PARTIAL);
     }
 
+    // obs_reset_video joga fora a fila de tarefas de vídeo: uma captura de miniatura enfileirada
+    // nessa hora não pode ficar presa. Trocas em vários momentos do ciclo de 200 ms, e as
+    // miniaturas ainda chegam depois.
+    void thumbnailsSurviveVideoResets()
+    {
+        constexpr int Resets = 24;
+        constexpr int StepMs = 37; // anda pelo ciclo das miniaturas
+        constexpr int ThumbnailWaitMs = 3000;
+        engine->setThumbnailKeys({ProgramThumbnailKey, PictureInput});
+        for (int round = 0; round < Resets; ++round) {
+            QTest::qWait((round * StepMs) % 200);
+            const bool rec601 = round % 2 == 0;
+            engine->setVideoFormat(rec601 ? withColor(VideoColor::Space::Rec601, VideoColor::Range::Full)
+                                          : VideoFormat{},
+                                   {});
+        }
+        engine->setVideoFormat(VideoFormat{}, {});
+        QSignalSpy thumbnails(engine.get(), &Engine::thumbnailReady);
+        QVERIFY(thumbnails.wait(ThumbnailWaitMs));
+        engine->setThumbnailKeys({});
+    }
+
     // Só a cor: o vídeo é refeito, mas a fonte do input é a mesma (mídias não recomeçam). Outra
     // resolução refaz a fonte.
     void colorChangeKeepsTheSources()

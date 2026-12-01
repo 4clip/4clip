@@ -75,6 +75,14 @@ int percentFromDb(double db)
     return int(std::lround(percent));
 }
 
+double meterStep(double db)
+{
+    constexpr double StepsPerDb = 2.0;
+    if (!std::isfinite(db) || db <= MinDb)
+        return MinDb;
+    return std::round(db * StepsPerDb) / StepsPerDb;
+}
+
 } // namespace AudioVolume
 
 } // namespace fourclip

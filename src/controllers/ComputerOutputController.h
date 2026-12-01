@@ -70,7 +70,6 @@ public:
     QString resolvedDevice() const;
     // Confere agora as saídas e a padrão do sistema.
     void check();
-    // Só a padrão do sistema (timer). Se ela não mudou, não enumera as saídas.
 
 signals:
     void changed();
@@ -78,6 +77,7 @@ signals:
     void noticeRaised(const QString &message);
 
 private:
+    // Só a padrão do sistema (timer). Se ela não mudou, não enumera as saídas.
     void watchDefault();
     void send();
     void save();

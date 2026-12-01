@@ -60,6 +60,9 @@ inline constexpr double MaxPercent = 100.0;
 double dbFromPercent(double percent);
 // Arredondado; acima de 0 dB fica em 100 (o fader passa de 0 dB, a escala do vMix não).
 int percentFromDb(double db);
+// Nível de medidor em degraus de 0,5 dB (menos de meio pixel na barra), com MinDb no silêncio e
+// no inválido: ruído de fundo variando centésimos de dB não acorda a interface a cada lote.
+double meterStep(double db);
 
 } // namespace AudioVolume
 

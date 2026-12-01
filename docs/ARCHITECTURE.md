@@ -596,7 +596,9 @@ visível), então o custo maior fica restrito a quando há um painel aberto.
 Custo em máquina fraca (primeiro teste no Windows, i5 de 6ª geração com GPU integrada): cada
 miniatura é a cena do input desenhada de novo, com o contexto gráfico da libobs preso. A captura
 roda na thread de vídeo (`obs_queue_task` de gráfico); a interface só recebe a imagem pronta, porque
-esperar o Present do Direct3D na thread do Qt trava o Windows. Por isso: o ciclo é de 200 ms (5 por
+esperar o Present do Direct3D na thread do Qt trava o Windows. Como `obs_reset_video` joga fora a fila de
+tarefas de vídeo, `ObsEngine::finishPendingThumbnails` espera a captura pendente antes de refazer o
+vídeo e ao sair (teste `tst_obsvideo`). Por isso: o ciclo é de 200 ms (5 por
 segundo); `ThumbnailRotation` (engine, puro,
 teste `tst_thumbnailrotation`) deixa no máximo 6 cartões por ciclo, revezando os outros (program,
 preview e rascunho entram sempre); cada quadro lido sai da GPU uma vez só; e o lado da miniatura

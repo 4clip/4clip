@@ -212,11 +212,8 @@ void AudioModel::setLevels(AudioChannelId channel, double leftDb, double rightDb
     if (!validRow(row))
         return;
 
-    const auto roundMeterDb = [](double db) {
-        return (!std::isfinite(db) || db <= MinDb) ? MinDb : std::round(db * 2.0) / 2.0;
-    };
-    leftDb = roundMeterDb(leftDb);
-    rightDb = roundMeterDb(rightDb);
+    leftDb = AudioVolume::meterStep(leftDb);
+    rightDb = AudioVolume::meterStep(rightDb);
 
     Strip &strip = m_strips[row];
     // Silêncio e oscilações menores que 0,5 dB chegam a cada lote: sem mudança visível, não reavalia.
