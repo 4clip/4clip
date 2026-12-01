@@ -67,14 +67,16 @@ Rectangle {
         anchors.margins: 2
         spacing: 0
 
-        Item {
+        Rectangle {
             id: thumb
             Layout.fillWidth: true
             Layout.preferredHeight: width * 9 / 16
+            color: Theme.video
             clip: true
 
             VideoView {
                 anchors.fill: parent
+                visible: !App.thumbnails.available
                 inputId: card.inputId
                 compact: true
             }

@@ -3,6 +3,8 @@
 #include "Engine.h"
 #include "Logging.h"
 
+#include <QMediaDevices>
+
 namespace fourclip {
 
 namespace {
@@ -24,10 +26,16 @@ AudioOutputGuard::AudioOutputGuard(Engine *engine, QObject *parent)
 {
     m_timer.setInterval(CheckIntervalMs);
     connect(&m_timer, &QTimer::timeout, this, &AudioOutputGuard::check);
+    auto *system = new QMediaDevices(this);
+    connect(system, &QMediaDevices::audioOutputsChanged, this, [this] {
+        m_presentKnown = false;
+        check();
+    });
 }
 
 void AudioOutputGuard::follow(const AudioSettings &settings)
 {
+    m_presentKnown = false;
     const QStringList usedBefore = m_settings.usedDevices();
     m_settings = settings;
     const QList<AudioDeviceWatch::Change> changes = m_watch.update(m_settings.usedDevices(), presentDevices());
@@ -74,12 +82,15 @@ void AudioOutputGuard::retry(const QString &device)
 
 QStringList AudioOutputGuard::presentDevices() const
 {
-    QStringList ids;
+    if (m_presentKnown)
+        return m_presentIds;
+    m_presentIds.clear();
     if (m_engine) {
         for (const DeviceInfo &device : m_engine->audioOutputDevices())
-            ids.append(device.id);
+            m_presentIds.append(device.id);
     }
-    return ids;
+    m_presentKnown = true;
+    return m_presentIds;
 }
 
 void AudioOutputGuard::reapply(const QStringList &devices)

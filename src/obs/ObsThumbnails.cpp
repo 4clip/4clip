@@ -39,6 +39,12 @@ void ObsThumbnails::setCanvas(QSize canvas)
     setKeys(current);
 }
 
+bool ObsThumbnails::isEmpty() const
+{
+    const QMutexLocker lock(&m_slotsMutex);
+    return m_slots.empty();
+}
+
 ObsThumbnails::~ObsThumbnails()
 {
     setKeys({});
@@ -47,6 +53,7 @@ ObsThumbnails::~ObsThumbnails()
 void ObsThumbnails::setKeys(const QList<int> &keys)
 {
     const std::set<int> wanted(keys.cbegin(), keys.cend());
+    const QMutexLocker lock(&m_slotsMutex);
     GraphicsScope graphics;
 
     for (auto it = m_slots.begin(); it != m_slots.end();) {
@@ -65,6 +72,7 @@ void ObsThumbnails::setKeys(const QList<int> &keys)
 
 QList<int> ObsThumbnails::keys() const
 {
+    const QMutexLocker lock(&m_slotsMutex);
     QList<int> keys;
     for (const auto &[key, slot] : m_slots)
         keys.append(key);
@@ -74,6 +82,7 @@ QList<int> ObsThumbnails::keys() const
 QList<QPair<int, QImage>> ObsThumbnails::capture(const SourceForKey &sourceFor, const QList<int> &due)
 {
     QList<QPair<int, QImage>> frames;
+    const QMutexLocker lock(&m_slotsMutex);
     GraphicsScope graphics;
     for (auto &[key, slot] : m_slots) {
         QImage image = read(slot);

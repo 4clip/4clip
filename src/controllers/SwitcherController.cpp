@@ -23,8 +23,12 @@ SwitcherController::SwitcherController(Engine *engine, const InputModel *inputs,
     connect(transitions, &TransitionsController::buttonsChanged, this, &SwitcherController::onButtonsChanged);
     connect(this, &SwitcherController::previewIdChanged, this, &SwitcherController::refreshQuickPlayTransition);
     connect(this, &SwitcherController::transitionsChanged, this, &SwitcherController::refreshQuickPlayTransition);
-    // A transição própria do input em preview pode mudar nas propriedades dele.
-    connect(inputs, &InputModel::dataChanged, this, &SwitcherController::refreshQuickPlayTransition);
+    // A transição própria do input em preview pode mudar nas propriedades dele (replace: roles vazio).
+    connect(inputs, &InputModel::dataChanged, this,
+            [this](const QModelIndex &, const QModelIndex &, const QList<int> &roles) {
+                if (roles.isEmpty())
+                    refreshQuickPlayTransition();
+            });
     connect(inputs, &InputModel::modelReset, this, &SwitcherController::refreshQuickPlayTransition);
     refreshQuickPlayTransition();
 

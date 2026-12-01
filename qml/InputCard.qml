@@ -83,12 +83,13 @@ Rectangle {
     readonly property int thumbInset: 2
 
     // Miniatura dentro da borda; os cantos arredondados vêm do CardFrame, por cima.
-    Item {
+    Rectangle {
         id: thumb
         x: card.thumbInset
         y: card.thumbInset
         width: parent.width - 2 * card.thumbInset
         height: Math.round(width * 9 / 16)
+        color: Theme.video
 
         Accessible.role: Accessible.Button
         Accessible.name: qsTr("Mandar %1 ao preview").arg(card.name)
@@ -98,6 +99,7 @@ Rectangle {
 
         VideoView {
             anchors.fill: parent
+            visible: !App.thumbnails.available
             inputId: card.inputId
             compact: true
         }

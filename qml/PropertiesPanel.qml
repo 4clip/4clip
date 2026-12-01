@@ -94,6 +94,7 @@ Drawer {
                 VideoView {
                     anchors.fill: parent
                     anchors.margins: 1
+                    visible: !App.thumbnails.available
                     inputId: panel.inputId
                     compact: true
                 }

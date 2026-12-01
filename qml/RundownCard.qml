@@ -188,16 +188,18 @@ Rectangle {
             }
         }
 
-        Item {
+        Rectangle {
             id: thumb
             anchors.top: title.bottom
             anchors.topMargin: 3
             width: parent.width
             height: Math.min(parent.height - title.height - 3, Math.round(width * 9 / 16))
+            color: Theme.video
             clip: true
 
             VideoView {
                 anchors.fill: parent
+                visible: !App.thumbnails.available
                 inputId: card.inputId
                 compact: true
             }

@@ -3,6 +3,7 @@
 #include "AudioSettingsController.h"
 #include "Logging.h"
 
+#include <QMediaDevices>
 #include <QSettings>
 
 #include <algorithm>
@@ -34,8 +35,12 @@ ComputerOutputController::ComputerOutputController(Parts parts, QObject *parent)
         send();
         emit changed();
     });
+    // Enumerar saídas (WASAPI) na thread da interface a cada 3 s trava o Windows. O Qt avisa
+    // quando a lista muda; o timer só olha a padrão do sistema, que é uma leitura em cache.
+    auto *system = new QMediaDevices(this);
+    connect(system, &QMediaDevices::audioOutputsChanged, this, &ComputerOutputController::check);
     m_timer.setInterval(CheckIntervalMs);
-    connect(&m_timer, &QTimer::timeout, this, &ComputerOutputController::check);
+    connect(&m_timer, &QTimer::timeout, this, &ComputerOutputController::watchDefault);
     m_timer.start();
 }
 
@@ -103,7 +108,16 @@ QString ComputerOutputController::resolvedDevice() const
     return !m_device.isEmpty() && hasOutput(m_device) ? m_device : m_default.id;
 }
 
-// O sistema não avisa quando uma saída sai ou a padrão muda: confere de tempos em tempos.
+void ComputerOutputController::watchDefault()
+{
+    const DeviceInfo next = m_defaultOutput();
+    if (next.id == m_default.id && next.name == m_default.name)
+        return;
+    check();
+}
+
+// O sistema avisa pelo Qt quando uma saída sai (audioOutputsChanged). check() também roda quando
+// a padrão muda e quando o teste pede.
 void ComputerOutputController::check()
 {
     const QString before = resolvedDevice();

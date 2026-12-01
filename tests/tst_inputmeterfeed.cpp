@@ -119,6 +119,20 @@ private slots:
         QCOMPARE(feed->level(Choir).leftDb, AudioVolume::MinDb);
     }
 
+    void repeatedLevelDoesNotNotify()
+    {
+        feed->request(first, {Pulpit});
+        emit engine->inputAudioLevels({levelOf(Pulpit, -12.0)});
+        QSignalSpy changed(feed, &InputMeterFeed::levelsChanged);
+        emit engine->inputAudioLevels({levelOf(Pulpit, -12.0)});
+        emit engine->inputAudioLevels({levelOf(Pulpit, -12.18)}); // mesmo degrau de 0,5 dB
+        QCOMPARE(changed.count(), 0);
+        QCOMPARE(feed->level(Pulpit).leftDb, -12.0);
+        emit engine->inputAudioLevels({levelOf(Pulpit, -6.0)});
+        QCOMPARE(changed.count(), 1);
+        QCOMPARE(feed->level(Pulpit).leftDb, -6.0);
+    }
+
     void levelReachesConsumersOncePerBatch()
     {
         feed->request(first, {Pulpit, Choir});

@@ -251,8 +251,11 @@ private slots:
         channels->setLevels(desk, -60.0, -60.0);
         QSignalSpy changed(channels, &QAbstractItemModel::dataChanged);
         channels->setLevels(desk, -60.0, -60.0);
+        channels->setLevels(desk, -60.0, -59.82); // arredonda para -60,0 dB
         QCOMPARE(changed.count(), 0);
         channels->setLevels(desk, -60.0, -40.0);
+        QCOMPARE(changed.count(), 1);
+        channels->setLevels(desk, -60.0, -40.15); // mesmo degrau de 0,5 dB
         QCOMPARE(changed.count(), 1);
     }
 

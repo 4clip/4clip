@@ -10,10 +10,14 @@
 #include "VideoFormats.h"
 
 #include <QGuiApplication>
+#include <QHash>
 #include <QScreen>
 #include <QStringList>
 
+#include <obs.h>
+
 #include <functional>
+#include <memory>
 #include <utility>
 
 namespace fourclip {
@@ -25,7 +29,7 @@ constexpr int TransitionWaitIntervalMs = 10; // o vídeo do stinger abrindo: con
 constexpr int StatsIntervalMs = 1000;
 constexpr double UnknownGpu = -1.0;
 // 5 quadros por segundo bastam para a grade. Cada ciclo desenha cenas com o contexto gráfico da
-// libobs preso, na thread da interface: numa GPU integrada, 10 por segundo pesam no vídeo.
+// libobs preso, na thread de vídeo: numa GPU integrada, 10 por segundo pesam no vídeo.
 constexpr int ThumbnailIntervalMs = 200;
 constexpr int FadeToBlackMs = 500;
 constexpr int MediaPollIntervalMs = 250; // tempo restante e barra de progresso fluidos o bastante
@@ -82,7 +86,22 @@ ObsEngine::~ObsEngine()
     m_thumbnailTimer.stop();
     m_channelMeterTimer.stop();
     m_meterTimer.stop();
+    m_probeTimer.stop();
     m_blackFade.stop();
+    // A captura em andamento ainda usa as miniaturas: as peças só saem depois dela.
+    finishPendingThumbnails();
+}
+
+// A fila da libobs é em ordem: esta tarefa vazia só roda depois da captura pendente. Só a thread
+// do Qt enfileira capturas (publishThumbnails), então nenhuma entra enquanto esta espera.
+void ObsEngine::finishPendingThumbnails()
+{
+    const bool busy = [this] {
+        const QMutexLocker lock(&m_thumbnailMutex);
+        return m_thumbnailBusy;
+    }();
+    if (busy)
+        obs_queue_task(OBS_TASK_GRAPHICS, [](void *) {}, nullptr, true);
 }
 
 bool ObsEngine::initialize(const Options &options, QString *error)
@@ -233,6 +252,9 @@ bool ObsEngine::resetVideo(const VideoFormat &format)
     if (VideoFormats::same(format, m_format))
         return true;
     cancelPerformanceTest(); // a saída do teste seguraria o vídeo (obs_reset_video recusaria)
+    // obs_reset_video joga fora as tarefas da fila de vídeo: uma captura de miniatura descartada
+    // deixaria as miniaturas paradas, as fontes dela presas e o destrutor esperando para sempre.
+    finishPendingThumbnails();
     QString error;
     // As saídas NDI seguram o vídeo (callbacks e views): soltam e voltam no formato que ficar
     // valendo, com o mesmo sender. Com uma trava ligada a troca nem começa: nada a soltar.
@@ -524,16 +546,62 @@ void ObsEngine::publishStats()
     m_obs->masterBus->logProblems();
 }
 
+namespace {
+
+struct ThumbnailCapture
+{
+    ObsEngine *engine = nullptr;
+    ObsThumbnails *thumbnails = nullptr;
+    QHash<int, obs_source_t *> sources; // referência extra, solta na thread de vídeo
+    QList<int> due;
+};
+
+} // namespace
+
 void ObsEngine::publishThumbnails()
 {
-    const auto sourceFor = [this](int key) {
-        if (key == DraftThumbnailKey)
-            return m_obs->draft.source();
-        return m_obs->scenes.sceneSource(key == PreviewThumbnailKey ? m_preview : key);
-    };
-    const QList<int> due = m_obs->thumbnailRotation.next(m_obs->thumbnails->keys());
-    for (const auto &[key, image] : m_obs->thumbnails->capture(sourceFor, due))
-        emit thumbnailReady(key, image);
+    if (!m_obs->thumbnails || m_obs->thumbnails->isEmpty())
+        return;
+    {
+        const QMutexLocker lock(&m_thumbnailMutex);
+        if (m_thumbnailBusy)
+            return;
+        m_thumbnailBusy = true;
+    }
+
+    auto *job = new ThumbnailCapture;
+    job->engine = this;
+    job->thumbnails = m_obs->thumbnails.get();
+    job->due = m_obs->thumbnailRotation.next(m_obs->thumbnails->keys());
+    for (int key : job->due) {
+        if (key == ProgramThumbnailKey)
+            continue;
+        obs_source_t *source = key == DraftThumbnailKey ? m_obs->draft.source()
+                                                        : m_obs->scenes.sceneSource(key == PreviewThumbnailKey ? m_preview : key);
+        // Referência própria da tarefa (nula se a fonte já está saindo), solta na thread de vídeo.
+        if (obs_source_t *held = source ? obs_source_get_ref(source) : nullptr)
+            job->sources.insert(key, held);
+    }
+    obs_queue_task(OBS_TASK_GRAPHICS, &ObsEngine::captureThumbnails, job, false);
+}
+
+void ObsEngine::captureThumbnails(void *param)
+{
+    const std::unique_ptr<ThumbnailCapture> job(static_cast<ThumbnailCapture *>(param));
+    const auto sourceFor = [&job](int key) { return job->sources.value(key, nullptr); };
+    const QList<QPair<int, QImage>> frames = job->thumbnails->capture(sourceFor, job->due);
+    for (obs_source_t *source : job->sources)
+        obs_source_release(source);
+    // Enfileira o aviso antes de soltar m_thumbnailBusy: o destrutor, se estiver esperando esta
+    // tarefa, só segue depois dela, e o evento cai fora se o motor já estiver saindo.
+    QMetaObject::invokeMethod(
+        job->engine, [engine = job->engine, frames] {
+            for (const auto &[key, image] : frames)
+                emit engine->thumbnailReady(key, image);
+        },
+        Qt::QueuedConnection);
+    const QMutexLocker lock(&job->engine->m_thumbnailMutex);
+    job->engine->m_thumbnailBusy = false;
 }
 
 } // namespace fourclip

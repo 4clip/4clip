@@ -7,6 +7,7 @@
 #include "ObsPlatformNames.h"
 
 #include <QAudioDevice>
+#include <QHash>
 #include <QMediaDevices>
 
 #include <algorithm>
@@ -21,22 +22,14 @@ constexpr uint32_t FirstProbeChannel = 40;
 constexpr float SilenceDb = -60.0f;
 const char *const DeviceIdSetting = "device_id";
 
-// Entradas e padrão do sistema pelo Qt Multimedia, achados pelo nome que a libobs mostra.
-QAudioDevice qtDevice(const QString &name)
+// `qtDefault` é a padrão do sistema, lida uma vez por lista (não a cada aparelho).
+AudioInputDevice describe(const QString &id, const QString &name, const QAudioDevice &device,
+                          const QAudioDevice &qtDefault)
 {
-    const QList<QAudioDevice> inputs = QMediaDevices::audioInputs();
-    const auto found = std::find_if(inputs.cbegin(), inputs.cend(),
-                                    [&](const QAudioDevice &device) { return device.description() == name; });
-    return found != inputs.cend() ? *found : QAudioDevice();
-}
-
-AudioInputDevice describe(const QString &id, const QString &name)
-{
-    const QAudioDevice device = qtDevice(name);
     AudioInputDevice info{id, name};
     info.inputs = device.isNull() ? 2 : std::max(1, device.maximumChannelCount());
     info.builtIn = AudioDeviceNames::looksBuiltIn(name);
-    info.isDefault = !device.isNull() && device == QMediaDevices::defaultAudioInput();
+    info.isDefault = !device.isNull() && device == qtDefault;
     return info;
 }
 
@@ -110,6 +103,15 @@ void ObsDeviceProbe::onMeter(void *data, const float[], const float peak[], cons
 
 QList<AudioInputDevice> ObsDeviceProbe::devices()
 {
+    // Uma leitura do Qt para a lista inteira. Pedir audioInputs() e a padrão dentro do laço
+    // (uma vez por aparelho) refazia a enumeração do WASAPI na thread da interface.
+    const QList<QAudioDevice> qtInputs = QMediaDevices::audioInputs();
+    const QAudioDevice qtDefault = QMediaDevices::defaultAudioInput();
+    QHash<QString, QAudioDevice> byName;
+    byName.reserve(qtInputs.size());
+    for (const QAudioDevice &device : qtInputs)
+        byName.insert(device.description(), device);
+
     QList<AudioInputDevice> devices;
     obs_properties_t *properties = obs_get_source_properties(ObsPlatformNames::AudioInput);
     obs_property_t *list = properties ? obs_properties_get(properties, DeviceIdSetting) : nullptr;
@@ -119,7 +121,8 @@ QList<AudioInputDevice> ObsDeviceProbe::devices()
         // A própria libobs lista a "Padrão": o 4clip mostra a dele.
         if (id.isEmpty() || id == DefaultAudioDevice)
             continue;
-        devices.append(describe(id, QString::fromUtf8(obs_property_list_item_name(list, item))));
+        const QString name = QString::fromUtf8(obs_property_list_item_name(list, item));
+        devices.append(describe(id, name, byName.value(name), qtDefault));
     }
     obs_properties_destroy(properties);
     return devices;

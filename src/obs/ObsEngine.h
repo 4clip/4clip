@@ -3,6 +3,7 @@
 #include "AudioSinkPort.h"
 #include "Engine.h"
 
+#include <QMutex>
 #include <QTimer>
 #include <QVariantAnimation>
 
@@ -187,6 +188,11 @@ private:
     // Sinal dos inputs Stream e NDI e do rascunho: ligado em ObsEngineSignals.cpp.
     void publishSignals();
     void publishThumbnails();
+    // Roda na thread de vídeo da libobs (OBS_TASK_GRAPHICS): ler a miniatura da GPU na thread da
+    // interface espera o Present do Direct3D e trava o Windows.
+    static void captureThumbnails(void *param);
+    // Espera a captura enfileirada terminar (antes de refazer o vídeo e ao sair).
+    void finishPendingThumbnails();
     void publishInputLevels();
     void publishProbeLevels();
     void applyAudioMode(InputId input, const InputAudio &audio);
@@ -207,6 +213,8 @@ private:
     QTimer m_statsTimer;
     QTimer m_mediaTimer;
     QTimer m_thumbnailTimer;
+    QMutex m_thumbnailMutex;
+    bool m_thumbnailBusy = false; // uma captura já está na fila da thread de vídeo
     QTimer m_channelMeterTimer; // medidores dos canais do mixer, em lote
     QTimer m_meterTimer; // medidores por input, só com pedido
     QTimer m_probeTimer; // escuta de aparelhos (Novo canal de áudio), só enquanto ligada

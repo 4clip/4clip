@@ -594,13 +594,17 @@ miniaturas dos monitores só são desenhadas enquanto aparecem (o `ThumbnailView
 visível), então o custo maior fica restrito a quando há um painel aberto.
 
 Custo em máquina fraca (primeiro teste no Windows, i5 de 6ª geração com GPU integrada): cada
-miniatura é a cena do input desenhada de novo, com o contexto gráfico da libobs preso, na thread
-da interface. Por isso: o ciclo é de 200 ms (5 por segundo); `ThumbnailRotation` (engine, puro,
+miniatura é a cena do input desenhada de novo, com o contexto gráfico da libobs preso. A captura
+roda na thread de vídeo (`obs_queue_task` de gráfico); a interface só recebe a imagem pronta, porque
+esperar o Present do Direct3D na thread do Qt trava o Windows. Por isso: o ciclo é de 200 ms (5 por
+segundo); `ThumbnailRotation` (engine, puro,
 teste `tst_thumbnailrotation`) deixa no máximo 6 cartões por ciclo, revezando os outros (program,
 preview e rascunho entram sempre); cada quadro lido sai da GPU uma vez só; e o lado da miniatura
 segue a densidade da tela (`ThumbnailSizes::forKey(..., pixelRatio)`): numa tela comum, cartão de
 192 px e monitor de 640. Os medidores dos canais do mixer seguem a mesma ideia: o callback da
-libobs só grava atomics e `ObsAudioMixer::publishLevels` entrega um lote a cada 50 ms.
+libobs só grava atomics e `ObsAudioMixer::publishLevels` entrega um lote a cada 50 ms. O mesmo
+vale para o nível de cada input (`InputMeterFeed`): nível repetido, inclusive o silêncio, não
+acorda a grade.
 
 Os menus da barra do Windows e do Linux (`AppMenuBar`) também caem por cima dos monitores:
 `ModalState.menusOpen` suspende o vídeo nativo sem contar como diálogo, para Configurações e
@@ -611,7 +615,9 @@ Atalhos continuarem valendo dentro do menu aberto.
 No Windows o 4clip é um app de janela: o stderr não vai para lugar nenhum. `LogFile` (app, teste
 `tst_logfile`) recebe as mensagens do Qt (`qInstallMessageHandler`, sem tirar o tratador de antes)
 e grava em `LogFolder::path()` (`<dados>/logs`; no Windows `%APPDATA%\4clip\4clip\logs`), uma
-linha por mensagem, descarregada na hora; as 5 últimas sessões ficam (`4clip.log`, `4clip.1.log`...).
+linha por mensagem; aviso, erro e fatal são descarregados na hora, e o resto sai em lote (descarregar
+cada linha de informação trava a thread, e no Windows o Defender ainda olha o arquivo). As 5 últimas
+sessões ficam (`4clip.log`, `4clip.1.log`...).
 As mensagens informativas da libobs (CPU, GPU, memória, formatos) vão para `fourclip.libobs`.
 `CrashDump` (platform; só Windows, com dbghelp) grava `4clip-crash-<data>.dmp` na mesma pasta numa
 exceção não tratada e numa mensagem fatal: o erro fatal da libobs (`base_set_crash_handler`, que

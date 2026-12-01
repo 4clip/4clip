@@ -21,7 +21,14 @@ InputAudioState::InputAudioState(Parts parts, QObject *parent)
     Q_ASSERT(parts.inputs && parts.switcher && parts.overlays && parts.meters);
     connect(m_strips, &QAbstractItemModel::modelReset, this, &InputAudioState::requestMeters);
     connect(m_strips, &QAbstractItemModel::modelReset, this, &InputAudioState::refresh);
-    connect(parts.inputs, &QAbstractItemModel::dataChanged, this, &InputAudioState::refresh);
+    connect(parts.inputs, &QAbstractItemModel::dataChanged, this,
+            [this](const QModelIndex &, const QModelIndex &, const QList<int> &roles) {
+                static const QList<int> watched{InputModel::NameRole, InputModel::MutedRole, InputModel::AudioRole,
+                                                InputModel::KindRole};
+                if (roles.isEmpty()
+                    || std::any_of(roles.cbegin(), roles.cend(), [](int r) { return watched.contains(r); }))
+                    refresh();
+            });
     connect(parts.switcher, &SwitcherController::programIdChanged, this, &InputAudioState::refresh);
     connect(parts.switcher, &SwitcherController::previewIdChanged, this, &InputAudioState::refresh);
     connect(parts.overlays, &OverlayController::channelsChanged, this, &InputAudioState::refresh);

@@ -113,6 +113,9 @@ private slots:
         QCOMPARE(title.value(QStringLiteral("kind")).toInt(), int(InputKind::Title));
         QVERIFY(!title.value(QStringLiteral("slideTitle")).toString().isEmpty());
         QVERIFY(inputs->get(999).isEmpty());
+        QVERIFY(inputs->frameOf(1).isEmpty());
+        inputs->setFrame(1, QStringLiteral("file:///tmp/quadro.png"));
+        QCOMPARE(inputs->frameOf(1), QStringLiteral("file:///tmp/quadro.png"));
     }
 
     void toggleMuteNotifiesOnlyMutedRole()

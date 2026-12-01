@@ -2,6 +2,7 @@
 
 #include <QImage>
 #include <QList>
+#include <QMutex>
 #include <QPair>
 #include <QSize>
 
@@ -16,7 +17,8 @@ namespace fourclip {
 // para a memória e entregue como QImage. A leitura usa o quadro do ciclo anterior,
 // para a CPU não esperar a GPU terminar o quadro atual.
 //
-// Chamar só na thread do Qt; os métodos entram no contexto gráfico da libobs por conta própria.
+// setKeys e setCanvas na thread do Qt. capture roda na thread de vídeo da libobs: entra no
+// contexto gráfico por conta própria. As duas se esperam (m_slots) para não se cruzarem.
 class ObsThumbnails
 {
 public:
@@ -34,7 +36,7 @@ public:
 
     void setKeys(const QList<int> &keys);
     void setCanvas(QSize canvas);
-    bool isEmpty() const { return m_slots.empty(); }
+    bool isEmpty() const;
     QList<int> keys() const;
 
     // Entrega o que foi desenhado no ciclo anterior e desenha só as chaves de `due`
@@ -57,6 +59,7 @@ private:
 
     QSize m_canvas;
     double m_pixelRatio;
+    mutable QMutex m_slotsMutex;
     std::map<int, Slot> m_slots;
 };
 

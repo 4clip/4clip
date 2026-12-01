@@ -38,7 +38,11 @@ void ComputerImpact::watch()
     connect(m_video, &VideoSettingsController::changed, this, changed);
     connect(m_inputs, &InputModel::countChanged, this, changed);
     connect(m_inputs, &InputModel::modelReset, this, changed);
-    connect(m_inputs, &InputModel::dataChanged, this, changed); // um input trocado de tipo
+    connect(m_inputs, &InputModel::dataChanged, this,
+            [this](const QModelIndex &, const QModelIndex &, const QList<int> &roles) {
+                if (roles.isEmpty() || roles.contains(InputModel::KindRole))
+                    refresh();
+            }); // um input trocado de tipo
     connect(m_streaming, &StreamingController::changed, this, changed);
     connect(m_recording, &RecordingController::changed, this, changed);
 }

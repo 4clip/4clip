@@ -28,7 +28,7 @@ public:
     InputAudioLevel level(InputId input) const;
 
 signals:
-    // Um por lote do motor que trouxe nível de algum input pedido.
+    // Um por lote do motor em que o nível de algum input pedido mudou.
     void levelsChanged();
 
 private:

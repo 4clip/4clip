@@ -52,6 +52,7 @@ void AudioSettingsController::reset(const AudioSettings &settings)
 
 void AudioSettingsController::refreshDevices()
 {
+    m_guard.invalidatePresent();
     if (!m_guard.check())
         emit devicesChanged();
 }

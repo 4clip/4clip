@@ -22,6 +22,8 @@ class AudioSettingsController;
 //   som em dobro e microfonia);
 // - mesmo dispositivo dos fones: os fones ganham e esta saída cala;
 // - saída escolhida que some volta à padrão (na saída, cair no padrão é o seguro).
+// A lista de saídas só é enumerada de novo quando o Qt avisa que ela mudou, ou quando a saída
+// padrão do sistema muda. O timer não varre o WASAPI.
 // Enquanto os inputs não têm mixagem própria (etapa 3), toca "Tudo do Master".
 class ComputerOutputController : public QObject
 {
@@ -66,8 +68,9 @@ public:
     void projectOpened(bool hasDeskOrMicrophone);
     // A saída que toca agora (vazio: nenhuma).
     QString resolvedDevice() const;
-    // Confere agora as saídas e a padrão do sistema (o timer chama a cada CheckIntervalMs).
+    // Confere agora as saídas e a padrão do sistema.
     void check();
+    // Só a padrão do sistema (timer). Se ela não mudou, não enumera as saídas.
 
 signals:
     void changed();
@@ -75,6 +78,7 @@ signals:
     void noticeRaised(const QString &message);
 
 private:
+    void watchDefault();
     void send();
     void save();
     QString nameOf(const QString &id) const;

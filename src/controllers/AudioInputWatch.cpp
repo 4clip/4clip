@@ -5,6 +5,8 @@
 #include "Logging.h"
 #include "MicrophoneAccess.h"
 
+#include <QMediaDevices>
+
 #include <algorithm>
 
 namespace fourclip {
@@ -20,9 +22,10 @@ AudioInputWatch::AudioInputWatch(Engine *engine, AudioModel *channels, Microphon
     connect(channels, &QAbstractItemModel::rowsInserted, this, &AudioInputWatch::check);
     if (access)
         connect(access, &MicrophoneAccess::changed, this, &AudioInputWatch::check);
-    m_timer.setInterval(CheckIntervalMs);
-    connect(&m_timer, &QTimer::timeout, this, &AudioInputWatch::check);
-    m_timer.start();
+    // O Qt escuta o aviso do sistema (no Windows, IMMNotificationClient). Listar de 3 em 3 segundos
+    // abria o WASAPI na thread da interface.
+    auto *system = new QMediaDevices(this);
+    connect(system, &QMediaDevices::audioInputsChanged, this, &AudioInputWatch::check);
 }
 
 void AudioInputWatch::restart()

@@ -20,13 +20,13 @@ Item {
 
     ProgramComposite {
         anchors.fill: parent
-        visible: root.sourceKind === "program"
+        visible: !App.thumbnails.available && root.sourceKind === "program"
         compact: root.compact
     }
 
     VideoView {
         anchors.fill: parent
-        visible: root.sourceKind === "preview" || root.sourceKind === "input"
+        visible: !App.thumbnails.available && (root.sourceKind === "preview" || root.sourceKind === "input")
         inputId: root.sourceKind === "preview" ? App.switcher.previewId : root.inputId
         compact: root.compact
     }

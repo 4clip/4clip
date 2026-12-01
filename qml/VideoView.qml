@@ -7,21 +7,27 @@ Rectangle {
 
     property int inputId: -1
     property bool compact: false
-    readonly property var input: inputId >= 0 ? App.inputs.get(inputId) : null
+    readonly property var input: visible && inputId >= 0 ? App.inputs.get(inputId) : null
     // Quadro de input de plugin: muda a cada tela (dataChanged), por isso não vem de `input`.
     property string frame: ""
 
     function refreshFrame() {
-        const current = inputId >= 0 ? App.inputs.get(inputId) : null
-        frame = current && current.frame ? current.frame : ""
+        frame = visible && inputId >= 0 ? App.inputs.frameOf(inputId) : ""
     }
 
     onInputIdChanged: refreshFrame()
+    onVisibleChanged: refreshFrame()
     Component.onCompleted: refreshFrame()
 
+    // Só o quadro do plugin interessa: o tempo dos vídeos muda várias vezes por segundo e não deve
+    // reler todos os cartões.
     Connections {
         target: App.inputs
-        function onDataChanged() { root.refreshFrame() }
+        enabled: root.visible
+        function onDataChanged(topLeft, bottomRight, roles) {
+            if (roles.length === 0 || roles.indexOf(InputModel.FrameRole) >= 0)
+                root.refreshFrame()
+        }
         function onModelReset() { root.refreshFrame() }
     }
 

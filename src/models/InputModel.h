@@ -72,6 +72,8 @@ public:
     void setSignal(InputId id, int signal);
     // Sinal do Stream agora (InputSignal), sem montar o mapa inteiro do input como `get`.
     Q_INVOKABLE int signalOf(int id) const { return m_signals.value(id); }
+    // Quadro do input de plugin agora, sem montar o mapa inteiro do input como `get`.
+    Q_INVOKABLE QString frameOf(int id) const { return m_frames.value(id); }
     // Leva o input para a posição `toRow` da grade (número muda). false se inválido.
     bool move(InputId id, int toRow);
     const QList<Input> &inputs() const { return m_inputs; }

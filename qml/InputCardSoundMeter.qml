@@ -9,6 +9,8 @@ Item {
 
     readonly property int soundState: App.inputSound.revision >= 0 ? App.inputSound.stateOf(inputId) : InputSound.Silent
     readonly property bool held: soundState === InputSound.Held
+    // Invisível (mudo ou input sem som) ou parado sem sinal: fica fora do aviso de 20 Hz dos níveis.
+    readonly property bool active: visible && soundState !== InputSound.Silent
 
     implicitWidth: 7
     visible: soundState !== InputSound.Muted
@@ -27,13 +29,13 @@ Item {
         AudioMeter {
             width: 3
             height: parent.height
-            levelDb: App.inputSound.levelsRevision >= 0 ? App.inputSound.levelLeftOf(meter.inputId) : -60
+            levelDb: meter.active && App.inputSound.levelsRevision >= 0 ? App.inputSound.levelLeftOf(meter.inputId) : -60
             dimmed: meter.held
         }
         AudioMeter {
             width: 3
             height: parent.height
-            levelDb: App.inputSound.levelsRevision >= 0 ? App.inputSound.levelRightOf(meter.inputId) : -60
+            levelDb: meter.active && App.inputSound.levelsRevision >= 0 ? App.inputSound.levelRightOf(meter.inputId) : -60
             dimmed: meter.held
         }
     }

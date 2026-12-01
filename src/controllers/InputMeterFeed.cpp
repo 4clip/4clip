@@ -4,8 +4,22 @@
 #include "Logging.h"
 
 #include <algorithm>
+#include <cmath>
 
 namespace fourclip {
+
+namespace {
+
+// Meia unidade de dB é menos de meio pixel na barra do cartão e evita acordar a grade por ruído
+// de fundo variando centésimos de dB a 20 Hz.
+double roundMeterDb(double db)
+{
+    if (!std::isfinite(db) || db <= AudioVolume::MinDb)
+        return AudioVolume::MinDb;
+    return std::round(db * 2.0) / 2.0;
+}
+
+} // namespace
 
 InputMeterFeed::InputMeterFeed(Engine *engine, const InputModel *inputs, QObject *parent)
     : QObject(parent)
@@ -46,8 +60,15 @@ InputAudioLevel InputMeterFeed::level(InputId input) const
 void InputMeterFeed::onLevels(const QList<InputAudioLevel> &levels)
 {
     bool stored = false;
-    for (const InputAudioLevel &level : levels) {
+    for (InputAudioLevel level : levels) {
         if (!m_sent.contains(level.input))
+            continue;
+        level.leftDb = roundMeterDb(level.leftDb);
+        level.rightDb = roundMeterDb(level.rightDb);
+        // O motor mede 20 vezes por segundo, inclusive o silêncio. Nível igual não acorda o QML:
+        // cada aviso reavalia os medidores ativos da grade.
+        const auto known = m_levels.constFind(level.input);
+        if (known != m_levels.cend() && known.value() == level)
             continue;
         m_levels.insert(level.input, level);
         stored = true;

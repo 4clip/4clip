@@ -7,7 +7,6 @@
 #include <QObject>
 #include <QPointer>
 #include <QSet>
-#include <QTimer>
 
 namespace fourclip {
 
@@ -15,8 +14,9 @@ class AudioModel;
 class Engine;
 class MicrophoneAccess;
 
-// De onde vem o som de cada canal do mixer, conferido de tempos em tempos (o sistema não avisa
-// quando uma interface USB sai): aparelho presente, desconectado (estava e sumiu), não
+// De onde vem o som de cada canal do mixer. O Qt avisa quando uma interface entra ou sai
+// (QMediaDevices::audioInputsChanged); não há varredura periódica, porque listar o WASAPI na
+// thread da interface trava o Windows. Aparelho presente, desconectado (estava e sumiu), não
 // encontrado (preset de outro computador) ou sem permissão do microfone. Um canal nunca passa
 // sozinho para outro aparelho: quando o dele volta, só a fonte é refeita.
 class AudioInputWatch : public QObject
@@ -24,8 +24,6 @@ class AudioInputWatch : public QObject
     Q_OBJECT
 
 public:
-    static constexpr int CheckIntervalMs = 3000;
-
     AudioInputWatch(Engine *engine, AudioModel *channels, MicrophoneAccess *access, QObject *parent = nullptr);
 
     // Confere agora (projeto aberto, canal novo, popover aberto).
@@ -54,7 +52,6 @@ private:
     QList<AudioInputDevice> m_devices;
     QSet<QString> m_seen;              // aparelhos já vistos neste computador desde que o preset abriu
     QSet<AudioChannelId> m_unavailable; // canais desconectados ou não encontrados agora
-    QTimer m_timer;
 };
 
 } // namespace fourclip

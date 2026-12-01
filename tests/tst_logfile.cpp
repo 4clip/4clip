@@ -55,12 +55,17 @@ private slots:
             QVERIFY(first.open());
             first.write(QtInfoMsg, QMessageLogContext(), QStringLiteral("primeira"));
         }
-        LogFile second(folder);
-        QVERIFY(second.open());
-        second.write(QtInfoMsg, QMessageLogContext(), QStringLiteral("segunda"));
+        QString current;
+        {
+            LogFile second(folder);
+            QVERIFY(second.open());
+            second.write(QtInfoMsg, QMessageLogContext(), QStringLiteral("segunda"));
+            current = second.path();
+        }
 
-        QVERIFY(readAll(second.path()).contains(QStringLiteral("segunda")));
-        QVERIFY(!readAll(second.path()).contains(QStringLiteral("primeira")));
+        // Informação sai em lote: a linha está no arquivo quando a sessão fecha.
+        QVERIFY(readAll(current).contains(QStringLiteral("segunda")));
+        QVERIFY(!readAll(current).contains(QStringLiteral("primeira")));
         QVERIFY(readAll(QDir(folder).filePath(QStringLiteral("4clip.1.log"))).contains(QStringLiteral("primeira")));
     }
 
