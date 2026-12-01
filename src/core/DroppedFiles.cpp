@@ -6,6 +6,7 @@
 #include <QCollator>
 #include <QDir>
 #include <QFileInfo>
+#include <QLocale>
 
 #include <algorithm>
 
@@ -47,7 +48,7 @@ void DroppedFiles::addPath(const QString &path)
 void DroppedFiles::addFolder(const QString &path)
 {
     QStringList names = QDir(path).entryList(QDir::Files | QDir::Readable);
-    QCollator collator;
+    QCollator collator(QLocale::c());
     collator.setNumericMode(true);
     std::sort(names.begin(), names.end(), collator);
 
