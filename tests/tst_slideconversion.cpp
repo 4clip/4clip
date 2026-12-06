@@ -1,12 +1,15 @@
 #include "FakeEngine.h"
 #include "InputModel.h"
+#include "SlideCache.h"
 #include "SlideConversion.h"
 #include "SlideConversionController.h"
-#include "SlidePdfCache.h"
+#include "SlideDeck.h"
+#include "SlidePageFolder.h"
 
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
+#include <QImage>
 #include <QPainter>
 #include <QPdfWriter>
 #include <QSemaphore>
@@ -22,14 +25,19 @@ using fourclip::test::FakeEngine;
 
 namespace {
 
-// Conversor de teste: copia um PDF pronto para o destino, ou falha, ou fica preso até ser
-// liberado (para ver o "Convertendo…" e cancelar). Conta as chamadas e quantas rodam juntas.
+// Conversor de teste: copia um PDF pronto para o destino (ou grava imagens de slides, como o
+// PowerPoint do Windows), ou falha, ou fica preso até ser liberado (para ver o "Convertendo…" e
+// cancelar). Conta as chamadas e quantas rodam juntas.
 struct FakeConverterState
 {
     QString pdf; // PDF que a conversão "gera"
     QString error; // não vazio = falha com este motivo
     bool installed = true;
     bool holds = false; // espera `release` ou o cancelamento
+    SlideConverter::Output output = SlideConverter::Output::Pdf;
+    int slides = 3; // Output::Images: quantas imagens grava
+    bool holdsAfterFirstSlide = false; // Output::Images: espera `release` depois do primeiro slide
+    QSize pageSize; // Output::Images: o tamanho que o último Job pediu
     QSemaphore release;
     std::atomic_int calls {0};
     std::atomic_int running {0};
@@ -47,6 +55,7 @@ public:
 
     QString name() const override { return m_name; }
     bool canOpen(const QString &) const override { return m_state->installed; }
+    Output output() const override { return m_state->output; }
 
     Result convert(const Job &job) const override
     {
@@ -60,16 +69,43 @@ public:
 private:
     Result work(const Job &job) const
     {
-        while (m_state->holds && !m_state->release.tryAcquire(1, 10)) {
-            if (job.canceled->load()) {
-                m_state->sawCancel = true;
-                return {false, QStringLiteral("cancelada")};
-            }
-        }
+        if (m_state->holds && !waitForRelease(job))
+            return canceled();
         if (!m_state->error.isEmpty())
             return {false, m_state->error};
+        if (m_state->output == Output::Images)
+            return writeSlides(job);
         return {QFile::copy(m_state->pdf, job.pdf), {}};
     }
+
+    Result writeSlides(const Job &job) const
+    {
+        m_state->pageSize = job.pageSize;
+        QImage slide(QSize(160, 90), QImage::Format_RGB32);
+        slide.fill(Qt::darkBlue);
+        for (int index = 0; index < m_state->slides; ++index) {
+            if (!slide.save(SlidePageFolder::pagePath(job.pagesFolder, index), "PNG"))
+                return {false, QStringLiteral("não gravou o slide")};
+            if (job.progress)
+                job.progress(index + 1, m_state->slides);
+            if (index == 0 && m_state->holdsAfterFirstSlide && !waitForRelease(job))
+                return canceled();
+        }
+        return {true, {}};
+    }
+
+    bool waitForRelease(const Job &job) const
+    {
+        while (!m_state->release.tryAcquire(1, 10)) {
+            if (job.canceled->load()) {
+                m_state->sawCancel = true;
+                return false;
+            }
+        }
+        return true;
+    }
+
+    static Result canceled() { return {false, QStringLiteral("cancelada")}; }
 
     QString m_name;
     FakeConverterState *m_state;
@@ -90,6 +126,7 @@ private:
     FakeConverterState *first = nullptr;
     FakeConverterState *second = nullptr;
     SlideConversionController *controller = nullptr;
+    QSize frame; // quadro do programa que o controlador vê
 
     // PDF de 3 páginas desenhado pelo teste (só retângulos).
     QString makePdf(const QString &name) const
@@ -127,7 +164,7 @@ private:
 
     void createController(bool withSecond = false)
     {
-        SlideConversionController::Parts parts {engine, inputs, {}, std::chrono::seconds(5)};
+        SlideConversionController::Parts parts {engine, inputs, {}, std::chrono::seconds(5), [this] { return frame; }};
         parts.converters.push_back(std::make_unique<FakeConverter>(QStringLiteral("Keynote"), first));
         if (withSecond)
             parts.converters.push_back(std::make_unique<FakeConverter>(QStringLiteral("LibreOffice"), second));
@@ -147,6 +184,7 @@ private slots:
         first->pdf = makePdf(QStringLiteral("gerado.pdf"));
         second = new FakeConverterState;
         second->pdf = first->pdf;
+        frame = QSize(1920, 1080);
     }
 
     void cleanup()
@@ -220,7 +258,8 @@ private slots:
         controller->watch(file);
         QVERIFY(!controller->converting());
         QCOMPARE(first->calls.load(), 1);
-        QCOMPARE(SlidePdfCache::resolve(file), SlidePdfCache::pdfFor(file));
+        QVERIFY(SlideCache::isReady(file));
+        QVERIFY(QFileInfo(SlideCache::pdfFor(file)).size() > 0);
     }
 
     void changedOriginalIsConvertedAgain()
@@ -229,7 +268,7 @@ private slots:
         const QString file = presentation(QStringLiteral("liturgia.pptx"));
         controller->watch(file);
         QTRY_VERIFY(!controller->converting());
-        const QString oldPdf = SlidePdfCache::pdfFor(file);
+        const QString oldPdf = SlideCache::pdfFor(file);
 
         presentation(QStringLiteral("liturgia.pptx"), "slides editados");
         QFile edited(file);
@@ -237,8 +276,8 @@ private slots:
         QVERIFY(edited.setFileTime(QDateTime::currentDateTime().addSecs(60), QFileDevice::FileModificationTime));
         edited.close();
 
-        QVERIFY(SlidePdfCache::pdfFor(file) != oldPdf);
-        QVERIFY(!SlidePdfCache::isReady(file));
+        QVERIFY(SlideCache::pdfFor(file) != oldPdf);
+        QVERIFY(!SlideCache::isReady(file));
         controller->watch(file);
         QVERIFY(controller->converting());
         QTRY_VERIFY(!controller->converting());
@@ -341,8 +380,8 @@ private slots:
         QTRY_VERIFY(!controller->converting());
         QVERIFY(first->sawCancel.load());
         QVERIFY(controller->error().isEmpty());
-        QVERIFY(!SlidePdfCache::isReady(file));
-        QVERIFY(!QFileInfo::exists(SlidePdfCache::pdfFor(file) + QStringLiteral(".part.pdf")));
+        QVERIFY(!SlideCache::isReady(file));
+        QVERIFY(!QFileInfo::exists(SlideCache::pdfFor(file) + QStringLiteral(".part.pdf")));
     }
 
     // PDF provisório vazio (programa saiu "bem" sem gravar) não vale como pronto.
@@ -354,7 +393,119 @@ private slots:
         controller->watch(file);
         QTRY_VERIFY(!controller->converting());
         QVERIFY(!controller->error().isEmpty());
-        QVERIFY(!SlidePdfCache::isReady(file));
+        QVERIFY(!SlideCache::isReady(file));
+    }
+
+    void convertedIsAnnounced()
+    {
+        createController();
+        QSignalSpy converted(controller, &SlideConversionController::converted);
+        const QString file = presentation(QStringLiteral("liturgia.pptx"));
+        controller->watch(file);
+        QTRY_COMPARE(converted.count(), 1);
+        QCOMPARE(converted.constFirst().constFirst().toString(), file);
+    }
+
+    // As páginas do PDF convertido viram imagens na thread da conversão, antes de a fonte ser
+    // recriada (senão o motor as desenharia na thread da interface): o andamento conta as páginas.
+    void convertedPdfPagesArePreparedBeforeRefresh()
+    {
+        first->holds = true;
+        createController();
+        const QString file = presentation(QStringLiteral("liturgia.pptx"));
+        inputs->setInputs({slidesInput(1, file)});
+        controller->watch(file);
+        int mostPages = 0;
+        QObject scope;
+        connect(controller, &SlideConversionController::changed, &scope,
+            [&] { mostPages = std::max(mostPages, controller->slidesTotal()); });
+
+        first->release.release();
+        QTRY_COMPARE(engine->updatedInputs, QList<InputId> {1});
+        QCOMPARE(mostPages, 3);
+    }
+
+    // PowerPoint do Windows: grava as imagens dos slides direto, sem PDF, avisando slide a slide.
+    void imagesConverterShowsEachSlide()
+    {
+        first->output = SlideConverter::Output::Images;
+        first->holdsAfterFirstSlide = true;
+        createController();
+        const QString file = presentation(QStringLiteral("louvor.pptx"));
+        controller->watch(file);
+        QTRY_COMPARE(controller->slidesDone(), 1);
+        QCOMPARE(controller->slidesTotal(), 3);
+        QVERIFY(controller->converting());
+        QVERIFY(!SlideCache::isReady(file)); // pela metade não vale
+
+        first->release.release();
+        QTRY_VERIFY(!controller->converting());
+        QCOMPARE(controller->pages(), 3);
+        QCOMPARE(controller->slidesTotal(), 0);
+        QVERIFY(SlideCache::isReady(file));
+        QVERIFY(!QFileInfo::exists(SlideCache::pdfFor(file)));
+        QString error;
+        QCOMPARE(SlideDeck::renderPages(file, QSize(1280, 720), &error),
+            SlidePageFolder::pages(SlideCache::pagesFolderFor(file)));
+        QVERIFY(error.isEmpty());
+    }
+
+    void imagesConvertedAreRefreshedInTheProject()
+    {
+        first->output = SlideConverter::Output::Images;
+        createController();
+        inputs->append(slidesInput(4, presentation(QStringLiteral("avisos.pptx"))));
+        QTRY_COMPARE(engine->updatedInputs, (QList<InputId> {4}));
+    }
+
+    // As imagens não são refeitas quando o quadro muda: saem pelo menos em Full HD.
+    void imagesAreAskedAtLeastInFullHd_data()
+    {
+        QTest::addColumn<QSize>("programFrame");
+        QTest::addColumn<QSize>("asked");
+        QTest::newRow("720p") << QSize(1280, 720) << QSize(1920, 1080);
+        QTest::newRow("1080p") << QSize(1920, 1080) << QSize(1920, 1080);
+        QTest::newRow("4K") << QSize(3840, 2160) << QSize(3840, 2160);
+    }
+
+    void imagesAreAskedAtLeastInFullHd()
+    {
+        QFETCH(QSize, programFrame);
+        QFETCH(QSize, asked);
+        first->output = SlideConverter::Output::Images;
+        frame = programFrame;
+        createController();
+        controller->watch(presentation(QStringLiteral("avisos.pptx")));
+        QTRY_VERIFY(!controller->converting());
+        QCOMPARE(first->pageSize, asked);
+    }
+
+    void imagesWithoutAnySlideAreAFailure()
+    {
+        first->output = SlideConverter::Output::Images;
+        first->slides = 0;
+        createController();
+        const QString file = presentation(QStringLiteral("vazio.pptx"));
+        controller->watch(file);
+        QTRY_VERIFY(!controller->converting());
+        QVERIFY2(controller->error().contains(QStringLiteral("nenhum slide")), qPrintable(controller->error()));
+        QVERIFY(!SlideCache::isReady(file));
+    }
+
+    void canceledImagesLeaveNothingBehind()
+    {
+        first->output = SlideConverter::Output::Images;
+        first->holdsAfterFirstSlide = true;
+        createController();
+        const QString file = presentation(QStringLiteral("louvor.pptx"));
+        controller->watch(file);
+        QTRY_COMPARE(controller->slidesDone(), 1);
+        controller->cancel();
+        QTRY_VERIFY(!controller->converting());
+        QVERIFY(first->sawCancel.load());
+        QVERIFY(controller->error().isEmpty());
+        QVERIFY(!SlideCache::isReady(file));
+        QVERIFY(!QFileInfo::exists(SlideCache::pagesFolderFor(file)));
     }
 };
 

@@ -1,6 +1,7 @@
 #include "InputsController.h"
 
 #include "BrowserSource.h"
+#include "CameraCatalog.h"
 #include "CameraResolution.h"
 #include "FrameFit.h"
 #include "InputCatalog.h"
@@ -31,8 +32,16 @@ InputsController::InputsController(Engine *engine, InputModel *inputs, SwitcherC
     , m_inputs(inputs)
     , m_switcher(switcher)
     , m_overlays(overlays)
+    , m_cameras(new CameraCatalog(engine, this))
 {
     Q_ASSERT(engine && inputs && switcher && overlays);
+}
+
+void InputsController::retranslate()
+{
+    emit kindsChanged();
+    emit placementPresetsChanged();
+    m_cameras->retranslate();
 }
 
 QVariantList InputsController::kinds() const
@@ -267,12 +276,24 @@ QString InputsController::mediaType(const QString &file) const
 
 QVariantList InputsController::devices(int kind) const
 {
+    if (static_cast<InputKind::Value>(kind) == InputKind::Camera)
+        return m_cameras->devices();
     QVariantList result;
     if (!m_engine)
         return result;
     for (const DeviceInfo &device : m_engine->devices(static_cast<InputKind::Value>(kind)))
         result.append(QVariantMap{{QStringLiteral("id"), device.id}, {QStringLiteral("name"), device.name}});
     return result;
+}
+
+QString InputsController::freeCamera() const
+{
+    QStringList used;
+    for (const Input &input : m_inputs->inputs()) {
+        if (input.kind == InputKind::Camera)
+            used.append(input.settings.value(QStringLiteral("device")).toString());
+    }
+    return m_cameras->firstFree(used);
 }
 
 bool InputsController::hasAudio(int kind) const

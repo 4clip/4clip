@@ -14,8 +14,10 @@
 #include "PluginRegistry.h"
 #include "PresetLinkController.h"
 #include "PresetsController.h"
+#include "ProcessPriority.h"
 #include "SampleRateController.h"
 #include "ShortcutKeyFilter.h"
+#include "UiStallWatch.h"
 #include "SimulatedEngine.h"
 #include "UrlEventHandlerGuard.h"
 
@@ -83,6 +85,7 @@ void startDiagnostics(fourclip::LogFile &log)
                                     fourclip::CrashDump::DumpsKept - 1);
     fourclip::CrashDump::install(folder);
     log.setFatalHook(fourclip::CrashDump::writeNow);
+    fourclip::ProcessPriority::keepFullSpeed();
 }
 
 void loadInterface(QQmlApplicationEngine &qml)
@@ -109,6 +112,7 @@ void scrollFlickables(QQuickItem *item, qreal offset)
 // e fecha. Serve para comparar com o mockup e para checagens visuais automáticas.
 // FOURCLIP_SCREENSHOT_DELAY_MS espera mais antes de capturar (estados que levam alguns segundos,
 // como a porta em uso, conferida de novo depois de ListenerPortProbe::RetryMs).
+// FOURCLIP_SCREENSHOT_SIZE=1366x690 captura nesse tamanho de janela (ex.: notebook de 768 px).
 void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
 {
     const QString path = qEnvironmentVariable("FOURCLIP_SCREENSHOT");
@@ -118,6 +122,12 @@ void scheduleScreenshotIfRequested(QQmlApplicationEngine &qml)
     auto *window = qobject_cast<QQuickWindow *>(qml.rootObjects().constFirst());
     if (!window)
         return;
+
+    const QStringList size = qEnvironmentVariable("FOURCLIP_SCREENSHOT_SIZE").split(QLatin1Char('x'));
+    if (size.size() == 2) {
+        window->setMinimumSize({});
+        window->resize(size.at(0).toInt(), size.at(1).toInt());
+    }
 
     constexpr int SettleMs = 1500; // tempo para layouts, fontes e primeiras medições
     const int delayMs = qMax(SettleMs, qEnvironmentVariableIntValue("FOURCLIP_SCREENSHOT_DELAY_MS"));
@@ -243,6 +253,9 @@ int main(int argc, char *argv[])
     // escolher qualquer coisa.
     if (!controller.presets()->openAtStartup())
         controller.openProject(fourclip::BasicTemplates::empty());
+
+    // Travadas da interface no log (com a hora), para achar o que pesa no computador da igreja.
+    fourclip::UiStallWatch stallWatch;
 
     // Atalhos de teclado valem em todas as janelas do 4clip (principal e telão).
     fourclip::ShortcutKeyFilter shortcutKeys(controller.shortcuts());

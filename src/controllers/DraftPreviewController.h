@@ -89,6 +89,9 @@ public:
     // Refaz a fonte que está na prévia agora ("Recarregar página" do Navegador). Sem prévia na
     // tela (esperando o debounce, sem fonte), nada acontece.
     Q_INVOKABLE void reload();
+    // A conversão de `file` (apresentação do Slides) terminou: se é o arquivo do rascunho na
+    // prévia, a fonte é refeita com as páginas prontas (antes ficava vazia até trocar de arquivo).
+    void refreshFile(const QString &file);
 
     // Prévia dos rascunhos de plugin (o registro de plugins, criado depois deste controlador).
     // Sem ela, rascunho de plugin fica em Unsupported. Precisa viver mais que este controlador.

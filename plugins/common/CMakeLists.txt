@@ -43,6 +43,7 @@ add_library(fourclipplugin_common STATIC
     storage/JsonFile.h storage/JsonFile.cpp
     input/TargetInput.h input/TargetInput.cpp
     output/FrameFiles.h output/FrameFiles.cpp
+    output/FrameLook.h output/FrameLook.cpp
     output/FrameWriter.h output/FrameWriter.cpp
     output/PanelServer.h output/PanelServer.cpp
     output/SlideOutput.h output/SlideOutput.cpp

@@ -45,7 +45,10 @@ FormField {
         }
         TButton {
             implicitHeight: 36
-            text: qsTr("Abrir no Finder")
+            // O gerenciador de arquivos de cada sistema.
+            text: Qt.platform.os === "osx" ? qsTr("Abrir no Finder")
+                : Qt.platform.os === "windows" ? qsTr("Abrir no Explorador de Arquivos")
+                : qsTr("Abrir a pasta")
             onClicked: Qt.openUrlExternally(field.prefs.mediaFolderUrl)
         }
     }

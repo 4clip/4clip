@@ -52,6 +52,15 @@ private slots:
         QVERIFY(total - top >= total * WorkspaceLayout::AutoMinGridFraction - 0.001);
     }
 
+    // Notebook de 1366 × 768: a área entre o topo e o rodapé tem ~460 px. A grade fica com o
+    // mínimo dela e o resto vai para os monitores (antes, 260 px de grade deixavam ~200 para eles).
+    void autoOnASmallScreenGivesTheRestToTheMonitors()
+    {
+        WorkspaceController workspace;
+        QCOMPARE(workspace.topHeight(460, 340), 460 - WorkspaceLayout::AutoMinGridPixels);
+        QCOMPARE(WorkspaceLayout::AutoMinGridPixels, 200.0);
+    }
+
     void autoUsesWhatTheMonitorsWantWhenItFits()
     {
         WorkspaceController workspace;

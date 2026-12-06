@@ -38,6 +38,18 @@ private slots:
         QCOMPARE(ThumbnailSizes::forKey(7, hd, 1.5), QSize(240, 134));
         QCOMPARE(ThumbnailSizes::forKey(7, hd, 3.0), QSize(320, 180)); // nunca acima da Retina
     }
+
+    // A prévia do "Adicionar input" (caixa de ~270 px): grande o bastante para a letra de um
+    // Hinário não perder traços em qualquer tela (antes ficava no tamanho do cartão, 192×108 numa
+    // tela comum), na proporção do projeto.
+    void draftPreviewKeepsTheLyricsReadable()
+    {
+        const QSize hd(1920, 1080);
+        QCOMPARE(ThumbnailSizes::forKey(DraftThumbnailKey, hd, 1.0), QSize(640, 360));
+        QCOMPARE(ThumbnailSizes::forKey(DraftThumbnailKey, hd, 1.25), QSize(640, 360));
+        QCOMPARE(ThumbnailSizes::forKey(DraftThumbnailKey, hd), QSize(640, 360));
+        QCOMPARE(ThumbnailSizes::forKey(DraftThumbnailKey, QSize(1080, 1920), 1.0), QSize(360, 640));
+    }
 };
 
 QTEST_MAIN(TestThumbnailSizes)

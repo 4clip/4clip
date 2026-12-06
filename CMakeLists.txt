@@ -122,6 +122,7 @@ qt_add_qml_module(fourclipui
         qml/ComputerOutputFields.qml
         qml/ComputerOutputPopover.qml
         qml/InputCardMuteButton.qml
+        qml/InputCardNumber.qml
         qml/InputCardSoundMeter.qml
         qml/InputFilterButton.qml
         qml/InputSoundModeChoice.qml
@@ -468,6 +469,8 @@ qt_add_qml_module(fourclipui
         src/core/AudioChannelNames.h
         src/core/AudioDeviceNames.cpp
         src/core/AudioDeviceNames.h
+        src/core/DeviceLabels.cpp
+        src/core/DeviceLabels.h
         src/core/AudioSettings.cpp
         src/core/AudioSettings.h
         src/core/AudioMixes.cpp
@@ -578,6 +581,8 @@ qt_add_qml_module(fourclipui
         src/core/MultiCorderSettings.h
         src/core/RecordingSettings.cpp
         src/core/RecordingSettings.h
+        src/core/StallTally.cpp
+        src/core/StallTally.h
         src/core/StreamDestination.cpp
         src/core/StreamDestination.h
         src/core/OpenLink.cpp
@@ -598,10 +603,10 @@ qt_add_qml_module(fourclipui
         src/platform/AudioSinkPort.h
         src/platform/QtAudioSink.cpp
         src/platform/QtAudioSink.h
-        src/platform/MidiInput.cpp
         src/platform/MicrophoneAccess.h
         src/platform/QtMicrophoneAccess.cpp
         src/platform/QtMicrophoneAccess.h
+        src/platform/MidiInput.cpp
         src/platform/MidiInput.h
         src/platform/ComputerName.cpp
         src/platform/ComputerName.h
@@ -698,8 +703,8 @@ qt_add_qml_module(fourclipui
         src/core/SignalTracker.h
         src/core/Logging.h
         src/core/Project.h
-        src/engine/AudioMixOutputs.cpp
         src/engine/AudioInputDevice.h
+        src/engine/AudioMixOutputs.cpp
         src/engine/AudioMixOutputs.h
         src/engine/AudioRing.cpp
         src/engine/AudioRing.h
@@ -726,15 +731,17 @@ qt_add_qml_module(fourclipui
         src/media/SlideConversion.h
         src/media/SlideConversionRunner.cpp
         src/media/SlideConversionRunner.h
-        src/media/SlidePdfCache.cpp
-        src/media/SlidePdfCache.h
+        src/media/SlideCache.cpp
+        src/media/SlideCache.h
+        src/media/SlidePageFolder.cpp
+        src/media/SlidePageFolder.h
         src/media/TimedWavFile.cpp
         src/media/TimedWavFile.h
         src/media/WavWriter.cpp
         src/media/WavWriter.h
-        src/engine/SimulatedDraftFrame.cpp
         src/engine/SimulatedAudioMixer.cpp
         src/engine/SimulatedAudioMixer.h
+        src/engine/SimulatedDraftFrame.cpp
         src/engine/SimulatedDraftFrame.h
         src/engine/SimulatedEngine.cpp
         src/engine/SimulatedEngine.h
@@ -770,9 +777,9 @@ qt_add_qml_module(fourclipui
         src/models/ApiTokenModel.h
         src/models/AssistantMessagesModel.cpp
         src/models/AssistantMessagesModel.h
-        src/models/AudioModel.cpp
         src/models/AudioInputListModel.cpp
         src/models/AudioInputListModel.h
+        src/models/AudioModel.cpp
         src/models/AudioModel.h
         src/models/InputAudioModel.cpp
         src/models/InputAudioModel.h
@@ -971,6 +978,8 @@ qt_add_qml_module(fourclipui
         src/controllers/RundownSelection.cpp
         src/controllers/RundownSelection.h
         src/controllers/GroupsController.h
+        src/controllers/CameraCatalog.cpp
+        src/controllers/CameraCatalog.h
         src/controllers/InputsController.cpp
         src/controllers/InputsController.h
         src/controllers/InputMeterFeed.cpp
@@ -985,13 +994,12 @@ qt_add_qml_module(fourclipui
         src/controllers/OverlayController.h
         src/controllers/AudioSettingsController.cpp
         src/controllers/AudioSettingsController.h
-        src/controllers/AudioDeviceWatch.cpp
         src/controllers/AudioChannelChecks.cpp
         src/controllers/AudioChannelChecks.h
         src/controllers/AudioChannelsController.cpp
         src/controllers/AudioChannelsController.h
+        src/controllers/AudioDeviceWatch.cpp
         src/controllers/AudioDeviceWatch.h
-        src/controllers/AudioOutputGuard.cpp
         src/controllers/AudioInputProbe.cpp
         src/controllers/AudioInputProbe.h
         src/controllers/AudioInputWatch.cpp
@@ -1002,6 +1010,7 @@ qt_add_qml_module(fourclipui
         src/controllers/InputAudioController.h
         src/controllers/InputAudioState.cpp
         src/controllers/InputAudioState.h
+        src/controllers/AudioOutputGuard.cpp
         src/controllers/AudioOutputGuard.h
         src/controllers/AudioRouting.cpp
         src/controllers/AudioRouting.h
@@ -1185,6 +1194,8 @@ qt_add_qml_module(fourclipui
         src/app/LogFile.h
         src/app/LogFolder.cpp
         src/app/LogFolder.h
+        src/app/UiStallWatch.cpp
+        src/app/UiStallWatch.h
         src/app/LegacyAiroData.cpp
         src/app/LegacyAiroData.h
         src/app/NdiMachineName.cpp
@@ -1417,6 +1428,14 @@ else()
     target_sources(fourclipui PRIVATE src/platform/CrashDumpNone.cpp src/platform/CrashDump.h)
 endif()
 
+# Sem economia de energia no vídeo (ProcessPriority). Windows: SetProcessInformation, ainda não
+# compilado aqui.
+if(WIN32)
+    target_sources(fourclipui PRIVATE src/platform/ProcessPriorityWindows.cpp src/platform/ProcessPriority.h)
+else()
+    target_sources(fourclipui PRIVATE src/platform/ProcessPriorityNone.cpp src/platform/ProcessPriority.h)
+endif()
+
 if(APPLE)
     target_sources(fourclipui PRIVATE src/platform/KeychainSecretStore.cpp src/platform/KeychainSecretStore.h
                                   src/platform/MacMidiInput.cpp src/platform/MacMidiInput.h
@@ -1584,9 +1603,10 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/ObsBenchMeter.cpp
         src/obs/ObsBenchScene.cpp
         src/obs/ObsBrowserSource.cpp
+        src/obs/ObsCameraScan.cpp
         src/obs/ObsDeviceGate.cpp
-        src/obs/ObsDisplays.cpp
         src/obs/ObsDeviceProbe.cpp
+        src/obs/ObsDisplays.cpp
         src/obs/ObsDraftPreview.cpp
         src/obs/ObsEncoderScaling.cpp
         src/obs/ObsEncoders.cpp
@@ -1599,6 +1619,7 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/ObsEngineSignals.cpp
         src/obs/ObsEngineTransitions.cpp
         src/obs/ObsEnginePerformance.cpp
+        src/obs/ObsFrameDropLog.cpp
         src/obs/ObsFrameFit.cpp
         src/obs/ObsGpuProfiler.cpp
         src/obs/ObsImageFilters.cpp
@@ -1667,14 +1688,16 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/ObsBenchMeter.h
         src/obs/ObsBenchScene.h
         src/obs/ObsBrowserSource.h
+        src/obs/ObsCameraScan.h
         src/obs/ObsDeviceGate.h
-        src/obs/ObsDisplays.h
         src/obs/ObsDeviceProbe.h
+        src/obs/ObsDisplays.h
         src/obs/ObsDraftPreview.h
         src/obs/ObsEncoderScaling.h
         src/obs/ObsEncoders.h
         src/obs/ObsEngine.h
         src/obs/ObsEngineParts.h
+        src/obs/ObsFrameDropLog.h
         src/obs/ObsFrameFit.h
         src/obs/ObsGpuProfiler.h
         src/obs/ObsGpuQueries.h
@@ -1739,6 +1762,9 @@ if(FOURCLIP_WITH_LIBOBS)
         # Consultas de tempo da placa (ObsGpuQueriesGl.cpp) no contexto OpenGL da libobs.
         find_package(OpenGL REQUIRED COMPONENTS OpenGL)
         target_link_libraries(fourclipobs PRIVATE OpenGL::OpenGL)
+    elseif(WIN32)
+        # COM da thread que lê as câmeras em segundo plano (WindowsDevices.cpp, CoInitializeEx).
+        target_link_libraries(fourclipobs PRIVATE ole32)
     endif()
     set(fourclip_obs_loaded_plugins ${FOURCLIP_OBS_PLUGINS})
     if(FOURCLIP_WITH_BROWSER)

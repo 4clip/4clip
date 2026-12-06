@@ -329,17 +329,17 @@
 <context>
     <name>AddInputDialog</name>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="126"/>
+        <location filename="../qml/AddInputDialog.qml" line="128"/>
         <source>Adicionar input</source>
         <translation>Add input</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="146"/>
+        <location filename="../qml/AddInputDialog.qml" line="148"/>
         <source>Fechar</source>
         <translation>Close</translation>
     </message>
     <message>
-        <location filename="../qml/AddInputDialog.qml" line="215"/>
+        <location filename="../qml/AddInputDialog.qml" line="217"/>
         <source>SEM FUNDO</source>
         <translation>NO BACKGROUND</translation>
     </message>
@@ -4284,27 +4284,32 @@
 <context>
     <name>ConversionProcess</name>
     <message>
-        <location filename="../src/platform/ConversionProcess.cpp" line="26"/>
+        <location filename="../src/platform/ConversionProcess.cpp" line="28"/>
         <source>o programa não abriu</source>
         <translation>the program did not open</translation>
     </message>
     <message>
-        <location filename="../src/platform/ConversionProcess.cpp" line="34"/>
+        <location filename="../src/platform/ConversionProcess.cpp" line="44"/>
+        <source>nenhum slide foi gravado</source>
+        <translation>no slide was saved</translation>
+    </message>
+    <message>
+        <location filename="../src/platform/ConversionProcess.cpp" line="92"/>
         <source>cancelada</source>
         <translation>canceled</translation>
     </message>
     <message>
-        <location filename="../src/platform/ConversionProcess.cpp" line="34"/>
+        <location filename="../src/platform/ConversionProcess.cpp" line="92"/>
         <source>passou do tempo-limite</source>
         <translation>it took longer than the time limit</translation>
     </message>
     <message>
-        <location filename="../src/platform/ConversionProcess.cpp" line="44"/>
+        <location filename="../src/platform/ConversionProcess.cpp" line="39"/>
         <source>o PDF não foi gerado</source>
         <translation>no PDF was created</translation>
     </message>
     <message>
-        <location filename="../src/platform/ConversionProcess.cpp" line="50"/>
+        <location filename="../src/platform/ConversionProcess.cpp" line="98"/>
         <source>o programa terminou com o código %1</source>
         <translation>the program ended with code %1</translation>
     </message>
@@ -4330,56 +4335,69 @@
 <context>
     <name>DeviceForm</name>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="14"/>
+        <location filename="../qml/DeviceForm.qml" line="18"/>
         <source>Dispositivo</source>
         <translation>Device</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="14"/>
+        <location filename="../qml/DeviceForm.qml" line="18"/>
         <source>O que capturar</source>
         <translation>What to capture</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="54"/>
         <location filename="../qml/DeviceForm.qml" line="68"/>
+        <location filename="../qml/DeviceForm.qml" line="83"/>
         <source>Câmera</source>
         <translation>Camera</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="54"/>
         <location filename="../qml/DeviceForm.qml" line="68"/>
+        <location filename="../qml/DeviceForm.qml" line="83"/>
         <source>Tela</source>
         <translation>Screen</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="59"/>
+        <location filename="../qml/DeviceForm.qml" line="74"/>
         <source>Nenhuma câmera encontrada. Confira o cabo e se ela está ligada.</source>
         <translation>No camera found. Check the cable and whether it is turned on.</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="60"/>
+        <location filename="../qml/DeviceForm.qml" line="75"/>
         <source>Nenhuma tela encontrada.</source>
         <translation>No screen found.</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="55"/>
+        <location filename="../qml/DeviceForm.qml" line="73"/>
+        <source>Procurando câmeras…</source>
+        <translation>Looking for cameras…</translation>
+    </message>
+    <message>
+        <location filename="../qml/DeviceForm.qml" line="69"/>
         <source>Webcams, placas de captura e a câmera do iPhone (Continuidade).</source>
         <translation>Webcams, capture cards and the iPhone camera (Continuity).</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="56"/>
+        <location filename="../qml/DeviceForm.qml" line="70"/>
         <source>A tela inteira vira um input, como um projetor ligado ao computador.</source>
         <translation>The whole screen becomes an input, like a projector connected to the computer.</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="82"/>
+        <location filename="../qml/DeviceForm.qml" line="97"/>
         <source>Mostrar o cursor do mouse</source>
         <translation>Show the mouse cursor</translation>
     </message>
     <message>
-        <location filename="../qml/DeviceForm.qml" line="83"/>
+        <location filename="../qml/DeviceForm.qml" line="98"/>
         <source>Deixe desligado para slides e letras.</source>
         <translation>Leave it off for slides and lyrics.</translation>
+    </message>
+</context>
+<context>
+    <name>DeviceLabels</name>
+    <message>
+        <location filename="../src/core/DeviceLabels.cpp" line="22"/>
+        <source>%1 (%2)</source>
+        <translation>%1 (%2)</translation>
     </message>
 </context>
 <context>
@@ -4959,37 +4977,37 @@
         <translation type="vanished">Open the Playlist</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="197"/>
+        <location filename="../qml/FooterBar.qml" line="198"/>
         <source>Overlay %1</source>
         <translation>Overlay %1</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="198"/>
+        <location filename="../qml/FooterBar.qml" line="199"/>
         <source>Vazio</source>
         <translation>Empty</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="202"/>
+        <location filename="../qml/FooterBar.qml" line="203"/>
         <source>Tirar overlay %1 do ar</source>
         <translation>Take overlay %1 off air</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="202"/>
+        <location filename="../qml/FooterBar.qml" line="203"/>
         <source>Overlay %1 vazio</source>
         <translation>Overlay %1 empty</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="210"/>
+        <location filename="../qml/FooterBar.qml" line="211"/>
         <source>FTB</source>
         <translation>FTB</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="215"/>
+        <location filename="../qml/FooterBar.qml" line="216"/>
         <source>Voltar a imagem</source>
         <translation>Bring the picture back</translation>
     </message>
     <message>
-        <location filename="../qml/FooterBar.qml" line="215"/>
+        <location filename="../qml/FooterBar.qml" line="216"/>
         <source>Fade to black</source>
         <translation>Fade to black</translation>
     </message>
@@ -5685,37 +5703,37 @@
 <context>
     <name>InputCard</name>
     <message>
-        <location filename="../qml/InputCard.qml" line="112"/>
+        <location filename="../qml/InputCard.qml" line="116"/>
         <source>%1, minimizado. Mandar ao preview</source>
         <translation>%1, minimized. Send to preview</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="129"/>
+        <location filename="../qml/InputCard.qml" line="133"/>
         <source>Mandar %1 ao preview</source>
         <translation>Send %1 to preview</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="130"/>
+        <location filename="../qml/InputCard.qml" line="134"/>
         <source>Duplo clique leva ao ar. Cmd ou Shift-clique seleciona; arraste para reordenar ou para uma aba.</source>
         <translation>Double-click puts it on air. Cmd- or Shift-click selects; drag to reorder or onto a tab.</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="219"/>
+        <location filename="../qml/InputCard.qml" line="217"/>
         <source>PROGRAM</source>
         <translation>PROGRAM</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="219"/>
+        <location filename="../qml/InputCard.qml" line="217"/>
         <source>PREVIEW</source>
         <translation>PREVIEW</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="219"/>
+        <location filename="../qml/InputCard.qml" line="217"/>
         <source>SOM NO AR</source>
         <translation>SOUND ON AIR</translation>
     </message>
     <message>
-        <location filename="../qml/InputCard.qml" line="221"/>
+        <location filename="../qml/InputCard.qml" line="219"/>
         <source>O som de %1 está saindo sem o vídeo estar no ar</source>
         <translation>The sound of %1 is going out without the video being on air</translation>
     </message>
@@ -6048,23 +6066,23 @@
         <translation>All</translation>
     </message>
     <message>
-        <location filename="../qml/InputGrid.qml" line="169"/>
-        <location filename="../qml/InputGrid.qml" line="183"/>
+        <location filename="../qml/InputGrid.qml" line="179"/>
+        <location filename="../qml/InputGrid.qml" line="193"/>
         <source>Adicionar input</source>
         <translation>Add input</translation>
     </message>
     <message>
-        <location filename="../qml/InputGrid.qml" line="191"/>
+        <location filename="../qml/InputGrid.qml" line="201"/>
         <source>na aba %1</source>
         <translation>in the %1 tab</translation>
     </message>
     <message>
-        <location filename="../qml/InputGrid.qml" line="320"/>
+        <location filename="../qml/InputGrid.qml" line="330"/>
         <source>%1 inputs</source>
         <translation>%1 inputs</translation>
     </message>
     <message>
-        <location filename="../qml/InputGrid.qml" line="345"/>
+        <location filename="../qml/InputGrid.qml" line="355"/>
         <source>Nenhum input encontrado para “%1”.</source>
         <translation>No inputs found for “%1”.</translation>
     </message>
@@ -6376,22 +6394,22 @@
 <context>
     <name>InputsPanel</name>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="35"/>
+        <location filename="../qml/InputsPanel.qml" line="39"/>
         <source>Inputs</source>
         <translation>Inputs</translation>
     </message>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="42"/>
+        <location filename="../qml/InputsPanel.qml" line="46"/>
         <source>Programação</source>
         <translation>Rundown</translation>
     </message>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="62"/>
+        <location filename="../qml/InputsPanel.qml" line="66"/>
         <source>Clique para mandar ao preview · duplo clique leva ao ar · Cut manda direto ao program</source>
         <translation>Click to send to preview · double-click puts it on air · Cut sends it straight to program</translation>
     </message>
     <message>
-        <location filename="../qml/InputsPanel.qml" line="74"/>
+        <location filename="../qml/InputsPanel.qml" line="78"/>
         <source>Buscar input</source>
         <translation>Search inputs</translation>
     </message>
@@ -7127,27 +7145,27 @@
 <context>
     <name>Main</name>
     <message>
-        <location filename="../qml/Main.qml" line="14"/>
+        <location filename="../qml/Main.qml" line="15"/>
         <source>4clip — %1</source>
         <translation>4clip — %1</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="217"/>
+        <location filename="../qml/Main.qml" line="219"/>
         <source>Fechar o 4clip?</source>
         <translation>Close 4clip?</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="218"/>
+        <location filename="../qml/Main.qml" line="220"/>
         <source>Há gravação, transmissão ou saída externa no ar. Fechar o 4clip encerra tudo agora.</source>
         <translation>Recording, streaming or an external output is on air. Closing 4clip ends everything now.</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="219"/>
+        <location filename="../qml/Main.qml" line="221"/>
         <source>Continuar no ar</source>
         <translation>Stay on air</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="220"/>
+        <location filename="../qml/Main.qml" line="222"/>
         <source>Fechar o 4clip</source>
         <translation>Close 4clip</translation>
     </message>
@@ -7339,9 +7357,19 @@
         <translation>Choose folder…</translation>
     </message>
     <message>
-        <location filename="../qml/MediaFolderField.qml" line="48"/>
+        <location filename="../qml/MediaFolderField.qml" line="49"/>
         <source>Abrir no Finder</source>
         <translation>Show in Finder</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaFolderField.qml" line="50"/>
+        <source>Abrir no Explorador de Arquivos</source>
+        <translation>Show in File Explorer</translation>
+    </message>
+    <message>
+        <location filename="../qml/MediaFolderField.qml" line="51"/>
+        <source>Abrir a pasta</source>
+        <translation>Open folder</translation>
     </message>
 </context>
 <context>
@@ -7892,23 +7920,23 @@
 <context>
     <name>MonitorsArea</name>
     <message>
-        <location filename="../qml/MonitorsArea.qml" line="50"/>
+        <location filename="../qml/MonitorsArea.qml" line="56"/>
         <source>PREVIEW</source>
         <translation>PREVIEW</translation>
     </message>
     <message>
-        <location filename="../qml/MonitorsArea.qml" line="52"/>
-        <location filename="../qml/MonitorsArea.qml" line="102"/>
+        <location filename="../qml/MonitorsArea.qml" line="58"/>
+        <location filename="../qml/MonitorsArea.qml" line="110"/>
         <source>Nenhum input</source>
         <translation>No input</translation>
     </message>
     <message>
-        <location filename="../qml/MonitorsArea.qml" line="99"/>
+        <location filename="../qml/MonitorsArea.qml" line="107"/>
         <source>PROGRAM</source>
         <translation>PROGRAM</translation>
     </message>
     <message>
-        <location filename="../qml/MonitorsArea.qml" line="101"/>
+        <location filename="../qml/MonitorsArea.qml" line="109"/>
         <source>NO TELÃO</source>
         <translation>ON BIG SCREEN</translation>
     </message>
@@ -8314,7 +8342,7 @@
 <context>
     <name>ObsRuntime</name>
     <message>
-        <location filename="../src/obs/ObsRuntime.cpp" line="107"/>
+        <location filename="../src/obs/ObsRuntime.cpp" line="108"/>
         <source>Não foi possível preparar o vídeo.</source>
         <translation>Could not prepare the video.</translation>
     </message>
@@ -8323,12 +8351,12 @@
         <translation type="vanished">Could not start libobs.</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsRuntime.cpp" line="144"/>
+        <location filename="../src/obs/ObsRuntime.cpp" line="145"/>
         <source>A placa de vídeo não aceitou o formato %1 (código %2).</source>
         <translation>The graphics card did not accept the %1 format (code %2).</translation>
     </message>
     <message>
-        <location filename="../src/obs/ObsRuntime.cpp" line="170"/>
+        <location filename="../src/obs/ObsRuntime.cpp" line="173"/>
         <source>Não foi possível preparar o áudio. Escolha outra taxa de amostragem em Configurações › Áudio e abra o 4clip de novo.</source>
         <translation>Could not prepare the audio. Choose another sample rate in Settings › Audio, then quit and reopen 4clip.</translation>
     </message>
@@ -12150,73 +12178,73 @@
 <context>
     <name>PropertiesPanel</name>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="140"/>
+        <location filename="../qml/PropertiesPanel.qml" line="142"/>
         <source>Fechar propriedades</source>
         <translation>Close properties</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="151"/>
-        <location filename="../qml/PropertiesPanel.qml" line="234"/>
+        <location filename="../qml/PropertiesPanel.qml" line="153"/>
+        <location filename="../qml/PropertiesPanel.qml" line="236"/>
         <source>Geral</source>
         <translation>General</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="151"/>
+        <location filename="../qml/PropertiesPanel.qml" line="153"/>
         <source>Imagem</source>
         <translation>Image</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="151"/>
+        <location filename="../qml/PropertiesPanel.qml" line="153"/>
         <source>Posição</source>
         <translation>Position</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="151"/>
+        <location filename="../qml/PropertiesPanel.qml" line="153"/>
         <source>Áudio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="151"/>
+        <location filename="../qml/PropertiesPanel.qml" line="153"/>
         <source>Camadas</source>
         <translation>Layers</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="151"/>
+        <location filename="../qml/PropertiesPanel.qml" line="153"/>
         <source>Gatilhos</source>
         <translation>Triggers</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="238"/>
+        <location filename="../qml/PropertiesPanel.qml" line="240"/>
         <source>Nome do input</source>
         <translation>Input name</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="248"/>
+        <location filename="../qml/PropertiesPanel.qml" line="250"/>
         <source>Abas</source>
         <translation>Tabs</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="249"/>
+        <location filename="../qml/PropertiesPanel.qml" line="251"/>
         <source>Um input pode estar em várias abas.</source>
         <translation>An input can be in several tabs.</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="185"/>
+        <location filename="../qml/PropertiesPanel.qml" line="187"/>
         <source>Alterações aplicadas ao vivo</source>
         <translation>Changes apply live</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="194"/>
+        <location filename="../qml/PropertiesPanel.qml" line="196"/>
         <source>Duplicar</source>
         <translation>Duplicate</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="203"/>
+        <location filename="../qml/PropertiesPanel.qml" line="205"/>
         <source>Confirmar remoção</source>
         <translation>Confirm removal</translation>
     </message>
     <message>
-        <location filename="../qml/PropertiesPanel.qml" line="203"/>
+        <location filename="../qml/PropertiesPanel.qml" line="205"/>
         <source>Remover</source>
         <translation>Remove</translation>
     </message>
@@ -14313,27 +14341,44 @@
 <context>
     <name>SlideConversionStatus</name>
     <message>
-        <location filename="../qml/SlideConversionStatus.qml" line="24"/>
         <source>Convertendo em PDF com o %1…</source>
-        <translation>Converting to PDF with %1…</translation>
+        <translation type="vanished">Converting to PDF with %1…</translation>
     </message>
     <message>
-        <location filename="../qml/SlideConversionStatus.qml" line="25"/>
         <source>Convertendo em PDF…</source>
-        <translation>Converting to PDF…</translation>
+        <translation type="vanished">Converting to PDF…</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../qml/SlideConversionStatus.qml" line="25"/>
+        <source>Convertendo com o %1: %2 de %n slide(s)</source>
+        <translation>
+            <numerusform>Converting with %1: %2 of %n slide</numerusform>
+            <numerusform>Converting with %1: %2 of %n slides</numerusform>
+        </translation>
     </message>
     <message>
-        <location filename="../qml/SlideConversionStatus.qml" line="33"/>
+        <location filename="../qml/SlideConversionStatus.qml" line="28"/>
+        <source>Convertendo com o %1…</source>
+        <translation>Converting with %1…</translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideConversionStatus.qml" line="29"/>
+        <source>Convertendo a apresentação…</source>
+        <translation>Converting the presentation…</translation>
+    </message>
+    <message>
+        <location filename="../qml/SlideConversionStatus.qml" line="37"/>
         <source>Cancelar conversão</source>
         <translation>Cancel conversion</translation>
     </message>
     <message>
-        <location filename="../qml/SlideConversionStatus.qml" line="42"/>
+        <location filename="../qml/SlideConversionStatus.qml" line="46"/>
+        <location filename="../qml/SlideConversionStatus.qml" line="56"/>
         <source>Progresso da conversão</source>
         <translation>Conversion progress</translation>
     </message>
     <message>
-        <location filename="../qml/SlideConversionStatus.qml" line="60"/>
+        <location filename="../qml/SlideConversionStatus.qml" line="81"/>
         <source>Tentar de novo</source>
         <translation>Try again</translation>
     </message>
@@ -14341,12 +14386,12 @@
 <context>
     <name>SlideDeck</name>
     <message>
-        <location filename="../src/media/SlideDeck.cpp" line="72"/>
+        <location filename="../src/media/SlideDeck.cpp" line="129"/>
         <source>Não foi possível abrir o PDF: %1</source>
         <translation>Could not open the PDF: %1</translation>
     </message>
     <message>
-        <location filename="../src/media/SlideDeck.cpp" line="83"/>
+        <location filename="../src/media/SlideDeck.cpp" line="97"/>
         <source>Não foi possível guardar a página %1 do PDF.</source>
         <translation>Could not save page %1 of the PDF.</translation>
     </message>
@@ -14473,8 +14518,12 @@
     </message>
     <message>
         <location filename="../qml/SlidesForm.qml" line="37"/>
+        <source>PDF, PowerPoint (.pptx, .ppt), Keynote (.key) ou Impress (.odp). A apresentação é convertida neste computador, pelo Keynote, PowerPoint ou LibreOffice, só na primeira vez: depois o mesmo arquivo abre na hora. Animações e transições do arquivo não passam: cada slide vira uma imagem parada. Durante o evento, avance com ‹ › no cartão.</source>
+        <translation>PDF, PowerPoint (.pptx, .ppt), Keynote (.key) or Impress (.odp). The presentation is converted on this computer, through Keynote, PowerPoint or LibreOffice, only the first time: after that the same file opens right away. Animations and transitions in the file do not carry over: each slide becomes a still image. During the event, advance with ‹ › on the card.</translation>
+    </message>
+    <message>
         <source>PDF, PowerPoint (.pptx, .ppt), Keynote (.key) ou Impress (.odp). A apresentação vira PDF neste computador, pelo Keynote, PowerPoint ou LibreOffice. Animações e transições do arquivo não passam: cada slide vira uma página parada. Durante o evento, avance com ‹ › no cartão.</source>
-        <translation>PDF, PowerPoint (.pptx, .ppt), Keynote (.key) or Impress (.odp). The presentation becomes a PDF on this computer, through Keynote, PowerPoint or LibreOffice. Animations and transitions in the file do not carry over: each slide becomes a still page. During the event, advance with ‹ › on the card.</translation>
+        <translation type="vanished">PDF, PowerPoint (.pptx, .ppt), Keynote (.key) or Impress (.odp). The presentation becomes a PDF on this computer, through Keynote, PowerPoint or LibreOffice. Animations and transitions in the file do not carry over: each slide becomes a still page. During the event, advance with ‹ › on the card.</translation>
     </message>
     <message>
         <location filename="../qml/SlidesForm.qml" line="41"/>
@@ -16281,23 +16330,23 @@
 <context>
     <name>TransitionPanel</name>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="22"/>
+        <location filename="../qml/TransitionPanel.qml" line="27"/>
         <source>Quick Play</source>
         <translation>Quick Play</translation>
     </message>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="34"/>
+        <location filename="../qml/TransitionPanel.qml" line="39"/>
         <source>CUT</source>
         <translation>CUT</translation>
     </message>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="96"/>
-        <location filename="../qml/TransitionPanel.qml" line="97"/>
+        <location filename="../qml/TransitionPanel.qml" line="102"/>
+        <location filename="../qml/TransitionPanel.qml" line="103"/>
         <source>Configurar transições</source>
         <translation>Set up transitions</translation>
     </message>
     <message>
-        <location filename="../qml/TransitionPanel.qml" line="81"/>
+        <location filename="../qml/TransitionPanel.qml" line="87"/>
         <source>Última: %1</source>
         <translation>Last: %1</translation>
     </message>
@@ -17216,7 +17265,7 @@
 <context>
     <name>VideoView</name>
     <message>
-        <location filename="../qml/VideoView.qml" line="167"/>
+        <location filename="../qml/VideoView.qml" line="169"/>
         <source>Sem input</source>
         <translation>No input</translation>
     </message>
@@ -19077,12 +19126,12 @@
 <context>
     <name>fourclip::Engine</name>
     <message>
-        <location filename="../src/engine/Engine.h" line="484"/>
+        <location filename="../src/engine/Engine.h" line="497"/>
         <source>Este motor não guarda replay.</source>
         <translation>This engine cannot save replays.</translation>
     </message>
     <message>
-        <location filename="../src/engine/Engine.h" line="497"/>
+        <location filename="../src/engine/Engine.h" line="510"/>
         <source>Este motor não faz teste de desempenho.</source>
         <translation>This engine cannot run performance tests.</translation>
     </message>
@@ -19217,47 +19266,47 @@
 <context>
     <name>fourclip::InputsController</name>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="70"/>
+        <location filename="../src/controllers/InputsController.cpp" line="79"/>
         <source>Tela cheia</source>
         <translation>Fullscreen</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="71"/>
+        <location filename="../src/controllers/InputsController.cpp" line="80"/>
         <source>PiP canto direito alto</source>
         <translation>PiP top right corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="72"/>
+        <location filename="../src/controllers/InputsController.cpp" line="81"/>
         <source>PiP canto esquerdo alto</source>
         <translation>PiP top left corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="73"/>
+        <location filename="../src/controllers/InputsController.cpp" line="82"/>
         <source>PiP canto direito baixo</source>
         <translation>PiP bottom right corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="74"/>
+        <location filename="../src/controllers/InputsController.cpp" line="83"/>
         <source>PiP canto esquerdo baixo</source>
         <translation>PiP bottom left corner</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="75"/>
+        <location filename="../src/controllers/InputsController.cpp" line="84"/>
         <source>Metade esquerda</source>
         <translation>Left half</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="76"/>
+        <location filename="../src/controllers/InputsController.cpp" line="85"/>
         <source>Metade direita</source>
         <translation>Right half</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="138"/>
+        <location filename="../src/controllers/InputsController.cpp" line="147"/>
         <source>%1 (cópia)</source>
         <translation>%1 (copy)</translation>
     </message>
     <message>
-        <location filename="../src/controllers/InputsController.cpp" line="382"/>
+        <location filename="../src/controllers/InputsController.cpp" line="403"/>
         <source>A porta %1 já recebe o input “%2”. Use outra porta.</source>
         <translation>Port %1 is already used by the input “%2”. Use another port.</translation>
     </message>
@@ -19854,14 +19903,18 @@
 <context>
     <name>fourclip::SlideConversionController</name>
     <message>
-        <location filename="../src/controllers/SlideConversionController.cpp" line="150"/>
+        <location filename="../src/controllers/SlideConversionController.cpp" line="178"/>
         <source>Nenhum programa deste computador abre %1. Instale o LibreOffice (gratuito) e tente de novo, ou exporte a apresentação em PDF (Arquivo › Exportar › PDF) e escolha o PDF.</source>
         <translation>No program on this computer opens %1. Install LibreOffice (free) and try again, or export the presentation as PDF (File › Export › PDF) and choose the PDF.</translation>
     </message>
     <message>
-        <location filename="../src/controllers/SlideConversionController.cpp" line="153"/>
+        <location filename="../src/controllers/SlideConversionController.cpp" line="181"/>
+        <source>Não foi possível converter %1 (%2). Tente de novo ou exporte a apresentação em PDF (Arquivo › Exportar › PDF) e escolha o PDF.</source>
+        <translation>Could not convert %1 (%2). Try again, or export the presentation as PDF (File › Export › PDF) and choose the PDF.</translation>
+    </message>
+    <message>
         <source>Não foi possível converter %1 em PDF (%2). Tente de novo ou exporte a apresentação em PDF (Arquivo › Exportar › PDF) e escolha o PDF.</source>
-        <translation>Could not convert %1 to PDF (%2). Try again, or export the presentation as PDF (File › Export › PDF) and choose the PDF.</translation>
+        <translation type="vanished">Could not convert %1 to PDF (%2). Try again, or export the presentation as PDF (File › Export › PDF) and choose the PDF.</translation>
     </message>
 </context>
 <context>
@@ -20198,22 +20251,22 @@
 <context>
     <name>fourclip::meuhinario::PresentationHub</name>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="420"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="426"/>
         <source>Nenhum hino</source>
         <translation>No hymn</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="423"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="429"/>
         <source>Hino %1 · %2</source>
         <translation>Hymn %1 · %2</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="424"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="430"/>
         <source>Hino %1 · parado</source>
         <translation>Hymn %1 · stopped</translation>
     </message>
     <message>
-        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="437"/>
+        <location filename="../plugins/meuhinario/app/PresentationHub.cpp" line="443"/>
         <source>Fim</source>
         <translation>End</translation>
     </message>
@@ -20250,7 +20303,7 @@
 <context>
     <name>main</name>
     <message>
-        <location filename="../src/main.cpp" line="171"/>
+        <location filename="../src/main.cpp" line="181"/>
         <source>O 4clip abriu no modo simulado, sem câmeras nem transmissão. %1</source>
         <translation>4clip opened in simulated mode, without cameras or streaming. %1</translation>
     </message>

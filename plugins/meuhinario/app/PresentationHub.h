@@ -1,6 +1,7 @@
 #pragma once
 
 #include "HymnEvents.h"
+#include "HymnFrame.h"
 #include "HymnSource.h"
 #include "InputBinding.h"
 #include "KnownHymns.h"
@@ -62,6 +63,9 @@ public:
     // A configuração escolhida; se ela sumiu da conta (ou não há conta), a padrão; sem nenhuma,
     // o desenho padrão do panel.html.
     PresentationSetting settingFor(int settingId) const;
+    // O que um input com esta ligação desenha de `show` (configuração e fundo transparente): o
+    // mesmo quadro no ar (redraw) e na prévia do "Adicionar input" (HymnDraftPreview).
+    HymnFrame frameFor(const Presentation &show, const InputBinding &binding) const;
     // A apresentação de um input Hinário (vazio se não é do plugin).
     QString presentationOf(InputId input) const
     {

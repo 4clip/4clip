@@ -15,7 +15,8 @@ SlideConverters makeSystemSlideConverters()
     converters.push_back(AppleScriptSlideConverter::keynote());
     converters.push_back(AppleScriptSlideConverter::powerPoint());
 #elif defined(Q_OS_WIN)
-    converters.push_back(std::make_unique<WindowsPowerPointSlideConverter>());
+    converters.push_back(WindowsPowerPointSlideConverter::images());
+    converters.push_back(WindowsPowerPointSlideConverter::pdf()); // reserva: o caminho antigo, por PDF
 #endif
     converters.push_back(std::make_unique<LibreOfficeSlideConverter>());
     return converters;

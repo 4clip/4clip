@@ -21,6 +21,7 @@ HymnDraftPreview::HymnDraftPreview(plugin::PluginHost *host, const PresentationH
     , m_source(source)
     , m_stanzas(stanzas)
     , m_frames(framesDir)
+    , m_look(host, framesDir)
 {
     Q_ASSERT(host && hub && source && stanzas);
     connect(hub, &PresentationHub::changed, this, &HymnDraftPreview::hubChanged);
@@ -111,25 +112,34 @@ void HymnDraftPreview::sendFirstHymn()
     send(show);
 }
 
+// O tamanho do projeto entra no quadro comparado: mudou a resolução com o diálogo aberto (o hub
+// redesenha e avisa), a prévia é refeita.
 void HymnDraftPreview::send(const Presentation &show)
 {
     if (show.hymn().id <= 0) {
         send(std::nullopt); // nenhum hino: nada a mostrar ainda
         return;
     }
-    send(HymnFrame::of(show, m_hub->settingFor(m_binding.settingId)));
+    HymnFrame frame = m_hub->frameFor(show, m_binding);
+    frame.options = m_look.sized(frame.options);
+    send(frame);
 }
 
 // Quadro igual ao último enviado não é regravado: o hub avisa a cada passo de qualquer
-// apresentação, e cada quadro novo é um PNG 1920x1080 e uma fonte nova na prévia do motor.
+// apresentação, e cada quadro novo é um PNG do tamanho do projeto e uma fonte nova na prévia do motor.
 void HymnDraftPreview::send(const std::optional<HymnFrame> &frame)
 {
     if (m_sent && frame == m_drawn)
         return;
     m_sent = true;
     m_drawn = frame;
-    m_host->setDraftFrame(m_draftId, frame ? m_frames.write(DraftFrameKey, frame->setting, frame->slide, frame->options)
-                                           : QString());
+    m_host->setDraftFrame(m_draftId, frame ? write(*frame) : QString());
+}
+
+// Como o SlideOutput faz no ar: fundo transparente com a imagem já sem o preto.
+QString HymnDraftPreview::write(const HymnFrame &frame)
+{
+    return m_frames.write(DraftFrameKey, m_look.settingFor(frame.setting, frame.options), frame.slide, frame.options);
 }
 
 } // namespace fourclip::meuhinario

@@ -100,8 +100,16 @@ Flickable {
     readonly property int minCardWidth: 180
     readonly property int columns: Math.max(1, Math.floor((width + spacing) / (minCardWidth + spacing)))
     readonly property real cardWidth: Math.floor((width - spacing * (columns - 1)) / columns)
+    // Miniatura 16:9 pela largura. Numa grade baixa (notebook de 768 px, divisão puxada para
+    // baixo) o cartão cabe na altura visível: some a linha do detalhe e a miniatura encolhe até
+    // Theme.inputCardMinThumb (o vídeo ganha faixas dos lados). Os botões ficam sempre à vista.
+    readonly property real roomyThumb: Math.round((cardWidth - 4) * 9 / 16)
+    readonly property bool compact: height < 2 + roomyThumb + Theme.inputCardFooter
+    readonly property int footerHeight: compact ? Theme.inputCardFooterCompact : Theme.inputCardFooter
+    readonly property real thumbHeight: compact ? Math.max(Theme.inputCardMinThumb, Math.min(roomyThumb, height - 2 - footerHeight))
+                                                : roomyThumb
     // Todos com a mesma altura: o minimizado só fica estreito (alvo de clique de 36 px).
-    readonly property real cardHeight: 2 + Math.round((cardWidth - 4) * 9 / 16) + Theme.inputCardFooter
+    readonly property real cardHeight: 2 + thumbHeight + footerHeight
     readonly property int minimizedWidth: 36
 
     // Cartão minimizado sob o mouse (InputCard.peeking) e o detalhe dele ao lado.
@@ -140,6 +148,8 @@ Flickable {
                 id: inputCard
                 width: minimized ? scroller.minimizedWidth : scroller.cardWidth
                 height: scroller.cardHeight
+                thumbHeight: scroller.thumbHeight
+                compact: scroller.compact
                 selected: selection.ids.includes(inputId)
                 opacity: scroller.draggedIds.includes(inputId) ? 0.5 : 1
                 onPropertiesRequested: id => scroller.propertiesRequested(id)

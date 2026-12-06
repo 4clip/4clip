@@ -185,15 +185,16 @@ Rectangle {
                 readonly property bool active: modelData >= 0
                 readonly property var input: active ? App.inputs.get(modelData) : null
 
-                // Na janela mínima (1280 px) os overlays cedem um pouco para o FTB não sair do rodapé.
+                // Compactos: cabe "Overlay 1" e o começo do nome do input. Na janela mínima
+                // (1280 px) cedem mais um pouco para o FTB não sair do rodapé.
                 Layout.fillWidth: true
-                Layout.minimumWidth: 88
-                Layout.preferredWidth: 110
-                Layout.maximumWidth: 110
+                Layout.minimumWidth: 68
+                Layout.preferredWidth: 80
+                Layout.maximumWidth: 80
                 alignLeft: true
-                leftPadding: 10
-                rightPadding: 8
-                textSize: 12
+                leftPadding: 8
+                rightPadding: 6
+                textSize: 11
                 text: qsTr("Overlay %1").arg(index + 1)
                 subtitle: input ? input.name : qsTr("Vazio")
                 fill: active ? Theme.selected : Theme.button

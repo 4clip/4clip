@@ -31,8 +31,9 @@ public:
     void removeInput(InputId input) override { removedInputs.append(input); }
     QList<DeviceInfo> devices(InputKind::Value kind) const override
     {
+        ++deviceQueries;
         if (kind == InputKind::Camera)
-            return {{QStringLiteral("cam-1"), QStringLiteral("Câmera 1")}};
+            return fakeCameras;
         if (kind == InputKind::Screen)
             return {{QStringLiteral("display-1"), QStringLiteral("Tela 1")}};
         return {};
@@ -47,6 +48,12 @@ public:
     {
         resolutionQueries.append(device);
         return fakeResolutions;
+    }
+    // Conta o pedido; a lista (fakeCameras) chega pela fila do Qt, como no Engine.
+    void scanCameras() override
+    {
+        ++cameraScans;
+        Engine::scanCameras();
     }
     void setInputAudio(InputId input, const InputAudio &audio) override { audioCalls.append({input, audio}); }
     void setInputMuted(InputId input, bool muted) override { inputMuteCalls.append({input, muted}); }
@@ -279,6 +286,10 @@ public:
     QList<QPair<InputId, FrameFit>> frameFitCalls;
     QStringList fakeResolutions;              // o que cameraResolutions devolve
     mutable QStringList resolutionQueries;    // os aparelhos consultados
+    // O que devices(Camera) devolve (e o que scanCameras entrega).
+    QList<DeviceInfo> fakeCameras{{QStringLiteral("cam-1"), QStringLiteral("Câmera 1")}};
+    int cameraScans = 0;                      // pedidos de scanCameras
+    mutable int deviceQueries = 0;            // leituras de devices() (enumerar o sistema na hora)
     QList<QPair<InputId, InputAudio>> audioCalls;
     QList<QPair<InputId, bool>> inputMuteCalls;
     QList<QPair<InputId, bool>> streamAudioCalls;

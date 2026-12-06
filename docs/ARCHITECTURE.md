@@ -8,6 +8,8 @@ QML (qml/)                         apresentação, fiel a design/mockup
 AppController (src/app/)           raiz de composição (singleton `App`): cria, liga, abre projetos
    ├─ InputsController             adicionar, editar, duplicar, remover inputs (rascunho → InputDraft);
    │    (InputSecrets)             senha do SRT no Keychain, "Reconectar" de um Stream
+   │    (CameraCatalog)            câmeras do sistema guardadas, lidas em segundo plano; nomes
+   │                               repetidos numerados ("USB Video (2)"); a câmera livre
    ├─ FileDropController           arquivos arrastados do Finder/Explorer → um input por arquivo
    │    (DroppedFiles)             (tipo pela extensão; usa newDraft/add do InputsController)
    ├─ InputSignalWatch             sinal dos inputs Stream e NDI (motor → papel `signalState`); caiu/voltou/falhou
@@ -75,9 +77,9 @@ AppController (src/app/)           raiz de composição (singleton `App`): cria,
    │    (MidiInput, MidiPressDetector)
    ├─ PresetsController            salvar, abrir, recentes, modelos (.4clip)
    ├─ PresetLinkController         links fourclip://open?preset=<nome> e fourclip://show (OpenLink)
-   ├─ SlideConversionController    .pptx/.ppt/.key/.odp do input Slides viram PDF no cache
-   │    (SlideConversionRunner,    (fila, uma por vez, fora da interface; recria a fonte ao terminar)
-   │     SlideConverter)
+   ├─ SlideConversionController    .pptx/.ppt/.key/.odp do input Slides viram PDF ou imagens no cache
+   │    (SlideConversionRunner,    (fila, uma por vez, fora da interface, com andamento; recria a
+   │     SlideConverter)           fonte ao terminar)
    ├─ MissingMediaController       "Localizar…" de arquivos movidos (preset fechado ou aberto)
    │    (OnAirSourceUpdates)       recria a fonte de input no ar só quando ele sai do ar
    ├─ MediaPackController          empacotar mídias ao salvar (MediaPackJob, cópia em thread)
@@ -514,31 +516,50 @@ faixa: artefato "4clip — Playlist nova".
 ## Slides do PowerPoint e do Keynote
 
 O input Slides abre PDF e também apresentações (.pptx, .ppt, .key, .odp, lista em
-`core/SlideFiles`): elas viram PDF neste computador e daí seguem o caminho do PDF (`SlideDeck`).
+`core/SlideFiles`): elas são convertidas neste computador uma vez e daí abrem pelo `SlideDeck`,
+como imagens das páginas.
 
 - **Conversores** (`src/platform`, porta `SlideConverter`): `makeSystemSlideConverters()` devolve
-  a cadeia do sistema, tentada em ordem até um dar certo. macOS: Keynote e PowerPoint por
-  AppleScript (`AppleScriptSlideConverter`, `osascript`; o Info.plist tem
+  a cadeia do sistema, tentada em ordem até um dar certo. Cada um grava um PDF
+  (`Output::Pdf`) ou já as imagens dos slides (`Output::Images`). macOS: Keynote e PowerPoint por
+  AppleScript (`AppleScriptSlideConverter`, `osascript`, PDF; o Info.plist tem
   `NSAppleEventsUsageDescription`), depois LibreOffice. Windows: PowerPoint por COM num script do
-  PowerShell (`WindowsPowerPointSlideConverter`), depois LibreOffice. Linux: LibreOffice
+  PowerShell (`WindowsPowerPointSlideConverter`): abre sem janela e grava cada slide visível como
+  PNG no tamanho do quadro (`Slide.Export`), avisando slide a slide; sem PDF em qualidade de
+  impressão no meio, que era a maior parte da espera. Se falhar, o PowerPoint de novo pelo PDF
+  (`ppSaveAsPDF`, o caminho antigo, de reserva), depois o LibreOffice. Linux: LibreOffice
   (`LibreOfficeSlideConverter`, `soffice --headless --convert-to pdf` com perfil temporário).
-  Cada programa roda por `ConversionProcess`, que mata o processo no tempo-limite (3 min) ou no
-  cancelamento.
-- **Cache** (`media/SlidePdfCache`): o PDF fica em `<cache do app>/slides-pdf/<sha1>.pdf`, com a
-  chave tirada do caminho, do tamanho e da data de modificação do original. Original alterado =
-  chave nova = conversão de novo. `SlideConversion` grava num `.part.pdf` e só renomeia no fim, para
-  um PDF pela metade nunca parecer pronto. O preset guarda o caminho do original.
+  Cada programa roda por `ConversionProcess`: a entrada padrão fecha ao abrir (o PowerShell com a
+  entrada redirecionada e aberta pode ficar esperando por ela em vez de terminar), linhas `progress <feitos> <total>` na saída
+  padrão viram andamento, e o processo morre no cancelamento ou depois de 3 min sem sinal de vida
+  (sem terminar nem avisar andamento).
+- **Cache** (`media/SlideCache`): a conversão fica no cache do app (sobrevive a fechar o preset e
+  o 4clip), com a chave tirada do caminho, do tamanho e da data de modificação do original:
+  `<cache do app>/slides-pdf/<sha1>.pdf` ou `<cache do app>/slides-images/<sha1>/page-001.png…`
+  (`media/SlidePageFolder`). Original alterado = chave nova = conversão de novo. O PDF é gravado num
+  `.part.pdf` e só renomeado no fim; a pasta de imagens só vale com o marcador `pages.txt`, gravado
+  por último. Nada pela metade parece pronto. O preset guarda o caminho do original.
+- **Conversão** (`media/SlideConversion`, na thread do `SlideConversionRunner`): tenta os
+  conversores; com PDF, desenha as páginas no tamanho do quadro ali mesmo (`SlideDeck::renderPages`
+  com andamento), para o `Engine::updateInput` que vem depois achar tudo no cache e não travar a
+  interface. Imagens do programa saem pelo menos em Full HD e não são refeitas quando o quadro
+  muda (a fonte as ajusta). As páginas são gravadas com `QSaveFile`: a thread da conversão e a da
+  interface podem pedir a mesma página sem ler uma imagem pela metade.
 - **Regras** (`SlideConversionController`, `App.slideConversion`): converte o arquivo que o
-  formulário acompanha (`watch`) e os inputs de Slides do projeto que apontam para uma
-  apresentação sem PDF em dia (preset aberto, input adicionado, arquivo trocado). Uma conversão
-  por vez, em fila, numa thread própria (`SlideConversionRunner`). Ao terminar, a fonte de cada
-  input com o arquivo é recriada (`Engine::updateInput`); até ali o `SlideDeck` trata a
-  apresentação como arquivo vazio, sem erro. Falha fica guardada por arquivo até o próximo preset
+  formulário acompanha (`watch`; no "Adicionar input", logo ao escolher o arquivo) e os inputs de
+  Slides do projeto que apontam para uma apresentação sem conversão em dia (preset aberto, input
+  adicionado, arquivo trocado). Uma conversão por vez, em fila, numa thread própria
+  (`SlideConversionRunner`); o tamanho do quadro vem do `App` (`Parts::pageSize`). Andamento do
+  arquivo acompanhado em `slidesDone`/`slidesTotal`. Ao terminar, a fonte de cada input com o
+  arquivo é recriada (`Engine::updateInput`) e sai `converted(file)`; até ali o `SlideDeck` trata
+  a apresentação como arquivo vazio, sem erro. Falha fica guardada por arquivo até o próximo preset
   aberto ou o "Tentar de novo"; cancelar não conta como falha. Sem nenhum conversor, a mensagem
-  sugere instalar o LibreOffice ou exportar PDF.
+  sugere instalar o LibreOffice ou exportar PDF. O log diz o programa e quanto tempo levou.
 - **QML**: `SlidesForm` aceita as extensões novas no seletor e mostra `SlideConversionStatus`
-  (progresso indeterminado com "Cancelar conversão", ou o erro com "Tentar de novo").
-- Animações e transições do arquivo não passam: cada slide vira uma página parada.
+  ("Convertendo com o PowerPoint: 12 de 40 slides" com barra de progresso quando o programa conta,
+  senão progresso indeterminado; "Cancelar conversão"; ou o erro com "Tentar de novo").
+- Animações e transições do arquivo não passam: cada slide vira uma imagem parada. Slides ocultos
+  ficam de fora no PowerPoint do Windows, como na apresentação de slides.
 
 ## Arrastar arquivos para a grade
 
@@ -593,8 +614,8 @@ desenha; com um painel ou diálogo aberto (`ModalState.videoSuspended`) elas se 
 `ThumbnailView` ocupa o monitor. Essa miniatura tinha 320×180 fixos: ampliada no monitor, a letra
 do Hinário (e qualquer imagem) ficava borrada enquanto as Propriedades estavam abertas, e um projeto
 de outra proporção saía deformado. Agora o tamanho vem de `ThumbnailSizes` (engine, puro, teste
-`tst_thumbnailsizes`): preview e program com lado maior de 1280 px, cartões com 320, os dois na
-proporção do projeto (`ObsThumbnails::setCanvas` refaz as texturas quando o formato muda). As
+`tst_thumbnailsizes`): preview e program com lado maior de 1280 px, cartões com 320, a prévia do
+"Adicionar input" com 640 fixos (`DraftSide`), todos na proporção do projeto (`ObsThumbnails::setCanvas` refaz as texturas quando o formato muda). As
 miniaturas dos monitores só são desenhadas enquanto aparecem (o `ThumbnailView` assina a chave só
 visível), então o custo maior fica restrito a quando há um painel aberto.
 
@@ -613,6 +634,37 @@ segue a densidade da tela (`ThumbnailSizes::forKey(..., pixelRatio)`): numa tela
 libobs só grava atomics e `ObsAudioMixer::publishLevels` entrega um lote a cada 50 ms. O mesmo
 vale para o nível de cada input (`InputMeterFeed`): nível repetido, inclusive o silêncio, não
 acorda a grade.
+
+As views entram e saem em rajadas: trocar de aba recria todos os cartões, e um cartão que muda de
+cena sai e volta na mesma chave. Cada `setThumbnailKeys` entra no contexto gráfico da libobs e
+recria texturas, com a thread de vídeo esperando. Por isso o `ThumbnailHost` junta as mudanças das
+views num pedido só, na volta do laço de eventos, e não pede nada quando as chaves não mudaram
+(teste `tst_thumbnailhost`); os pedidos de fora (snapshots da API) saem na hora. Com a libobs, o
+`VideoView` do cartão (o desenho do motor simulado) nem é criado.
+
+## Janela principal em telas pequenas
+
+Um notebook de 1366 × 768 com a barra de tarefas do Windows deixa ~460 px entre o topo e o
+rodapé. Antes, a coluna das transições (~330 px) e os 200 px mínimos da grade passavam disso: a
+divisão não andava e os cartões ficavam cortados, com os botões fora da vista. Agora:
+`MonitorsArea` fica compacta abaixo de 400 px (menos margem, monitores sem a legenda, coluna das
+transições com botões e T-bar mais baixos); a grade (`InputGrid`) encolhe a miniatura até caber na
+altura visível (mínimo `Theme.inputCardMinThumb`, o vídeo ganha faixas dos lados) e esconde a linha
+do detalhe, então os botões do cartão ficam sempre à vista; o mínimo da grade na divisão é uma
+fileira desses cartões compactos; e o automático (`WorkspaceLayout::AutoMinGridPixels`, 200 px)
+dá o resto aos monitores. A janela aceita até 620 px de altura.
+
+## Ritmo do vídeo no Windows
+
+No Windows 11, um app coberto ou minimizado (o PowerPoint maximizado por cima, por exemplo) entra no
+modo de eficiência e perde a resolução de 1 ms do timer: a libobs dorme em degraus de 15,6 ms e o
+vídeo atrasa quadros. `ProcessPriority` (platform; Windows com `SetProcessInformation`, nos outros
+sistemas não faz nada) desliga essa economia ao iniciar, e a thread de vídeo da libobs sobe para
+acima do normal a cada `obs_reset_video` (`ObsRuntime::resetVideo`). Para medir no computador da
+igreja: `ObsFrameDropLog` (obs) escreve no log, a cada segundo com perda, os quadros atrasados no
+render e os pulados na saída; `UiStallWatch` (app, com `StallTally` em core, teste
+`tst_stalltally`) escreve as travadas da thread da interface acima de 100 ms. Com a hora do log dá
+para cruzar com o que o operador fazia.
 
 Os menus da barra do Windows e do Linux (`AppMenuBar`) também caem por cima dos monitores:
 `ModalState.menusOpen` suspende o vídeo nativo sem contar como diálogo, para Configurações e
@@ -1798,7 +1850,8 @@ Resolução da câmera ("Formato do vídeo" no formulário da câmera, mockup Ad
 `settings["resolution"]` (`core/CameraResolution`: `auto` ou `3840x2160`, `1920x1080`,
 `1280x720`, `640x480`). Mudar recria a fonte (a câmera reabre). A lista mostra só as que o
 aparelho aceita (`Engine::cameraResolutions` → `MacDevices::cameraResolutions`, que pergunta
-`supportsAVCaptureSessionPreset:`), e a fábrica confere de novo com
+`supportsAVCaptureSessionPreset:`; no `ObsEngine` a resposta vem guardada da última leitura das
+câmeras, ver "Câmeras do sistema" abaixo), e a fábrica confere de novo com
 `CameraResolution::effective`: preset de outro computador cuja câmera não aceita a resolução
 abre na automática (o plugin recusaria o preset e a câmera ficaria preta). Automática não grava
 nada: vale o preset High do plugin; o que vai ao `obs_data` mora em
@@ -1814,6 +1867,51 @@ mesmo vocabulário do enquadramento e do mockup AddImage.
 Gatilhos (`Trigger`) não vão ao motor: o `TriggerController` observa o program e age pelos
 controladores de overlay e de saídas. Ao remover um input, `InputsController` tira dos outros
 as camadas e os gatilhos que o usavam.
+
+## Câmeras do sistema (lista e leitura em segundo plano)
+
+No Windows, cada `obs_get_source_properties("dshow_input")` enumera o DirectShow inteiro (abre
+cada aparelho, lê os formatos, procura o áudio de cada placa e enumera as entradas de áudio):
+centenas de ms com placas HDMI→USB. Antes, abrir o "Adicionar input" e escolher uma câmera
+faziam isso de três a cinco vezes na thread da interface (lista, resolução efetiva, lista de
+resoluções e, na prévia, a fábrica criando a câmera).
+
+- `Engine::scanCameras()` pede a leitura; a lista chega por `Engine::camerasScanned` (fila do
+  Qt). O padrão do `Engine` lê `devices(Camera)` na fila (motor simulado e testes).
+- `ObsCameraScan` (src/obs, peça do `ObsEngine`) roda `PlatformDevices::scanCameras` num
+  `QtConcurrent::run`: uma enumeração só para a lista e as resoluções de todas as câmeras. No
+  Windows a thread inicia o próprio COM (`CoInitializeEx`, sem ele o DirectShow lista vazio); no
+  macOS usa um `@autoreleasepool`. Uma leitura por vez (pedido no meio vira outra depois, e só a
+  mais nova é entregue). Guarda as resoluções de cada câmera: `ObsEngine::cameraResolutions` e a
+  `ObsSourceFactory` (`setCameraResolutions`) respondem dali; câmera que a leitura não viu é
+  perguntada ao sistema uma vez e guardada; `default` sempre pergunta. O destrutor espera a
+  leitura em andamento, e a peça sai antes do runtime (`obs_shutdown`) e depois da fábrica.
+- `CameraCatalog` (filho do `InputsController`, `App.inputLibrary.cameras`; teste em
+  `tst_cameracatalog`) guarda a última lista: `devices` ([{id, name}]) e `scanned` (até a
+  primeira leitura, lista vazia não quer dizer "nenhuma câmera"; o formulário diz "Procurando
+  câmeras…"). O App pede a primeira leitura ao iniciar e o diálogo pede outra a cada abertura
+  (`openForNew`): uma placa ligada depois aparece sem reiniciar. Antes o `DeviceForm` lia a lista
+  uma vez ao nascer, e o formulário continua vivo entre aberturas no mesmo tipo: a lista ficava
+  velha. `changed` só sai quando a lista ou `scanned` mudam (ou o idioma).
+- Aparelhos do mesmo modelo têm o mesmo nome no sistema (duas placas aparecem como "USB Video").
+  O id é o do plugin e já os diferencia (no Windows, "nome:caminho do aparelho" codificado pelo
+  win-dshow; no macOS, o `uniqueID`): o preset grava esse id, igual às versões anteriores. Só o
+  nome mostrado ganha número a partir do segundo (`core/DeviceLabels`: "USB Video (2)", traduzido;
+  o número pula nome que já existe), e o detalhe do cartão leva o nome numerado.
+- O formulário escolhe sozinho a primeira câmera que nenhum input do projeto usa
+  (`InputsController::freeCamera` → `CameraCatalog::firstFree`; `default`, a câmera padrão dos
+  modelos, ocupa a primeira da lista). Com a placa A já no ar, o diálogo abre na B, em vez de
+  abrir na A (que mostrava a miniatura do input, `Sharing`). O `DeviceForm` refaz a escolha quando
+  a lista chega e quando o rascunho é trocado (diálogo aberto de novo no mesmo tipo).
+- O tour pergunta pela lista guardada (`TourCameras`): antes da primeira leitura conta como
+  ligada, e cada `changed` refaz a pergunta (`TourController::refreshCameras`).
+- Telas (`devices(Screen)`) continuam lidas na hora: o win-capture e o CoreGraphics respondem
+  rápido.
+- Ainda na thread da interface: trocar a câmera da prévia (ou fechar o diálogo) espera a câmera
+  antiga parar (`ObsSourceRelease`, custo aceito acima) e uma câmera `default` (modelos) é
+  resolvida pela lista do sistema na hora (`PlatformDevices::defaultCameraId`). Pendente de
+  conferir num Windows com duas placas iguais: as duas na lista, as duas abrindo ao mesmo tempo e
+  o tempo da leitura (o log mostra nome e id de cada câmera lida).
 
 ## Prévia ao vivo do Adicionar input
 
@@ -1851,7 +1949,13 @@ A coluna da direita do diálogo mostra o rascunho como ele vai ficar, antes de a
   buscado na rede fica no cache). O que o quadro desenha (configuração, tela, letra oculta) sai de
   `HymnFrame::of`, a mesma regra do `PresentationHub::redraw`; quadro igual ao último não é
   regravado (o hub avisa a cada passo de qualquer apresentação). O quadro vai ao motor com fit
-  "fill", como o input de plugin no ar (`LayerFit::Fill`). Ao fechar, o `~AppController` solta o
+  "fill", como o input de plugin no ar (`LayerFit::Fill`), e por isso sai como o do input no ar:
+  no tamanho do projeto e com o fundo transparente do rascunho (`plugincommon::FrameLook`, a mesma
+  regra do `SlideOutput`, e `PresentationHub::frameFor`); um PNG 1920×1080 fixo deformaria a prévia
+  num projeto de outra proporção. Mudou a resolução com o diálogo aberto, a prévia é refeita. A
+  miniatura da prévia tem lado fixo de 640 px (`ThumbnailSizes::DraftSide`, em qualquer densidade):
+  no tamanho do cartão (192 px numa tela comum) a letra do Hinário saía picotada e ampliada na
+  caixa. Ao fechar, o `~AppController` solta o
   registro do controlador (`setPluginDrafts(nullptr)`, que encerra o pedido aberto com um
   `clearDraft`) antes de apagar os filhos. Teste em `tst_plugindrafts` e `tst_mh_draft`; contrato em
   [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.md).
@@ -2122,6 +2226,7 @@ um input de plugin (o `panel.html` do Meu Hinário). A fonte vem do obs-browser 
 | Preview no app         | `obs_display` desenhando dentro de um item QML (janela nativa) |
 | Conta-gotas (quadro cru) | cena privada temporária com os itens da cena conteúdo (mesmas fontes, sem os filtros dela), `gs_texrender` + `gs_stagesurface` lidos na hora (`ObsInputFrame`) |
 | Prévia do "Adicionar input" | cena própria fora das cenas dos inputs (`ObsDraftPreview`, um `ObsInputScenes` só dela, mesma `ObsSourceFactory`), nunca num canal de saída; fontes mudas e sem monitoramento |
+| Câmeras do sistema | `ObsCameraScan`: `PlatformDevices::scanCameras` num `QtConcurrent::run` (COM próprio no Windows), uma enumeração para lista e resoluções; resoluções guardadas para a fábrica e `cameraResolutions` |
 | "Repetir" do Vídeo no ar | `ObsInputScenes::setMediaLooping`: `obs_source_update` só com `looping` no `ffmpeg_source`, que não reabre o arquivo (o vídeo segue de onde está; `tst_obsmedia`) |
 
 ## Roteiro

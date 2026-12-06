@@ -2,6 +2,8 @@
 
 #include "ThumbnailView.h"
 
+#include <algorithm>
+
 namespace fourclip {
 
 ThumbnailHost::ThumbnailHost(Engine *engine, QObject *parent)
@@ -10,6 +12,9 @@ ThumbnailHost::ThumbnailHost(Engine *engine, QObject *parent)
 {
     Q_ASSERT(engine);
     connect(engine, &Engine::thumbnailReady, this, &ThumbnailHost::deliver);
+    m_publishTimer.setSingleShot(true);
+    m_publishTimer.setInterval(0);
+    connect(&m_publishTimer, &QTimer::timeout, this, &ThumbnailHost::publishKeys);
 }
 
 bool ThumbnailHost::available() const
@@ -31,7 +36,7 @@ void ThumbnailHost::subscribe(int key, ThumbnailView *view)
         return;
     views.append(view);
     if (views.size() == 1)
-        publishKeys();
+        schedulePublish();
 }
 
 void ThumbnailHost::unsubscribe(int key, ThumbnailView *view)
@@ -43,7 +48,7 @@ void ThumbnailHost::unsubscribe(int key, ThumbnailView *view)
     it->removeAll(nullptr);
     if (it->isEmpty()) {
         m_views.erase(it);
-        publishKeys();
+        schedulePublish();
     }
 }
 
@@ -69,8 +74,16 @@ void ThumbnailHost::deliver(int key, const QImage &image)
     }
 }
 
+void ThumbnailHost::schedulePublish()
+{
+    if (!m_publishTimer.isActive())
+        m_publishTimer.start();
+}
+
+// Pedidos de fora (snapshots da API) saem na hora e levam junto o que as views tinham pendente.
 void ThumbnailHost::publishKeys()
 {
+    m_publishTimer.stop();
     if (!available() && !availableFor(DraftThumbnailKey))
         return;
     QList<int> keys = m_views.keys();
@@ -80,6 +93,10 @@ void ThumbnailHost::publishKeys()
                 keys.append(key);
         }
     }
+    std::sort(keys.begin(), keys.end());
+    if (keys == m_published)
+        return;
+    m_published = keys;
     m_engine->setThumbnailKeys(keys);
 }
 

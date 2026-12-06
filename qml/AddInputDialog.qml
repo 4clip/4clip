@@ -19,9 +19,11 @@ Popup {
     closePolicy: Popup.CloseOnEscape
 
     // Abre no tipo que o tour sugere (ou Câmera), na aba que estava aberta na grade. No tour, a
-    // sugestão depende de haver câmera ligada agora (sem nenhuma, a captura de tela).
+    // sugestão depende de haver câmera ligada agora (sem nenhuma, a captura de tela). A lista de
+    // câmeras é relida em segundo plano: o diálogo abre na hora com a anterior e se atualiza.
     function openForNew(group) {
         initialGroup = group || ""
+        App.inputLibrary.cameras.refresh()
         App.tour.refreshCameras()
         chooseKind(App.tour.suggestedKind >= 0 ? App.tour.suggestedKind : InputKind.Camera)
         open()

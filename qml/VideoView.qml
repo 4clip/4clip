@@ -150,12 +150,14 @@ Rectangle {
         }
     }
 
-    // Input de plugin: o quadro que o plugin desenhou (no motor simulado é a única imagem).
+    // Input de plugin: o quadro que o plugin desenhou (no motor simulado é a única imagem). Inteiro
+    // e na proporção dele, como o motor encaixa o canvas nos monitores: esticado, o Hinário saía
+    // deformado em caixa que não é 16:9 (monitor espremido numa tela baixa, cartão da Programação).
     Image {
         anchors.fill: parent
         visible: source.toString().length > 0
         source: root.frame
-        fillMode: Image.Stretch
+        fillMode: Image.PreserveAspectFit
         asynchronous: true
         cache: false
         smooth: true

@@ -1,6 +1,9 @@
+#include "SlideCache.h"
 #include "SlideDeck.h"
+#include "SlidePageFolder.h"
 
 #include <QElapsedTimer>
+#include <QFile>
 #include <QFileInfo>
 #include <QImage>
 #include <QPainter>
@@ -8,6 +11,8 @@
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+
+#include <atomic>
 
 using namespace fourclip;
 
@@ -32,6 +37,13 @@ private:
         }
         painter.end();
         return path;
+    }
+
+    static bool saveBlankPage(const QString &path)
+    {
+        QImage page(QSize(160, 90), QImage::Format_RGB32);
+        page.fill(Qt::white);
+        return page.save(path, "PNG");
     }
 
 private slots:
@@ -86,6 +98,79 @@ private slots:
         QString error;
         QVERIFY(SlideDeck::renderPages(folder.filePath(QStringLiteral("x.pdf")), QSize(100, 100), &error).isEmpty());
         QVERIFY(!error.isEmpty());
+    }
+
+    // A conversão prepara as páginas fora da interface e mostra quantas faltam.
+    void renderReportsEachPage()
+    {
+        QList<int> done;
+        int total = 0;
+        SlideDeck::RenderWatch watch;
+        watch.progress = [&](int page, int pages) {
+            done.append(page);
+            total = pages;
+        };
+        QString error;
+        QCOMPARE(SlideDeck::renderPages(makePdf(), QSize(320, 180), &error, watch).size(), 3);
+        QCOMPARE(done, (QList<int> {1, 2, 3}));
+        QCOMPARE(total, 3);
+    }
+
+    void canceledRenderStopsWithoutError()
+    {
+        const std::atomic_bool canceled {true};
+        QString error;
+        QVERIFY(SlideDeck::renderPages(makePdf(), QSize(320, 180), &error, {{}, &canceled}).isEmpty());
+        QVERIFY2(error.isEmpty(), qPrintable(error));
+    }
+
+    // Pasta de imagens gravada pelo programa: só vale com o marcador, e com todas as imagens.
+    void pageFolderNeedsTheMarker()
+    {
+        const QString pages = folder.filePath(QStringLiteral("paginas"));
+        SlidePageFolder::reset(pages);
+        QVERIFY(saveBlankPage(SlidePageFolder::pagePath(pages, 0)));
+        QVERIFY(saveBlankPage(SlidePageFolder::pagePath(pages, 1)));
+        QVERIFY(SlidePageFolder::pagePath(pages, 0).endsWith(QStringLiteral("/page-001.png")));
+        QCOMPARE(SlidePageFolder::writtenCount(pages), 2);
+        QVERIFY(SlidePageFolder::pages(pages).isEmpty()); // pela metade
+
+        QVERIFY(!SlidePageFolder::markComplete(pages, 0));
+        QVERIFY(SlidePageFolder::markComplete(pages, 2));
+        QCOMPARE(SlidePageFolder::pages(pages),
+            (QStringList {SlidePageFolder::pagePath(pages, 0), SlidePageFolder::pagePath(pages, 1)}));
+
+        QFile::remove(SlidePageFolder::pagePath(pages, 1));
+        QVERIFY(SlidePageFolder::pages(pages).isEmpty()); // sumiu uma imagem
+
+        SlidePageFolder::reset(pages);
+        QVERIFY(QFileInfo(pages).isDir());
+        QCOMPARE(SlidePageFolder::writtenCount(pages), 0);
+    }
+
+    // Apresentação que o PowerPoint do Windows converteu em imagens: sem PDF, elas são as páginas.
+    void presentationConvertedToImagesOpensTheImages()
+    {
+        const QString presentation = folder.filePath(QStringLiteral("louvor.pptx"));
+        QFile original(presentation);
+        QVERIFY(original.open(QIODevice::WriteOnly));
+        original.write("slides");
+        original.close();
+        QCOMPARE(SlideDeck::pageCount(presentation), 0); // ainda sem conversão
+        QString error;
+        QVERIFY(SlideDeck::renderPages(presentation, QSize(1280, 720), &error).isEmpty());
+        QVERIFY(error.isEmpty());
+
+        const QString pages = SlideCache::pagesFolderFor(presentation);
+        SlidePageFolder::reset(pages);
+        for (int index = 0; index < 3; ++index)
+            QVERIFY(saveBlankPage(SlidePageFolder::pagePath(pages, index)));
+        QVERIFY(SlidePageFolder::markComplete(pages, 3));
+
+        QVERIFY(SlideCache::isReady(presentation));
+        QCOMPARE(SlideDeck::pageCount(presentation), 3);
+        QCOMPARE(SlideDeck::renderPages(presentation, QSize(1280, 720), &error), SlidePageFolder::pages(pages));
+        QVERIFY(error.isEmpty());
     }
 };
 

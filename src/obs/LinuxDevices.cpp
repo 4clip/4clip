@@ -63,6 +63,14 @@ QStringList cameraResolutions(const QString &deviceId)
     return {};
 }
 
+QList<CameraInfo> scanCameras()
+{
+    QList<CameraInfo> result;
+    for (const DeviceInfo &camera : cameras())
+        result.append({camera, {}});
+    return result;
+}
+
 // `id` = número da tela no servidor X, o "screen" do xshm_input.
 QList<DeviceInfo> displays()
 {

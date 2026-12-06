@@ -52,6 +52,9 @@ public:
     void updateInput(const Input &input) override;
     void removeInput(InputId input) override;
     QList<DeviceInfo> devices(InputKind::Value kind) const override;
+    // Câmeras lidas fora da thread da interface (ObsCameraScan); as resoluções de cada uma ficam
+    // guardadas para cameraResolutions e para a fábrica.
+    void scanCameras() override;
     QStringList cameraResolutions(const QString &device) const override;
     void setInputImage(InputId input, const ImageAdjust &image) override;
     void setInputPlacement(InputId input, const Placement &placement) override;
@@ -147,6 +150,7 @@ private:
 
     explicit ObsEngine(QObject *parent);
     bool initialize(const Options &options, QString *error);
+    void createSourceFactory();
     void createAudio(const AudioSinkFactory &sinks);
     // Runtime e saídas do NDI: ligados em ObsEngineNdi.cpp.
     void createNdiRuntime(const QStringList &libraries);

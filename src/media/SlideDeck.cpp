@@ -1,7 +1,8 @@
 #include "SlideDeck.h"
 
+#include "SlideCache.h"
 #include "SlideFiles.h"
-#include "SlidePdfCache.h"
+#include "SlidePageFolder.h"
 
 #include <QCoreApplication>
 #include <QCryptographicHash>
@@ -11,6 +12,7 @@
 #include <QImage>
 #include <QPainter>
 #include <QPdfDocument>
+#include <QSaveFile>
 #include <QStandardPaths>
 
 namespace fourclip {
@@ -22,6 +24,14 @@ namespace {
 struct Text
 {
     Q_DECLARE_TR_FUNCTIONS(SlideDeck)
+};
+
+// Um PDF aberto e onde as páginas dele vão, em que tamanho.
+struct Render
+{
+    QPdfDocument *document = nullptr;
+    QString folder;
+    QSize size;
 };
 
 // Pasta de cache que muda quando o arquivo, a data de modificação ou o tamanho mudam.
@@ -37,11 +47,6 @@ QString cacheFolder(const QString &pdfFile, QSize size)
     return QStandardPaths::writableLocation(QStandardPaths::CacheLocation) + QStringLiteral("/slides/") + hash;
 }
 
-QString pagePath(const QString &folder, int page)
-{
-    return QStringLiteral("%1/page-%2.png").arg(folder).arg(page + 1, 3, 10, QLatin1Char('0'));
-}
-
 // Página sobre fundo branco: PDFs costumam ter fundo transparente.
 QImage renderPage(QPdfDocument &document, int page, QSize size)
 {
@@ -53,39 +58,81 @@ QImage renderPage(QPdfDocument &document, int page, QSize size)
     return canvas;
 }
 
+// Gravada inteira ou nada: outra thread pode estar gravando ou lendo a mesma página.
+bool savePage(const QImage &image, const QString &path)
+{
+    QSaveFile file(path);
+    return file.open(QIODevice::WriteOnly) && image.save(&file, "PNG") && file.commit();
+}
+
+// Imagens que o próprio programa gravou ao converter a apresentação (PowerPoint do Windows).
+QStringList convertedImages(const QString &file)
+{
+    if (!SlideFiles::isPresentation(file) || !QFileInfo::exists(file))
+        return {};
+    return SlidePageFolder::pages(SlideCache::pagesFolderFor(file));
+}
+
+// O PDF que se abre para `file`: ele mesmo, ou o convertido da apresentação (vazio enquanto
+// ele não existe).
+QString pdfOf(const QString &file)
+{
+    if (!SlideFiles::isPresentation(file))
+        return file;
+    const QString pdf = SlideCache::pdfFor(file);
+    return QFileInfo::exists(file) && QFileInfo(pdf).size() > 0 ? pdf : QString();
+}
+
+// Desenha só as páginas que ainda não estão na pasta; vazio (e `error`) se uma não grava.
+QStringList renderMissing(const Render &render, const RenderWatch &watch, QString *error)
+{
+    QStringList pages;
+    const int total = render.document->pageCount();
+    for (int page = 0; page < total; ++page) {
+        if (watch.canceled && watch.canceled->load())
+            return {};
+        const QString path = SlidePageFolder::pagePath(render.folder, page);
+        if (!QFileInfo::exists(path) && !savePage(renderPage(*render.document, page, render.size), path)
+            && !QFileInfo::exists(path)) {
+            *error = Text::tr("Não foi possível guardar a página %1 do PDF.").arg(page + 1);
+            return {};
+        }
+        pages.append(path);
+        if (watch.progress)
+            watch.progress(page + 1, total);
+    }
+    return pages;
+}
+
 } // namespace
 
 int pageCount(const QString &file)
 {
-    const QString pdfFile = SlidePdfCache::resolve(file);
+    const QStringList images = convertedImages(file);
+    if (!images.isEmpty())
+        return int(images.size());
+    const QString pdfFile = pdfOf(file);
     QPdfDocument document;
     return !pdfFile.isEmpty() && document.load(pdfFile) == QPdfDocument::Error::None ? document.pageCount() : 0;
 }
 
-QStringList renderPages(const QString &file, QSize size, QString *error)
+QStringList renderPages(const QString &file, QSize size, QString *error, const RenderWatch &watch)
 {
-    if (file.isEmpty() || (SlideFiles::isPresentation(file) && !SlidePdfCache::isReady(file)))
+    const QStringList images = convertedImages(file);
+    if (!images.isEmpty())
+        return images;
+    const QString pdfFile = pdfOf(file);
+    if (pdfFile.isEmpty())
         return {}; // ainda sem arquivo ou ainda convertendo: não é falha
-    const QString pdfFile = SlideFiles::isPdf(file) ? file : SlidePdfCache::pdfFor(file);
     QPdfDocument document;
     if (document.load(pdfFile) != QPdfDocument::Error::None) {
         *error = Text::tr("Não foi possível abrir o PDF: %1").arg(QFileInfo(file).fileName());
         return {};
     }
 
-    const QString folder = cacheFolder(pdfFile, size);
-    QDir().mkpath(folder);
-
-    QStringList pages;
-    for (int page = 0; page < document.pageCount(); ++page) {
-        const QString path = pagePath(folder, page);
-        if (!QFileInfo::exists(path) && !renderPage(document, page, size).save(path)) {
-            *error = Text::tr("Não foi possível guardar a página %1 do PDF.").arg(page + 1);
-            return {};
-        }
-        pages.append(path);
-    }
-    return pages;
+    const Render render {&document, cacheFolder(pdfFile, size), size};
+    QDir().mkpath(render.folder);
+    return renderMissing(render, watch, error);
 }
 
 } // namespace SlideDeck

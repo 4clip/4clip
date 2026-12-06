@@ -99,6 +99,12 @@ void DraftPreviewController::reload()
     pushToEngine();
 }
 
+void DraftPreviewController::refreshFile(const QString &file)
+{
+    if (m_draft && m_draft->settings.value(QStringLiteral("file")).toString() == file)
+        reload();
+}
+
 void DraftPreviewController::retranslate()
 {
     if (m_draft)

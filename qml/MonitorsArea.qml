@@ -8,7 +8,12 @@ Rectangle {
 
     // Altura que a faixa pediria só pela largura (usada no automático da divisão).
     readonly property real wantedHeight: Math.round(monitors.widthLimit * 9 / 16) + monitors.chrome + 2 * padding
-    readonly property int padding: 12
+    // Abaixo desta altura (notebook de 768 px) a faixa fica compacta: menos margem, sem a legenda
+    // dos monitores e a coluna das transições mais baixa. A altura sobra para o vídeo e a divisão
+    // com a grade continua arrastável.
+    readonly property int compactBelow: 400
+    readonly property bool compact: height < compactBelow
+    readonly property int padding: compact ? 8 : 12
     // Menor altura em que a coluna das transições ainda cabe inteira.
     readonly property real minimumHeight: transitionColumn.minimumHeight + 2 * padding
 
@@ -27,7 +32,7 @@ Rectangle {
         width: area.width - 2 * area.padding
         // A coluna das transições ocupa a altura da faixa (a T-bar encolhe até o mínimo dela).
         height: area.height - 2 * area.padding
-        spacing: 12
+        spacing: area.compact ? 8 : 12
 
         readonly property int transitionWidth: 140
         // Partes fixas do monitor (título, legenda, barras de baixo), iguais nos dois.
@@ -47,6 +52,7 @@ Rectangle {
             Layout.preferredWidth: monitors.monitorWidth
             frameWidth: monitors.monitorWidth
             Layout.alignment: Qt.AlignTop
+            compact: area.compact
             label: qsTr("PREVIEW")
             tone: Theme.preview
             title: App.inputs.label(App.switcher.previewId) || qsTr("Nenhum input")
@@ -85,6 +91,7 @@ Rectangle {
             Layout.fillWidth: false
             Layout.preferredWidth: monitors.transitionWidth
             Layout.fillHeight: true
+            compact: area.compact
             onSettingsRequested: area.transitionSettingsRequested()
         }
 
@@ -96,6 +103,7 @@ Rectangle {
             Layout.preferredWidth: monitors.monitorWidth
             frameWidth: monitors.monitorWidth
             Layout.alignment: Qt.AlignTop
+            compact: area.compact
             label: qsTr("PROGRAM")
             tone: Theme.program
             badge: App.externalOutputs.screenOutputShowing ? qsTr("NO TELÃO") : ""

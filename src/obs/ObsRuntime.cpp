@@ -4,6 +4,7 @@
 #include "Logging.h"
 #include "ObsPlatform.h"
 #include "ObsVideoColor.h"
+#include "ProcessPriority.h"
 #include "StreamUrl.h"
 
 #include <QCoreApplication>
@@ -146,6 +147,8 @@ bool ObsRuntime::resetVideo(const VideoFormat &format, QString *error)
                      .arg(result);
         return false;
     }
+    // Cada reset cria a thread de vídeo de novo: a prioridade dela sobe outra vez.
+    obs_queue_task(OBS_TASK_GRAPHICS, [](void *) { ProcessPriority::raiseCurrentThread(); }, nullptr, false);
     return true;
 }
 

@@ -10,6 +10,7 @@
 #include "BusOutputUse.h"
 #include "BrowserController.h"
 #include "BrowserInteractionController.h"
+#include "CameraCatalog.h"
 #include "CloudClock.h"
 #include "CloudSettingsController.h"
 #include "CloudUploadController.h"
@@ -379,10 +380,17 @@ void AppController::createInputSources(Engine *engine)
     connect(engine, &Engine::mediaStatusChanged, m_inputs, &InputModel::setMediaStatus);
     m_inputSignals = new InputSignalWatch(engine, m_inputs, {}, this);
     m_ndiSources = new NdiDiscoveryController(engine, NdiMachineName::thisComputer(), this);
-    m_slideConversion = new SlideConversionController({engine, m_inputs, makeSystemSlideConverters()}, this);
+    // As páginas das apresentações saem prontas no tamanho do quadro do preset aberto.
+    const auto frameSize = [this] { return QSize(m_videoSettings->format().width, m_videoSettings->format().height); };
+    m_slideConversion = new SlideConversionController(
+        {engine, m_inputs, makeSystemSlideConverters(), SlideConversionController::DefaultTimeout, frameSize}, this);
+    connect(m_slideConversion, &SlideConversionController::converted, m_draftPreview, &DraftPreviewController::refreshFile);
     m_inputSecrets = std::make_unique<InputSecrets>(m_secrets.get());
     m_inputLibrary->setSecrets(m_inputSecrets.get());
     m_inputLibrary->setNewInputAudio([this] { return m_audioSettings->settings().newInputs; });
+    // Primeira leitura das câmeras já ao abrir (fora da thread da interface no ObsEngine): o
+    // "Adicionar input" abre com a lista pronta, sem enumerar nada na hora.
+    m_inputLibrary->cameras()->refresh();
     // "Salvar como": o preset novo ganha as próprias chaves das senhas (o antigo fica com as dele).
     m_presets->setBeforeSaveAs([this] {
         for (const Input &input : m_inputSecrets->fork(m_inputs->inputs()))

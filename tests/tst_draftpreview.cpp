@@ -152,6 +152,24 @@ private slots:
         QVERIFY(preview.problem().isEmpty());
     }
 
+    // Falhava antes: a apresentação convertida depois de escolhida deixava a prévia vazia.
+    void finishedConversionRefreshesTheDraftOfThatFile()
+    {
+        FakeEngine engine;
+        engine.draftPreview = true;
+        InputModel inputs;
+        DraftPreviewController preview(&engine, &inputs, nullptr, DebounceMs);
+        const QString file = imageFile();
+        preview.show(fileDraft(InputKind::Image, file));
+        QTRY_COMPARE(engine.draftPreviews.size(), 1);
+
+        preview.refreshFile(m_dir.filePath(QStringLiteral("outra.pptx")));
+        QCOMPARE(engine.draftPreviews.size(), 1);
+        preview.refreshFile(file);
+        QCOMPARE(engine.draftPreviews.size(), 2);
+        QCOMPARE(engine.draftPreviews.last().settings.value(QStringLiteral("file")).toString(), file);
+    }
+
     void invalidDraftDropsTheSourceAtOnce()
     {
         FakeEngine engine;

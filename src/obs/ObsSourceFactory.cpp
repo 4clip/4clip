@@ -360,10 +360,12 @@ OBSSourceAutoRelease ObsSourceFactory::camera(const Input &input, const QString 
 }
 
 // Pedida e não aceita por esta câmera (preset de outro computador): fica na automática e avisa.
-void ObsSourceFactory::applyResolution(obs_data_t *settings, const Input &input, const QString &device)
+void ObsSourceFactory::applyResolution(obs_data_t *settings, const Input &input, const QString &device) const
 {
     const QString wanted = CameraResolution::of(input);
-    if (!ObsCameraTypes::applyResolution(settings, wanted, PlatformDevices::cameraResolutions(device)))
+    const QStringList supported =
+        m_cameraResolutions ? m_cameraResolutions(device) : PlatformDevices::cameraResolutions(device);
+    if (!ObsCameraTypes::applyResolution(settings, wanted, supported))
         qCWarning(lcEngine) << "Resolução" << wanted << "não suportada pela câmera" << input.name << "; usando a automática";
 }
 

@@ -2,10 +2,10 @@
 
 #include "InputModel.h"
 #include "Logging.h"
+#include "SlideCache.h"
 #include "SlideConversionRunner.h"
 #include "SlideDeck.h"
 #include "SlideFiles.h"
-#include "SlidePdfCache.h"
 
 #include <QFileInfo>
 
@@ -26,12 +26,14 @@ SlideConversionController::SlideConversionController(Parts parts, QObject *paren
     , m_inputs(parts.inputs)
     , m_runner(new SlideConversionRunner(std::move(parts.converters), this))
     , m_timeout(parts.timeout)
+    , m_pageSize(std::move(parts.pageSize))
 {
     Q_ASSERT(m_inputs);
     connect(m_runner, &SlideConversionRunner::attempting, this, [this](const QString &program) {
         m_program = program;
         emit changed();
     });
+    connect(m_runner, &SlideConversionRunner::progress, this, &SlideConversionController::showProgress);
     connect(m_runner, &SlideConversionRunner::finished, this, &SlideConversionController::finish);
     connect(m_inputs, &InputModel::modelReset, this, [this] {
         m_failures.clear(); // preset aberto: tenta de novo o que falhou antes
@@ -93,14 +95,14 @@ int SlideConversionController::pages() const
     return converting() ? 0 : SlideDeck::pageCount(m_watched);
 }
 
-// Só apresentações sem PDF em dia, sem falha guardada e que ainda não estão na fila.
+// Só apresentações sem conversão em dia, sem falha guardada e que ainda não estão na fila.
 void SlideConversionController::enqueue(const QString &file)
 {
-    if (!SlideFiles::isPresentation(file) || !QFileInfo::exists(file) || SlidePdfCache::isReady(file))
+    if (!SlideFiles::isPresentation(file) || !QFileInfo::exists(file) || SlideCache::isReady(file))
         return;
     if (m_failures.contains(file) || m_running == file || m_queue.contains(file))
         return;
-    qCInfo(lcApp) << "Convertendo apresentação em PDF:" << file;
+    qCInfo(lcApp) << "Apresentação na fila de conversão:" << file;
     m_queue.append(file);
     startNext();
 }
@@ -111,16 +113,42 @@ void SlideConversionController::startNext()
         return;
     m_running = m_queue.takeFirst();
     m_program.clear();
-    m_runner->start({m_running, SlidePdfCache::pdfFor(m_running), m_timeout});
+    m_slidesDone = 0;
+    m_slidesTotal = 0;
+    m_clock.start();
+    m_runner->start(conversionFor(m_running));
+}
+
+SlideConversion SlideConversionController::conversionFor(const QString &file) const
+{
+    SlideConversion conversion;
+    conversion.source = file;
+    conversion.pdf = SlideCache::pdfFor(file);
+    conversion.pagesFolder = SlideCache::pagesFolderFor(file);
+    conversion.pageSize = m_pageSize ? m_pageSize() : DefaultPageSize;
+    conversion.timeout = m_timeout;
+    return conversion;
+}
+
+void SlideConversionController::showProgress(int done, int total)
+{
+    m_slidesDone = done;
+    m_slidesTotal = total;
+    if (runningWatched())
+        emit changed();
 }
 
 void SlideConversionController::finish(const SlideConversion::Result &result)
 {
     const QString file = std::exchange(m_running, {});
     if (result.outcome == SlideConversion::Outcome::Converted) {
+        qCInfo(lcApp) << "Apresentação convertida com o" << m_program << "em" << m_clock.elapsed() << "ms:"
+                      << file;
         refreshInputsUsing(file);
+        emit converted(file);
     } else if (result.outcome != SlideConversion::Outcome::Canceled) {
-        qCWarning(lcApp) << "Conversão em PDF falhou:" << file << result.errors;
+        qCWarning(lcApp) << "Conversão da apresentação falhou em" << m_clock.elapsed() << "ms:" << file
+                         << result.errors;
         m_failures.insert(file, result);
     }
     emit changed();
@@ -150,7 +178,7 @@ QString SlideConversionController::messageFor(const QString &file, const SlideCo
         return tr("Nenhum programa deste computador abre %1. Instale o LibreOffice (gratuito) e tente de novo, "
                   "ou exporte a apresentação em PDF (Arquivo › Exportar › PDF) e escolha o PDF.")
             .arg(name);
-    return tr("Não foi possível converter %1 em PDF (%2). Tente de novo ou exporte a apresentação em PDF "
+    return tr("Não foi possível converter %1 (%2). Tente de novo ou exporte a apresentação em PDF "
               "(Arquivo › Exportar › PDF) e escolha o PDF.")
         .arg(name, result.errors.join(QStringLiteral("; ")));
 }

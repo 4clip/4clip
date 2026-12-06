@@ -15,6 +15,7 @@
 
 namespace fourclip {
 
+class CameraCatalog;
 class InputModel;
 class InputSecrets;
 class OverlayController;
@@ -28,9 +29,12 @@ class InputsController : public QObject
     Q_OBJECT
     QML_ELEMENT
     QML_UNCREATABLE("Criado pelo App")
+    Q_MOC_INCLUDE("CameraCatalog.h")
 
     // Tipos para o trilho do diálogo: {kind, name, category, available, reason}
     Q_PROPERTY(QVariantList kinds READ kinds NOTIFY kindsChanged)
+    // As câmeras do sistema guardadas (lista que muda sozinha quando a leitura chega).
+    Q_PROPERTY(fourclip::CameraCatalog *cameras READ cameras CONSTANT)
     // Motivo da última recusa (validação), para o diálogo mostrar. Vazio se deu certo.
     Q_PROPERTY(QString lastError READ lastError NOTIFY lastErrorChanged)
     // Posições prontas (abas Posição e Camadas): {key, name, placement (mapa do Placement)}.
@@ -49,6 +53,7 @@ public:
     QVariantList kinds() const;
     QString lastError() const { return m_lastError; }
     QVariantList placementPresets() const;
+    CameraCatalog *cameras() const { return m_cameras; }
 
     // Devolve o id do input criado, ou -1 se o rascunho não passou na validação. Com
     // `toPreview` verdadeiro no rascunho, o input novo vai ao preview (se o switcher aceitar).
@@ -83,8 +88,12 @@ public:
     Q_INVOKABLE QString check(const QVariantMap &draft, int inputId = -1) const;
     // "image", "video", "audio" ou "" (não suportado), pela extensão do arquivo.
     Q_INVOKABLE QString mediaType(const QString &file) const;
-    // [{id, name}] das câmeras ou telas disponíveis para o tipo.
+    // [{id, name}] das câmeras ou telas disponíveis para o tipo. Câmeras: as da última leitura
+    // (CameraCatalog), sem enumerar nada; telas: lidas agora (é rápido).
     Q_INVOKABLE QVariantList devices(int kind) const;
+    // A câmera que o formulário escolhe sozinho: a primeira que nenhum input do projeto usa (com
+    // duas placas iguais, o diálogo já abre na que está livre). Sem câmeras: vazio.
+    Q_INVOKABLE QString freeCamera() const;
     // O tipo pode trazer som (aba Áudio mostra os controles).
     Q_INVOKABLE bool hasAudio(int kind) const;
     // O tipo tem enquadramento (Ajustar, Preencher...) no topo da aba Posição.
@@ -98,12 +107,9 @@ public:
     // Id do enquadramento gravado nas configurações; ausente ou desconhecido: "fit".
     Q_INVOKABLE QString frameFitOf(const QVariantMap &settings) const;
 
-    // O idioma mudou: os nomes e motivos dos tipos precisam ser lidos de novo.
-    void retranslate()
-    {
-        emit kindsChanged();
-        emit placementPresetsChanged();
-    }
+    // O idioma mudou: os nomes e motivos dos tipos (e o número das câmeras repetidas) precisam
+    // ser lidos de novo.
+    void retranslate();
 
 signals:
     void kindsChanged();
@@ -128,6 +134,7 @@ private:
     InputModel *m_inputs = nullptr;
     SwitcherController *m_switcher = nullptr;
     OverlayController *m_overlays = nullptr;
+    CameraCatalog *m_cameras = nullptr; // filho
     const InputSecrets *m_secrets = nullptr;
     std::function<NewInputAudio()> m_newInputAudio;
     QString m_lastError;

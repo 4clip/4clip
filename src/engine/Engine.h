@@ -43,6 +43,8 @@ struct DeviceInfo
 {
     QString id;
     QString name;
+
+    bool operator==(const DeviceInfo &) const = default;
 };
 
 // Um destino pronto para transmitir: servidor, chave e qualidade já resolvidos.
@@ -377,13 +379,24 @@ public:
     }
 
     // Dispositivos disponíveis para um tipo de input (câmeras, telas). Vazio se não se aplica.
+    // Lê o sistema na hora: para câmeras, prefira scanCameras (no Windows, enumerar o DirectShow
+    // leva centenas de ms).
     virtual QList<DeviceInfo> devices(InputKind::Value kind) const
     {
         Q_UNUSED(kind)
         return {};
     }
+    // Lê de novo as câmeras do sistema. A lista chega por camerasScanned, sempre pela fila do Qt
+    // (depois de scanCameras voltar); o motor pode ler fora da thread da interface. Pedidos
+    // durante uma leitura: chega ao menos a lista da última. Padrão: devices(Camera), na fila.
+    virtual void scanCameras()
+    {
+        QMetaObject::invokeMethod(
+            this, [this] { emit camerasScanned(devices(InputKind::Camera)); }, Qt::QueuedConnection);
+    }
     // Resoluções (ids de CameraResolution::known, sem a automática) que a câmera `device` aceita.
     // "default" é a câmera padrão do sistema. Vazio: não se sabe (a câmera fica na automática).
+    // O motor pode responder com o que guardou da última scanCameras (o aparelho não muda).
     virtual QStringList cameraResolutions(const QString &device) const
     {
         Q_UNUSED(device)
@@ -654,6 +667,9 @@ signals:
     void inputSignalChanged(int input, int signal);
     // Fontes NDI na rede agora, enquanto setNdiDiscovery(true) (thread do Qt).
     void ndiSourcesChanged(const QList<fourclip::NdiSourceInfo> &sources);
+    // As câmeras do sistema na leitura pedida por scanCameras (thread do Qt). `id` é o que vai em
+    // Input::settings["device"]; `name` é o do aparelho (dois iguais podem ter o mesmo nome).
+    void camerasScanned(const QList<fourclip::DeviceInfo> &cameras);
     // Saúde das saídas (taxa, quadros perdidos), uma vez por segundo.
     void outputStatsUpdated(const fourclip::OutputStats &stats);
     // Loudness do program (EBU R128), em LUFS: momentânea (400 ms) e curta (3 s).

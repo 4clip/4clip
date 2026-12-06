@@ -9,7 +9,8 @@ ApplicationWindow {
     width: 1600
     height: 1000
     minimumWidth: 1280
-    minimumHeight: 780
+    // Cabe num notebook de 1366 × 768 com a barra de tarefas do Windows e a barra de título.
+    minimumHeight: 620
     visible: true
     title: qsTr("4clip — %1").arg(App.projectName)
     color: Theme.window
@@ -131,7 +132,8 @@ ApplicationWindow {
                 InputsPanel {
                     id: inputsPanel
                     SplitView.fillHeight: true
-                    SplitView.minimumHeight: 200
+                    // Uma fileira de cartões compactos com os botões à vista (InputGrid).
+                    SplitView.minimumHeight: inputsPanel.minimumHeight
                     onAddInputRequested: group => addDialog.openForNew(group)
                     onPropertiesRequested: id => properties.openFor(id)
                     onManageTabsRequested: groupKey => settings.openTabs(groupKey)

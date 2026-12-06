@@ -21,9 +21,12 @@ int even(int length)
     return std::max(2, length - length % 2);
 }
 
-// O lado da chave para a densidade da tela, entre o mínimo e o da tela Retina.
+// O lado da chave para a densidade da tela, entre o mínimo e o da tela Retina (a prévia do
+// rascunho tem lado fixo, DraftSide).
 int sideFor(int key, double pixelRatio)
 {
+    if (key == DraftThumbnailKey)
+        return DraftSide;
     const int full = isMonitor(key) ? MonitorSide : CardSide;
     const int minimum = isMonitor(key) ? MinMonitorSide : MinCardSide;
     const double ratio = std::clamp(pixelRatio, 1.0, ReferencePixelRatio) / ReferencePixelRatio;

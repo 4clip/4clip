@@ -98,6 +98,40 @@ private slots:
         QVERIFY(!m_host->frames.values().contains(frame)); // nunca o quadro de um input
     }
 
+    // A prévia sai igual ao input no ar: no tamanho do projeto (o motor estica o PNG no canvas, e
+    // o quadro de 1920×1080 fixo saía deformado num projeto de outra proporção) e com o fundo
+    // transparente do input.
+    void draftIsDrawnLikeTheInputOnAir()
+    {
+        m_host->projectFrame = QSize(1440, 1080);
+        const QVariantMap state{{QStringLiteral("setting"), 1}, {QStringLiteral("transparentBackground"), true}};
+        m_host->addInput(1, state);
+        m_hub->syncInputs();
+        m_hub->presentHymn(15);
+
+        m_draft->show(draft(1, state));
+
+        QCOMPARE(m_host->draftFrames.size(), 1);
+        const QImage onAir(m_host->frames.value(1));
+        const QImage preview(m_host->draftFrames.last().second);
+        QCOMPARE(onAir.size(), QSize(1440, 1080));
+        QCOMPARE(preview.size(), onAir.size());
+        QCOMPARE(preview, onAir);
+    }
+
+    // Mudou a resolução com o diálogo aberto: o hub redesenha e a prévia vem no tamanho novo.
+    void draftFollowsTheProjectResolution()
+    {
+        presentOnInput(15);
+        m_draft->show(draft(1, {}));
+        QCOMPARE(QImage(m_host->draftFrames.last().second).size(), QSize(1920, 1080));
+
+        m_host->projectFrame = QSize(1280, 720);
+        m_hub->redrawAll();
+        QCOMPARE(m_host->draftFrames.size(), 2);
+        QCOMPARE(QImage(m_host->draftFrames.last().second).size(), QSize(1280, 720));
+    }
+
     void firstHymnIsDrawnWithoutTouchingQueueOrInputs()
     {
         presentOnInput(15);

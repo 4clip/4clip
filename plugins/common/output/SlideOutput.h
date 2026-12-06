@@ -1,5 +1,6 @@
 #pragma once
 
+#include "FrameLook.h"
 #include "FrameWriter.h"
 #include "PanelServer.h"
 #include "PluginTypes.h"
@@ -18,9 +19,9 @@ namespace fourclip::plugincommon {
 // pede a página ao host uma vez; depois só mudam as mensagens). O quadro PNG desenhado em
 // QPainter (FrameWriter) sai sempre: é a imagem sem obs-browser, se o host recusar a página ou
 // depois de o plugin ser desativado. Quadro e página têm a resolução do projeto
-// (PluginHost::frameSize), nunca a de `options.size`: o motor estica o PNG e encaixa a página,
-// então outro tamanho sairia ampliado (borrado) ou deformado. A página é pedida de novo quando a
-// resolução muda (o plugin redesenha em FourclipPlugin::frameSizeChanged).
+// (PluginHost::frameSize, pela regra do FrameLook), nunca a de `options.size`: o motor estica o
+// PNG e encaixa a página, então outro tamanho sairia ampliado (borrado) ou deformado. A página é
+// pedida de novo quando a resolução muda (o plugin redesenha em FourclipPlugin::frameSizeChanged).
 class SlideOutput
 {
 public:
@@ -31,11 +32,10 @@ public:
     void forget(InputId input);
 
 private:
-    PresentationSetting lookFor(const PresentationSetting &setting, const RenderOptions &options) const;
     void showPage(InputId input, const PresentationSetting &setting, const Slide &slide, const RenderOptions &options);
 
     plugin::PluginHost *m_host = nullptr;
-    QString m_framesDir;
+    FrameLook m_look;
     FrameWriter m_frames;
     PanelServer m_server;
     QHash<InputId, QSize> m_pages; // inputs cuja página o host já aceitou, com o tamanho dela

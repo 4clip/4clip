@@ -1,3 +1,4 @@
+#include "CameraCatalog.h"
 #include "DemoProject.h"
 #include "FakeEngine.h"
 #include "InputDraft.h"
@@ -412,11 +413,15 @@ private slots:
         QCOMPARE(engine->sequenceSteps, (QList<QPair<InputId, int>>{{7, +1}, {7, -1}}));
     }
 
-    void devicesComeFromEngine()
+    // As câmeras vêm da leitura do motor (scanCameras), guardada: pedir a lista não enumera.
+    void devicesComeFromEngineScan()
     {
+        QVERIFY(library->devices(int(InputKind::Camera)).isEmpty());
+        library->cameras()->refresh();
+        QTRY_COMPARE(library->devices(int(InputKind::Camera)).size(), 1);
         const QVariantList cameras = library->devices(int(InputKind::Camera));
-        QCOMPARE(cameras.size(), 1);
         QCOMPARE(cameras.constFirst().toMap().value(QStringLiteral("id")).toString(), QStringLiteral("cam-1"));
+        QCOMPARE(engine->deviceQueries, 1); // só a leitura pedida; as consultas à lista não contam
     }
 };
 

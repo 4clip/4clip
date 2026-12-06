@@ -14,18 +14,22 @@ Rectangle {
 
     // "grid" (cartões) ou "rundown" (Programação).
     property string view: "grid"
-
+    // Menor altura com a barra de cima e uma fileira de cartões compactos inteira.
+    readonly property real minimumHeight: 2 * layout.anchors.margins + header.implicitHeight + layout.spacing
+                                          + 2 + Theme.inputCardMinThumb + Theme.inputCardFooterCompact
 
     radius: Theme.radiusCard
     color: Theme.panel
     border.color: Theme.panelBorder
 
     ColumnLayout {
+        id: layout
         anchors.fill: parent
         anchors.margins: 10
         spacing: 10
 
         RowLayout {
+            id: header
             Layout.fillWidth: true
             spacing: 12
 

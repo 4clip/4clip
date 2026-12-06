@@ -29,6 +29,8 @@ Drawer {
         confirmingRemoval = false
         editing.inputId = id
         editing.draft = App.inputLibrary.draftFor(id)
+        if (editing.kind === InputKind.Camera)
+            App.inputLibrary.cameras.refresh() // em segundo plano: placa ligada agora aparece na lista
         open()
     }
 

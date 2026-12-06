@@ -17,8 +17,10 @@ struct WorkspaceLayout
     static constexpr double MinMixerFraction = 0.12;
     static constexpr double MaxMixerFraction = 0.40;
     // No automático, a grade de inputs fica com pelo menos isto da altura (e um mínimo em px).
+    // O mínimo em px cabe uma fileira de cartões compactos com folga; mais que isso, num
+    // notebook de 768 px, a grade tomava a altura dos monitores.
     static constexpr double AutoMinGridFraction = 0.38;
-    static constexpr double AutoMinGridPixels = 260.0;
+    static constexpr double AutoMinGridPixels = 200.0;
 
     // Faixa da Playlist acima do rodapé: escondida, aberta (com os cartões) ou compacta (uma
     // linha só com os controles e o que está no ar).

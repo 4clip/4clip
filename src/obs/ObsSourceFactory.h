@@ -10,8 +10,10 @@
 
 #include <obs.hpp>
 
+#include <functional>
 #include <initializer_list>
 #include <span>
+#include <utility>
 #include <vector>
 
 namespace fourclip {
@@ -53,6 +55,13 @@ public:
     void setHardwareDecoding(bool on) { m_hardwareDecoding = on; }
     bool hardwareDecoding() const { return m_hardwareDecoding; }
 
+    // As resoluções que uma câmera aceita (ids de CameraResolution::known).
+    using CameraResolutions = std::function<QStringList(const QString &device)>;
+    // De onde elas vêm: no motor, as guardadas da última leitura (ObsCameraScan). Sem isto,
+    // pergunta ao sistema a cada câmera criada (PlatformDevices), o que no Windows enumera o
+    // DirectShow inteiro na thread da interface.
+    void setCameraResolutions(CameraResolutions lookup) { m_cameraResolutions = std::move(lookup); }
+
 private:
     QString firstAvailable(std::initializer_list<const char *> candidates) const;
     QString firstAvailable(std::span<const char *const> candidates) const;
@@ -77,11 +86,12 @@ private:
     OBSSourceAutoRelease create(const char *type, const QString &name, obs_data_t *settings) const;
 
     OBSSourceAutoRelease camera(const Input &input, const QString &device) const;
-    static void applyResolution(obs_data_t *settings, const Input &input, const QString &device);
+    void applyResolution(obs_data_t *settings, const Input &input, const QString &device) const;
     OBSSourceAutoRelease text(const QString &name, const QString &content, int size, QColor color) const;
 
     QStringList m_inputTypes;
     bool m_hardwareDecoding = true;
+    CameraResolutions m_cameraResolutions;
 };
 
 } // namespace fourclip

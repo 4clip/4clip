@@ -1,5 +1,6 @@
 #pragma once
 
+#include "FrameLook.h"
 #include "FrameWriter.h"
 #include "PanelServer.h"
 #include "SlideOutput.h"
@@ -8,6 +9,7 @@
 // (fourclipplugin_common). Estes nomes deixam o código do Meu Hinário igual ao de antes da extração.
 namespace fourclip::meuhinario {
 
+using plugincommon::FrameLook;
 using plugincommon::FrameWriter;
 using plugincommon::PanelServer;
 using plugincommon::SlideOutput;

@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Dialogs
 import QtQuick.Layouts
 
-// Formulário de Slides: um PDF ou uma apresentação (PowerPoint, Keynote, Impress), que vira PDF
+// Formulário de Slides: um PDF ou uma apresentação (PowerPoint, Keynote, Impress), convertida
 // neste computador (App.slideConversion); cada página vira um slide que o operador avança.
 FormSection {
     id: root
@@ -34,7 +34,7 @@ FormSection {
     FormField {
         Layout.fillWidth: true
         label: qsTr("Arquivo")
-        info: qsTr("PDF, PowerPoint (.pptx, .ppt), Keynote (.key) ou Impress (.odp). A apresentação vira PDF neste computador, pelo Keynote, PowerPoint ou LibreOffice. Animações e transições do arquivo não passam: cada slide vira uma página parada. Durante o evento, avance com ‹ › no cartão.")
+        info: qsTr("PDF, PowerPoint (.pptx, .ppt), Keynote (.key) ou Impress (.odp). A apresentação é convertida neste computador, pelo Keynote, PowerPoint ou LibreOffice, só na primeira vez: depois o mesmo arquivo abre na hora. Animações e transições do arquivo não passam: cada slide vira uma imagem parada. Durante o evento, avance com ‹ › no cartão.")
         statusIsWarning: root.file.length > 0 && root.pages === 0
         status: root.file.length === 0 || root.busy ? ""
               : root.pages > 0 ? qsTr("%n página(s)", "", root.pages)

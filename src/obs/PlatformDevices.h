@@ -14,13 +14,25 @@ namespace fourclip {
 // Listar não exige permissão; só abrir a captura exige.
 namespace PlatformDevices {
 
+// Uma câmera e as resoluções que ela aceita (as mesmas de cameraResolutions).
+struct CameraInfo
+{
+    DeviceInfo device;
+    QStringList resolutions;
+};
+
 // `id` = o que o plugin de câmera grava em "device" (macOS: uniqueID do AVCaptureDevice; Windows:
-// "nome:caminho" do DirectShow em "video_device_id").
+// "nome:caminho" do DirectShow em "video_device_id"). Dois aparelhos do mesmo modelo têm o mesmo
+// nome e ids diferentes (o caminho do aparelho entra no id).
 QList<DeviceInfo> cameras();
 QString defaultCameraId();
 // Resoluções (CameraResolution::known, sem a automática) que a câmera aceita; "default" é a câmera
 // padrão. Câmera que não existe (desligada, de outro computador): vazio.
 QStringList cameraResolutions(const QString &deviceId);
+// Todas as câmeras com as resoluções de cada uma, numa leitura só (no Windows, uma enumeração do
+// DirectShow para todas, em vez de uma por câmera). Pode rodar fora da thread do Qt (ObsCameraScan):
+// inicia o COM da thread que chamar (Windows) e usa um autorelease pool próprio (macOS).
+QList<CameraInfo> scanCameras();
 
 // `id` = o monitor no formato do plugin de captura de tela (macOS: UUID em "display_uuid";
 // Windows: id do monitor em "monitor_id").

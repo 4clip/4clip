@@ -20,6 +20,11 @@ inline constexpr int MonitorSide = 1280; // ~o tamanho do monitor numa tela Reti
 inline constexpr int MinCardSide = 192;
 inline constexpr int MinMonitorSide = 640;
 inline constexpr double ReferencePixelRatio = 2.0;
+// A prévia do "Adicionar input" (DraftThumbnailKey) mostra o quadro numa caixa de ~270 px lógicos
+// e não segue a densidade: a libobs reduz o quadro sem filtro de área, e a letra fina de um
+// Hinário (quadro de 1920) reduzida mais de ~3 vezes perde traços. No tamanho do cartão (192 px
+// numa tela comum) a letra saía picotada e ainda ampliada na caixa.
+inline constexpr int DraftSide = 640;
 
 // `key`: a chave do ThumbnailHost (input, ProgramThumbnailKey, PreviewThumbnailKey...).
 // `pixelRatio`: devicePixelRatio da tela principal.

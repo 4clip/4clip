@@ -9,10 +9,10 @@
 namespace fourclip {
 
 // Se há câmera ligada ao computador, para o tour decidir se a captura de tela faz o papel dela
-// (TourSteps::Cameras). Guardado: perguntar ao motor enumera os dispositivos (AVFoundation), então
-// só se pergunta de novo em refresh(), quando o tour começa e quando o diálogo "Adicionar input"
-// abre (o formulário de câmera também só lista os dispositivos ao abrir). Antes do primeiro
-// refresh(), conta como ligada (o caso comum).
+// (TourSteps::Cameras). Guardado: só se pergunta de novo em refresh(), quando o tour começa, quando
+// o diálogo "Adicionar input" abre e quando chega uma leitura nova das câmeras (no App, a sonda lê
+// a lista guardada do CameraCatalog, sem enumerar nada). Antes do primeiro refresh(), conta como
+// ligada (o caso comum).
 class TourCameras : public QObject
 {
     Q_OBJECT

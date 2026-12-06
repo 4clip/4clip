@@ -130,4 +130,8 @@ QtObject {
 
     // Cartão de input da grade: altura da área abaixo da miniatura (nome, detalhe, botões).
     readonly property int inputCardFooter: 76
+    // Grade baixa (notebook de 768 px): só o nome e os botões abaixo da miniatura, que encolhe
+    // até este mínimo; o vídeo fica com faixas dos lados e os botões nunca saem da vista.
+    readonly property int inputCardFooterCompact: 56
+    readonly property int inputCardMinThumb: 60
 }

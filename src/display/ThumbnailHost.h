@@ -6,6 +6,7 @@
 #include <QList>
 #include <QObject>
 #include <QPointer>
+#include <QTimer>
 #include <QtQml/qqmlregistration.h>
 
 namespace fourclip {
@@ -15,6 +16,11 @@ class ThumbnailView;
 // Distribui as miniaturas do motor para os ThumbnailView e para quem pede chaves sem ser uma
 // view (os snapshots JPEG da API). Pede ao motor só as chaves que alguma view visível está
 // mostrando ou que alguém pediu, para não renderizar o que ninguém vê.
+//
+// As views entram e saem em rajadas (trocar de aba recria todos os cartões; um cartão que muda
+// de cena sai e volta na mesma chave). O pedido ao motor sai uma vez só, na volta do laço de
+// eventos, e só se as chaves mudaram: cada pedido entra no contexto gráfico da libobs e recria
+// texturas, e a thread de vídeo espera enquanto isso.
 class ThumbnailHost : public QObject
 {
     Q_OBJECT
@@ -42,11 +48,14 @@ signals:
 
 private:
     void deliver(int key, const QImage &image);
+    void schedulePublish();
     void publishKeys();
 
     QPointer<Engine> m_engine;
     QHash<int, QList<QPointer<ThumbnailView>>> m_views;
     QHash<QObject *, QList<int>> m_requested;
+    QTimer m_publishTimer;
+    QList<int> m_published; // as últimas chaves pedidas ao motor, em ordem
 };
 
 } // namespace fourclip

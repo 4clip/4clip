@@ -31,7 +31,10 @@ class PresentationHub;
 // primeiro hino é buscado uma vez enquanto ele não muda (trocar a estrofe ou a configuração gera
 // rascunho novo, com o mesmo hino); se a busca falhou, de novo no próximo rascunho ou quando a
 // biblioteca muda (libraryChanged: a conta sincronizou, a rede voltou). Quadro PNG (FrameWriter)
-// também com obs-browser: o panel.html só desenha inputs de verdade.
+// também com obs-browser: o panel.html só desenha inputs de verdade. O quadro sai como o do input
+// no ar: a configuração e o fundo transparente do rascunho (PresentationHub::frameFor), no
+// tamanho do projeto (FrameLook). O motor estica o PNG no canvas, então um quadro de tamanho fixo
+// sairia deformado num projeto de outra proporção.
 class HymnDraftPreview : public QObject
 {
     Q_OBJECT
@@ -54,12 +57,14 @@ private:
     void sendFirstHymn();
     void send(const Presentation &show);
     void send(const std::optional<HymnFrame> &frame);
+    QString write(const HymnFrame &frame);
 
     plugin::PluginHost *m_host = nullptr;
     const PresentationHub *m_hub = nullptr;
     HymnSource *m_source = nullptr;
     HymnDraftStanzas *m_stanzas = nullptr;
     FrameWriter m_frames;
+    FrameLook m_look;
     int m_draftId = 0; // 0: nenhum rascunho
     InputBinding m_binding;
     std::optional<Hymn> m_firstHymn; // o primeiro hino buscado (nullopt: não veio)

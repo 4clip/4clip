@@ -394,11 +394,17 @@ InputId PresentationHub::firstInputOf(const QString &presentation) const
     return input == m_order.cend() ? NoInput : *input;
 }
 
+HymnFrame PresentationHub::frameFor(const Presentation &show, const InputBinding &binding) const
+{
+    HymnFrame frame = HymnFrame::of(show, settingFor(binding.settingId));
+    frame.options.transparentBackground = binding.transparentBackground;
+    return frame;
+}
+
 void PresentationHub::redraw(InputId input)
 {
     const InputBinding binding = m_bindings.value(input);
-    HymnFrame frame = HymnFrame::of(m_presentations.value(binding.presentation), settingFor(binding.settingId));
-    frame.options.transparentBackground = binding.transparentBackground;
+    const HymnFrame frame = frameFor(m_presentations.value(binding.presentation), binding);
     m_output.show(input, frame.setting, frame.slide, frame.options);
     m_host->setInputStatus(input, statusOf(input));
     publishPosition(input);

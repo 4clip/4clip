@@ -9,7 +9,11 @@ FormSection {
     property int kind: InputKind.Camera
     readonly property bool isCamera: kind === InputKind.Camera
     readonly property string settingKey: isCamera ? "device" : "display"
-    readonly property var devices: App.inputLibrary.devices(kind)
+    // Câmeras: a lista guardada (CameraCatalog), lida em segundo plano e que muda sozinha quando
+    // a leitura chega; abrir o formulário não enumera nada. Telas: lidas agora (é rápido).
+    readonly property var devices: isCamera ? App.inputLibrary.cameras.devices : App.inputLibrary.devices(kind)
+    // A primeira leitura das câmeras ainda não chegou: lista vazia ainda não quer dizer "nenhuma".
+    readonly property bool searching: isCamera && !App.inputLibrary.cameras.scanned
 
     title: isCamera ? qsTr("Dispositivo") : qsTr("O que capturar")
     sourceField: picker
@@ -32,10 +36,13 @@ FormSection {
             form.setSetting("resolution", kept)
     }
 
-    // Já vem com o primeiro dispositivo escolhido: menos um clique no caso comum.
+    // Já vem com um dispositivo escolhido: menos um clique no caso comum. Câmera: a primeira que
+    // nenhum input usa (InputsController::freeCamera), para duas placas iguais abrirem na livre.
     function chooseFirstIfEmpty() {
-        if (form.setting(settingKey, "") === "" && devices.length > 0)
-            choose(0)
+        if (form.setting(settingKey, "") !== "" || devices.length === 0)
+            return
+        const free = isCamera ? App.inputLibrary.freeCamera() : ""
+        choose(Math.max(0, devices.findIndex(entry => entry.id === free)))
     }
 
     // Adiado: o formulário nasce durante a troca de tipo, e mudar o rascunho ali cria um ciclo.
@@ -48,14 +55,22 @@ FormSection {
     Component.onCompleted: autoPick.start()
     // Câmera e tela usam o mesmo formulário: ao trocar o tipo, a lista muda depois do kind.
     onKindChanged: autoPick.restart()
+    // A leitura das câmeras chegou depois de o formulário abrir (ou uma placa foi ligada).
+    onDevicesChanged: autoPick.restart()
+    // O diálogo abriu de novo no mesmo tipo: o formulário continua, mas o rascunho é outro.
+    Connections {
+        target: root.form
+        function onDraftChanged() { autoPick.restart() }
+    }
 
     FormField {
         Layout.fillWidth: true
         label: root.isCamera ? qsTr("Câmera") : qsTr("Tela")
         info: root.isCamera ? qsTr("Webcams, placas de captura e a câmera do iPhone (Continuidade).")
                             : qsTr("A tela inteira vira um input, como um projetor ligado ao computador.")
-        statusIsWarning: true
+        statusIsWarning: !root.searching
         status: root.devices.length > 0 ? ""
+              : root.searching ? qsTr("Procurando câmeras…")
               : root.isCamera ? qsTr("Nenhuma câmera encontrada. Confira o cabo e se ela está ligada.")
                               : qsTr("Nenhuma tela encontrada.")
 

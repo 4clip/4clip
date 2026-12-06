@@ -1,6 +1,9 @@
 #include "SlideConversion.h"
 
 #include "ConversionProcess.h"
+#include "Logging.h"
+#include "SlideDeck.h"
+#include "SlidePageFolder.h"
 
 #include <QDir>
 #include <QFile>
@@ -9,35 +12,86 @@
 namespace fourclip {
 
 SlideConversion::Result SlideConversion::run(const SlideConverters &converters, const std::atomic_bool &canceled,
-    const std::function<void(const QString &)> &attempting) const
+    const Listener &listener) const
 {
-    QDir().mkpath(QFileInfo(pdf).absolutePath());
-    const QString partial = pdf + QStringLiteral(".part.pdf");
+    const SlideConverter::Job job = jobFor(canceled, listener);
     Result result {Outcome::NoConverter, {}};
     for (const auto &converter : converters) {
         if (!converter->canOpen(source))
             continue;
-        attempting(converter->name());
-        QFile::remove(partial);
-        const SlideConverter::Result attempt = converter->convert({source, partial, timeout, &canceled});
+        if (listener.attempting)
+            listener.attempting(converter->name());
+        const SlideConverter::Result attempt = converter->output() == SlideConverter::Output::Images
+            ? toImages(*converter, job)
+            : toPdf(*converter, job);
+        if (attempt.converted)
+            return {Outcome::Converted, result.errors};
         if (canceled.load())
             return {Outcome::Canceled, result.errors};
-        if (attempt.converted && publish(partial))
-            return {Outcome::Converted, result.errors};
         result.outcome = Outcome::Failed;
-        const QString error = attempt.converted ? ConversionProcess::missingPdf().error : attempt.error;
-        result.errors.append(QStringLiteral("%1: %2").arg(converter->name(), error));
+        result.errors.append(QStringLiteral("%1: %2").arg(converter->name(), attempt.error));
     }
-    QFile::remove(partial);
     return result;
 }
 
-bool SlideConversion::publish(const QString &partial) const
+SlideConverter::Job SlideConversion::jobFor(const std::atomic_bool &canceled, const Listener &listener) const
+{
+    SlideConverter::Job job;
+    job.source = source;
+    job.timeout = timeout;
+    job.canceled = &canceled;
+    job.progress = listener.progress;
+    return job;
+}
+
+SlideConverter::Result SlideConversion::toPdf(const SlideConverter &converter, SlideConverter::Job job) const
+{
+    QDir().mkpath(QFileInfo(pdf).absolutePath());
+    job.pdf = pdf + QStringLiteral(".part.pdf");
+    QFile::remove(job.pdf);
+    SlideConverter::Result result = converter.convert(job);
+    if (result.converted && !publishPdf(job.pdf))
+        result = ConversionProcess::missingPdf();
+    QFile::remove(job.pdf);
+    if (result.converted)
+        prerender(job);
+    return result;
+}
+
+// Sem marcador a pasta não vale: conversão cancelada, morta ou sem nenhuma imagem não deixa
+// nada que pareça pronto.
+SlideConverter::Result SlideConversion::toImages(const SlideConverter &converter, SlideConverter::Job job) const
+{
+    SlidePageFolder::reset(pagesFolder);
+    job.pagesFolder = pagesFolder;
+    job.pageSize = pageSize.expandedTo(MinimumImageSize);
+    SlideConverter::Result result = converter.convert(job);
+    if (result.converted && !SlidePageFolder::markComplete(pagesFolder, SlidePageFolder::writtenCount(pagesFolder)))
+        result = ConversionProcess::missingSlides();
+    if (!result.converted)
+        QDir(pagesFolder).removeRecursively();
+    return result;
+}
+
+bool SlideConversion::publishPdf(const QString &partial) const
 {
     if (QFileInfo(partial).size() <= 0)
         return false;
     QFile::remove(pdf);
     return QFile::rename(partial, pdf);
+}
+
+// As páginas viram imagens aqui, fora da interface: quando o motor recria a fonte, elas já
+// estão no cache do SlideDeck no tamanho do quadro e a tela não para. Se faltar alguma (erro,
+// cancelado), o SlideDeck desenha o resto quando a fonte for criada.
+void SlideConversion::prerender(const SlideConverter::Job &job) const
+{
+    if (pageSize.isEmpty())
+        return;
+    QString error;
+    SlideDeck::renderPages(pdf, pageSize, &error, {job.progress, job.canceled});
+    if (!error.isEmpty())
+        qCWarning(lcApp) << "Páginas do PDF convertido não ficaram prontas:" << error;
 }
 
 } // namespace fourclip

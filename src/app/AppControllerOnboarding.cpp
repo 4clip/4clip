@@ -1,5 +1,6 @@
 #include "AppController.h"
 
+#include "CameraCatalog.h"
 #include "ExternalOutputController.h"
 #include "InputsController.h"
 #include "LanguageController.h"
@@ -52,9 +53,13 @@ void AppController::createOnboarding()
                                         this);
     connect(session, &TrainingSession::refused, this, &AppController::showNotice);
     connect(m_language, &LanguageController::changed, session, &TrainingSession::retranslate);
-    auto *cameras = new TourCameras([this] { return !m_inputLibrary->devices(InputKind::Camera).isEmpty(); }, this);
+    // A lista guardada (CameraCatalog): antes da primeira leitura chegar, conta como ligada.
+    const CameraCatalog *catalog = m_inputLibrary->cameras();
+    auto *cameras = new TourCameras([catalog] { return !catalog->scanned() || !catalog->list().isEmpty(); }, this);
     auto *progress = new TourProgress({m_inputs, m_switcher, m_overlays, cameras}, this);
     m_tour = new TourController({session, progress, cameras}, this);
+    // A leitura chega depois de o tour começar ou de o diálogo abrir: o tour confere de novo.
+    connect(catalog, &CameraCatalog::changed, m_tour, &TourController::refreshCameras);
     m_tour->setRehearsal(new TourRehearsal({m_inputLibrary, m_switcher, m_overlays, m_inputs, cameras}, this));
     connect(m_tour, &TourController::completed, m_onboarding, &OnboardingController::markTourCompleted);
     // Trocar de preset no meio do tour (tela de presets, modelo, link fourclip://) encerra o treino

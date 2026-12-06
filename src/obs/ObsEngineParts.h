@@ -9,9 +9,11 @@
 #include "ObsAlwaysOnAudio.h"
 #include "ObsMediaResume.h"
 #include "ObsAudioMixer.h"
+#include "ObsCameraScan.h"
 #include "ObsDeviceProbe.h"
 #include "ObsDisplays.h"
 #include "ObsDraftPreview.h"
+#include "ObsFrameDropLog.h"
 #include "ObsEngine.h"
 #include "ObsInputMeters.h"
 #include "ObsInputScenes.h"
@@ -67,6 +69,10 @@ struct ObsEngine::Parts
     // Master do 4clip (limiter): sai depois de tudo o que se liga ao audio_t dele (fones no
     // Master, encoders, saídas, loudness) e antes do obs_shutdown do runtime.
     std::unique_ptr<ObsMasterBus> masterBus;
+    ObsFrameDropLog frameDrops; // quadros perdidos no log, a cada publishStats
+    // Leitura das câmeras em segundo plano: sai antes do runtime (a leitura em andamento usa a
+    // libobs) e depois da fábrica, que lê daqui as resoluções guardadas.
+    ObsCameraScan cameras;
     std::unique_ptr<ObsSourceFactory> factory;
     ObsInputScenes scenes;
     ObsInputMeters meters; // medidores por input nas fontes de `scenes`: sai antes delas

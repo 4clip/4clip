@@ -24,12 +24,11 @@ void SlideConversionRunner::start(const SlideConversion &conversion)
     if (busy())
         return;
     m_canceled = false;
-    // O nome do programa vem da thread de conversão; o sinal sai na thread deste objeto.
-    const auto attempting = [this](const QString &program) {
-        QMetaObject::invokeMethod(this, [this, program] { emit this->attempting(program); }, Qt::QueuedConnection);
-    };
+    SlideConversion::Listener listener;
+    listener.attempting = [this](const QString &program) { post([this, program] { emit attempting(program); }); };
+    listener.progress = [this](int done, int total) { post([this, done, total] { emit progress(done, total); }); };
     m_watcher.setFuture(QtConcurrent::run(
-        &m_pool, [this, conversion, attempting] { return conversion.run(m_converters, m_canceled, attempting); }));
+        &m_pool, [this, conversion, listener] { return conversion.run(m_converters, m_canceled, listener); }));
 }
 
 } // namespace fourclip

@@ -11,14 +11,19 @@ ColumnLayout {
     // Configurações › Transições (engrenagem ou botão direito numa transição).
     signal settingsRequested
 
-    spacing: 8
+    // Faixa dos monitores baixa (notebook de 768 px): botões e T-bar mais baixos, para a coluna
+    // não segurar a divisão com a grade nem encolher os monitores.
+    property bool compact: false
+    readonly property int buttonHeight: compact ? 32 : 40
+
+    spacing: compact ? 5 : 8
 
     // Altura mínima: tudo no tamanho natural, com a T-bar no mínimo dela.
     readonly property real minimumHeight: implicitHeight - tbar.implicitHeight + tbar.Layout.minimumHeight
 
     TButton {
         Layout.fillWidth: true
-        implicitHeight: 40
+        implicitHeight: root.buttonHeight
         text: qsTr("Quick Play")
         fill: Theme.quickPlayFill
         stroke: Theme.quickPlayBorder
@@ -30,7 +35,7 @@ ColumnLayout {
 
     TButton {
         Layout.fillWidth: true
-        implicitHeight: 40
+        implicitHeight: root.buttonHeight
         text: qsTr("CUT")
         font.letterSpacing: 1
         enabled: !App.switcher.busy
@@ -41,7 +46,7 @@ ColumnLayout {
     GridLayout {
         Layout.fillWidth: true
         columns: 2
-        rowSpacing: 6
+        rowSpacing: root.compact ? 4 : 6
         columnSpacing: 6
 
         Repeater {
@@ -51,6 +56,7 @@ ColumnLayout {
                 required property var modelData
 
                 Layout.fillWidth: true
+                implicitHeight: root.compact ? 34 : 40
                 button: modelData
                 chosen: App.switcher.lastTransition === modelData.name
                 enabled: !App.switcher.busy
@@ -69,7 +75,7 @@ ColumnLayout {
         id: tbar
         Layout.alignment: Qt.AlignHCenter
         Layout.fillHeight: true
-        Layout.minimumHeight: 70
+        Layout.minimumHeight: root.compact ? 50 : 70
     }
 
     RowLayout {
@@ -87,8 +93,8 @@ ColumnLayout {
 
         TButton {
             id: gearButton
-            implicitWidth: 36
-            implicitHeight: 36
+            implicitWidth: root.compact ? 28 : 36
+            implicitHeight: root.compact ? 28 : 36
             leftPadding: 0
             rightPadding: 0
             ToolTip.visible: hovered

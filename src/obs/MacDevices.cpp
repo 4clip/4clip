@@ -78,6 +78,18 @@ QStringList cameraResolutions(const QString &deviceId)
     return result;
 }
 
+// Roda numa thread do QThreadPool (ObsCameraScan): o pool solta os objetos do AVFoundation
+// criados aqui, que nessa thread não teriam quem os soltasse.
+QList<CameraInfo> scanCameras()
+{
+    @autoreleasepool {
+        QList<CameraInfo> result;
+        for (const DeviceInfo &camera : cameras())
+            result.append({camera, cameraResolutions(camera.id)});
+        return result;
+    }
+}
+
 QList<DeviceInfo> displays()
 {
     constexpr uint32_t MaxDisplays = 16;
@@ -100,6 +112,7 @@ QList<DeviceInfo> displays()
 QList<DeviceInfo> cameras() { return {}; }
 QString defaultCameraId() { return {}; }
 QStringList cameraResolutions(const QString &) { return {}; }
+QList<CameraInfo> scanCameras() { return {}; }
 QList<DeviceInfo> displays() { return {}; }
 
 #endif

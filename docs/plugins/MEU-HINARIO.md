@@ -434,7 +434,10 @@ O que existe e o que mudou em relação ao desenho acima:
   (`PluginHost::frameSize`), não em 1920×1080 fixo; antes um projeto 4K ampliava a letra
   (borrada) e um de outra proporção a deformava (o quadro PNG é esticado no motor). Mudou a
   resolução, o plugin redesenha (`frameSizeChanged` → `redrawAll`) e a página é pedida de novo
-  no tamanho novo (`SlideOutput`). Testes no `tst_mh_panel`. A imagem de fundo é a da conta, sem
+  no tamanho novo (`SlideOutput`). Testes no `tst_mh_panel`. A prévia do "Adicionar input" segue a
+  mesma regra (`plugincommon::FrameLook`, com o fundo transparente do rascunho por
+  `PresentationHub::frameFor`): antes ela saía em 1920×1080 fixo e sem o fundo transparente
+  (`tst_mh_draft`, `draftIsDrawnLikeTheInputOnAir`). A imagem de fundo é a da conta, sem
   reamostragem extra: uma imagem pequena (ex.: 800×1067) continua ampliada para cobrir o quadro.
 - **Fundo transparente (27/11/2026):** o input Hinário tem o interruptor "Fundo transparente"
   na aba (`InputBinding::transparentBackground`, no preset, por input: o telão segue com fundo e a

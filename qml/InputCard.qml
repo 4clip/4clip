@@ -30,6 +30,10 @@ Rectangle {
 
     // Marcado com Cmd/Shift-clique (a grade guarda a seleção).
     property bool selected: false
+    // Altura da miniatura (16:9 pela largura) e rodapé compacto, só com o nome e os botões: a
+    // grade baixa encolhe os dois para os botões caberem (InputGrid).
+    property real thumbHeight: Math.round((width - 2 * thumbInset) * 9 / 16)
+    property bool compact: false
     // Tempo restante e progresso da mídia (App.media.status); vazio sem mídia.
     property var media: ({})
 
@@ -57,7 +61,7 @@ Rectangle {
     onMediaStateChanged: refreshMedia()
     Component.onCompleted: refreshMedia()
 
-    implicitHeight: thumb.y + thumb.height + Theme.inputCardFooter
+    implicitHeight: thumb.y + thumb.height + (compact ? Theme.inputCardFooterCompact : Theme.inputCardFooter)
     radius: Theme.radiusCard
     color: Theme.card
     readonly property int frameWidth: isProgram || isPreview ? 2 : 1
@@ -122,7 +126,7 @@ Rectangle {
         x: card.thumbInset
         y: card.thumbInset
         width: parent.width - 2 * card.thumbInset
-        height: Math.round(width * 9 / 16)
+        height: card.thumbHeight
         color: Theme.video
 
         Accessible.role: Accessible.Button
@@ -131,11 +135,15 @@ Rectangle {
         Accessible.selected: card.selected
         Accessible.onPressAction: App.switcher.selectPreview(card.inputId)
 
-        VideoView {
+        // Desenho em QML só no motor simulado. Com a libobs ele nem é criado: eram ~15 itens
+        // escondidos por cartão, recriados a cada troca de aba.
+        Loader {
             anchors.fill: parent
-            visible: !App.thumbnails.available
-            inputId: card.inputId
-            compact: true
+            active: !App.thumbnails.available
+            sourceComponent: VideoView {
+                inputId: card.inputId
+                compact: true
+            }
         }
 
         // Quadro real do input (libobs). Por ser um item QML comum, rola com a grade e
@@ -190,22 +198,12 @@ Rectangle {
             opacity: 0.16
         }
 
-        Rectangle {
+        InputCardNumber {
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.margins: 6
-            width: 20
-            height: 20
-            radius: 4
-            color: card.selected ? Theme.primary : Theme.videoOverlay
-            Text {
-                anchors.centerIn: parent
-                text: card.number
-                color: card.selected ? Theme.textOnStrong : Theme.videoLabel
-                font.family: Theme.mono
-                font.pixelSize: 11
-                font.weight: Font.DemiBold
-            }
+            number: card.number
+            selected: card.selected
         }
 
         // Som saindo sem o vídeo no program: "SOM NO AR" no lugar do PREVIEW (a borda verde já diz).
@@ -254,9 +252,9 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.leftMargin: 8
         anchors.rightMargin: 8
-        anchors.topMargin: 6
-        anchors.bottomMargin: 10 // respiro entre os botões e a borda
-        spacing: 6
+        anchors.topMargin: card.compact ? 5 : 6
+        anchors.bottomMargin: card.compact ? 8 : 10 // respiro entre os botões e a borda
+        spacing: card.compact ? 5 : 6
 
         Column {
             Layout.fillWidth: true
@@ -282,6 +280,7 @@ Rectangle {
             }
             Text {
                 width: parent.width
+                visible: !card.compact
                 text: card.detail
                 color: Theme.textSecondary
                 font.family: Theme.sans

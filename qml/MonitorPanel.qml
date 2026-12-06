@@ -14,12 +14,15 @@ ColumnLayout {
     default property alias content: frame.data
     // Barra sob a legenda (controles de mídia, estado da saída).
     property alias footer: footerHolder.data
+    // Faixa baixa: sem a legenda (o título já diz o input) e com menos espaço entre as partes;
+    // a altura vai para o quadro.
+    property bool compact: false
 
-    spacing: 6
+    spacing: compact ? 4 : 6
 
     // Altura de tudo menos o quadro (título, legenda e barras de baixo).
-    readonly property real chromeHeight: header.implicitHeight + captionText.implicitHeight
-                                         + footerHolder.implicitHeight + spacing * 3
+    readonly property real chromeHeight: header.implicitHeight + (captionText.visible ? captionText.implicitHeight + spacing : 0)
+                                         + footerHolder.implicitHeight + spacing * 2
 
     RowLayout {
         id: header
@@ -94,6 +97,7 @@ ColumnLayout {
 
     Text {
         id: captionText
+        visible: !root.compact
         text: root.caption
         color: Theme.textSecondary
         font.family: Theme.sans

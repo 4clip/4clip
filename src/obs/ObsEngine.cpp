@@ -110,7 +110,7 @@ bool ObsEngine::initialize(const Options &options, QString *error)
 
     m_obs->masterBus = std::make_unique<ObsMasterBus>(m_obs->runtime.audioSampleRate());
     m_obs->encoders.setMasterAudio(m_obs->masterBus->audio());
-    m_obs->factory = std::make_unique<ObsSourceFactory>();
+    createSourceFactory();
     m_obs->alwaysOn = std::make_unique<ObsAlwaysOnAudio>(m_obs->scenes);
     m_obs->mediaResume = std::make_unique<ObsMediaResume>(m_obs->scenes);
     m_obs->scenes.setCallbacks(
@@ -332,9 +332,22 @@ QList<DeviceInfo> ObsEngine::devices(InputKind::Value kind) const
     return PlatformDevices::forKind(kind);
 }
 
+// A fábrica lê as resoluções de cada câmera da última leitura (ObsCameraScan): criar uma câmera
+// (input novo, prévia do rascunho) não enumera o DirectShow na thread da interface.
+void ObsEngine::createSourceFactory()
+{
+    m_obs->factory = std::make_unique<ObsSourceFactory>();
+    m_obs->factory->setCameraResolutions([this](const QString &device) { return m_obs->cameras.resolutionsOf(device); });
+}
+
+void ObsEngine::scanCameras()
+{
+    m_obs->cameras.scan([this](const QList<DeviceInfo> &cameras) { emit camerasScanned(cameras); });
+}
+
 QStringList ObsEngine::cameraResolutions(const QString &device) const
 {
-    return PlatformDevices::cameraResolutions(device);
+    return m_obs->cameras.resolutionsOf(device);
 }
 
 void ObsEngine::setInputImage(InputId input, const ImageAdjust &image)
@@ -551,6 +564,7 @@ void ObsEngine::publishStats()
     output.laggedFrames = obs_get_lagged_frames();
     emit outputStatsUpdated(output);
     m_obs->masterBus->logProblems();
+    m_obs->frameDrops.poll();
 }
 
 namespace {
@@ -567,12 +581,17 @@ struct ThumbnailCapture
 
 void ObsEngine::publishThumbnails()
 {
-    if (!m_obs->thumbnails || m_obs->thumbnails->isEmpty())
-        return;
+    // Ocupado antes de isEmpty: isEmpty usa a trava dos slots, que a captura em andamento segura
+    // na thread de vídeo, e a interface ficava esperando por ela. Só esta thread liga o ocupado.
     {
         const QMutexLocker lock(&m_thumbnailMutex);
         if (m_thumbnailBusy)
             return;
+    }
+    if (!m_obs->thumbnails || m_obs->thumbnails->isEmpty())
+        return;
+    {
+        const QMutexLocker lock(&m_thumbnailMutex);
         m_thumbnailBusy = true;
     }
 
