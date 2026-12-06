@@ -83,7 +83,7 @@ void startDiagnostics(fourclip::LogFile &log)
         log.install();
     fourclip::LogFolder::keepNewest(folder, QString::fromLatin1(fourclip::CrashDump::NameFilter),
                                     fourclip::CrashDump::DumpsKept - 1);
-    fourclip::CrashDump::install(folder);
+    fourclip::CrashDump::install(folder, &fourclip::LogFile::flushInstalledAfterCrash);
     log.setFatalHook(fourclip::CrashDump::writeNow);
     fourclip::ProcessPriority::keepFullSpeed();
 }

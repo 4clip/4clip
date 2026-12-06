@@ -56,6 +56,8 @@ public:
     QList<plugin::InputRef> inputs() const override;
     void setInputState(InputId input, const QVariantMap &state) override;
     void setInputFrame(InputId input, const QString &imageFile) override;
+    bool acceptsFrameImages() const override;
+    void setInputFrameImage(InputId input, const QImage &image) override;
     QSize frameSize() const override;
     bool showsWebPages() const override;
     bool setInputWebPage(InputId input, const plugin::WebPage &page) override;

@@ -4,6 +4,7 @@
 #include "ObsAudioFilters.h"
 #include "ObsBrowserSource.h"
 #include "ObsFrameFit.h"
+#include "ObsFrameSource.h"
 #include "ObsImageFilters.h"
 #include "ObsLayerFit.h"
 #include "ObsLayerStack.h"
@@ -77,25 +78,26 @@ void ObsInputScenes::update(const Input &input, const ObsSourceFactory &factory,
     setLayers(input.id, input.layers, format);
 }
 
-void ObsInputScenes::setFrame(InputId input, const QString &imageFile)
+void ObsInputScenes::setPluginFrame(InputId input, const PluginFrame &frame)
 {
     Entry *entry = find(input);
-    m_pluginOutputs.setFrame(input, entry ? entry->plugin : QString(), imageFile);
+    m_pluginOutputs.setFrame(input, entry ? entry->plugin : QString(), frame);
     if (entry)
         applyFrame(*entry, input);
 }
 
 // Com página, a imagem fica vazia: uma página transparente (lower third) não mostra o quadro
-// antigo por baixo.
+// antigo por baixo. Arquivo (plugin em processo separado) é lido em segundo plano.
 void ObsInputScenes::applyFrame(Entry &entry, InputId input) const
 {
-    const bool hasFrame = m_pluginOutputs.hasFrame(input);
-    if (entry.layers.empty() || (!hasFrame && !entry.webPage.source))
+    const auto still = entry.layers.empty() ? nullptr : ObsFrameSource::frameOf(entry.layers.front().source);
+    if (!still || (!m_pluginOutputs.hasFrame(input) && !entry.webPage.source))
         return;
-    const QString file = entry.webPage.source ? QString() : m_pluginOutputs.frame(input);
-    OBSDataAutoRelease settings = obs_data_create();
-    obs_data_set_string(settings, "file", file.toUtf8().constData());
-    obs_source_update(entry.layers.front().source, settings);
+    const PluginFrame frame = entry.webPage.source ? PluginFrame{} : m_pluginOutputs.frame(input);
+    if (frame.file.isEmpty())
+        still->show(frame.image);
+    else
+        still->load(frame.file);
 }
 
 void ObsInputScenes::setWebPage(InputId input, const BrowserSource &page, const VideoFormat &format)

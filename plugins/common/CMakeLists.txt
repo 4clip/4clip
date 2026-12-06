@@ -4,7 +4,7 @@
 #   text/      normalização de texto para busca local
 #   net/       transporte HTTP (ApiTransport, NetworkTransport)
 #   storage/   arquivo JSON gravado de forma atômica
-#   output/    saída da tela do input: PNG, servidor local e panel.html
+#   output/    saída da tela do input: quadro (em memória ou PNG), servidor local e panel.html
 #   input/     regras comuns sobre os inputs do plugin (em qual input uma ação age)
 #   resources/ panel.html do Meu Hinário (cópia versionada, MIT; ver docs/plugins/MEU-HINARIO.md)
 # Só depende do contrato de plugins (fourclip_plugin_api), nunca do resto do 4clip.
@@ -44,6 +44,7 @@ add_library(fourclipplugin_common STATIC
     input/TargetInput.h input/TargetInput.cpp
     output/FrameFiles.h output/FrameFiles.cpp
     output/FrameLook.h output/FrameLook.cpp
+    output/FrameRenderQueue.h output/FrameRenderQueue.cpp
     output/FrameWriter.h output/FrameWriter.cpp
     output/PanelServer.h output/PanelServer.cpp
     output/SlideOutput.h output/SlideOutput.cpp

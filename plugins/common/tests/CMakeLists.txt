@@ -20,3 +20,5 @@ plugincommon_add_test(tst_pc_blackasalpha fourclipplugin_render)
 plugincommon_add_test(tst_pc_transport fourclipplugin_common Qt6::Network)
 # Em qual input uma ação de plugin age (Placar, Bíblia).
 plugincommon_add_test(tst_pc_targetinput fourclipplugin_common)
+# Tela do Hinário e da Bíblia desenhada fora da thread do Qt e entregue em memória (sem PNG).
+plugincommon_add_test(tst_pc_slideoutput fourclipplugin_common fourclipplugin_testsupport)

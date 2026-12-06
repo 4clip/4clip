@@ -12,13 +12,13 @@ namespace fourclip {
 // Saída final da libobs, por canais:
 //   canal 0      transição ativa (program e transições)
 //   canais 1–3   overlays 1–3 (OverlayChannelCount)
-//   canal 4      preto do FTB (fica por cima de tudo)
+//   canal 4      preto do FTB (ObsBlackFade, fica por cima de tudo; sem preto não desenha nada)
 //   canal 5      trilha do stinger (cena com o item em escala 0: só som; ObsStinger)
 // As transições vêm de ObsTransitionSet (o fim delas também é avisado por ele).
 class ObsProgramBus
 {
 public:
-    ObsProgramBus(const ObsSourceFactory &factory, const VideoFormat &format, ObsTransitionSet &transitions);
+    ObsProgramBus(const VideoFormat &format, ObsTransitionSet &transitions);
     ~ObsProgramBus();
     ObsProgramBus(const ObsProgramBus &) = delete;
     ObsProgramBus &operator=(const ObsProgramBus &) = delete;
@@ -30,8 +30,9 @@ public:
     double position() const;
 
     void setOverlay(int slot, obs_source_t *scene);
-    // 0 = sem preto, 1 = tela toda preta. Valores intermediários fazem o fade do FTB.
-    void setBlackLevel(double level);
+    // FTB: fade de 500 ms até a tela preta (true) ou de volta (false), andado no tick de vídeo.
+    void fadeToBlack(bool black);
+    double blackLevel() const;
     // Formato novo do vídeo: o preto do FTB precisa cobrir o canvas inteiro (a libobs não o
     // estica). O nível atual do FTB continua.
     void setFormat(const VideoFormat &format);

@@ -44,10 +44,11 @@ public:
     void clear();
 
     void stepSequence(InputId input, int delta);
-    // Input de plugin: troca o arquivo da imagem na mesma fonte (sem recriar a cena). O último
-    // quadro de cada input é lembrado e reaplicado quando a cena é refeita, enquanto o input for
-    // do mesmo plugin (PluginOutputs).
-    void setFrame(InputId input, const QString &imageFile);
+    // Input de plugin: troca a imagem na mesma fonte (ObsFrameSource, sem recriar a cena), em
+    // memória ou de um arquivo. O último quadro de cada input é lembrado e reaplicado quando a
+    // cena é refeita, enquanto o input for do mesmo plugin (PluginOutputs).
+    void setFrame(InputId input, const QString &imageFile) { setPluginFrame(input, {imageFile, {}}); }
+    void setFrameImage(InputId input, const QImage &image) { setPluginFrame(input, {{}, image}); }
     // Input de plugin: página web (fonte web local) no lugar do quadro, por cima da imagem, que
     // fica vazia. Lembrada como os quadros; página vazia tira a fonte e volta ao quadro.
     void setWebPage(InputId input, const BrowserSource &page, const VideoFormat &format);
@@ -139,6 +140,7 @@ private:
     static obs_sceneitem_t *addLayer(obs_scene_t *scene, const ObsLayer &layer, const VideoFormat &format);
     static void removeAllItems(obs_scene_t *scene);
 
+    void setPluginFrame(InputId input, const PluginFrame &frame);
     void applyFrame(Entry &entry, InputId input) const;
     void applyPluginSource(Entry &entry, InputId input, const VideoFormat &format) const;
     static void showWebPage(Entry &entry, const BrowserSource &page, const QString &name, const VideoFormat &format);

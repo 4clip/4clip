@@ -4,6 +4,8 @@
 
 #include <QObject>
 
+class QImage; // só QtCore aqui: quem chama setInputFrameImage já tem o QtGui
+
 namespace fourclip::plugin {
 
 // O que o 4clip oferece a um plugin. Cada plugin recebe o seu (escopo próprio de segredos,
@@ -36,6 +38,19 @@ public:
     virtual void setInputState(InputId input, const QVariantMap &state) = 0;
     // Quadro desenhado pelo plugin (PNG/arquivo de imagem 16:9) que o input mostra.
     virtual void setInputFrame(InputId input, const QString &imageFile) = 0;
+    // O motor recebe o quadro em memória (setInputFrameImage). Sem isso, grave o PNG e use
+    // setInputFrame. Acrescentado sem mudar ApiVersion: o padrão é false.
+    virtual bool acceptsFrameImages() const { return false; }
+    // O quadro já desenhado (QImage com alfa, de preferência ARGB32 premultiplicado e na
+    // resolução de frameSize), sem PNG no meio: o 4clip não grava nem lê arquivo, e o vídeo não
+    // espera a leitura. Desenhe fora da thread do Qt se quiser, mas chame daqui, como o resto do
+    // PluginHost. Ignorado sem acceptsFrameImages. Acrescentado sem mudar ApiVersion: o padrão
+    // ignora.
+    virtual void setInputFrameImage(InputId input, const QImage &image)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(image)
+    }
     // Resolução do vídeo do projeto aberto (1920×1080, 1280×720, 1080×1920…). Desenhe quadros e
     // páginas nela: o motor encaixa a página inteira no quadro e estica o quadro PNG, então outro
     // tamanho sai borrado (ampliado) ou deformado (outra proporção). Muda com

@@ -19,7 +19,7 @@ void ObsEngine::createTransitions()
     // O fim de uma transição chega numa thread da libobs: volta para a thread do Qt.
     m_obs->transitions = std::make_unique<ObsTransitionSet>(
         [this] { QMetaObject::invokeMethod(this, &ObsEngine::finishTransition, Qt::QueuedConnection); });
-    m_obs->bus = std::make_unique<ObsProgramBus>(*m_obs->factory, m_format, *m_obs->transitions);
+    m_obs->bus = std::make_unique<ObsProgramBus>(m_format, *m_obs->transitions);
     m_preloadWait.setInterval(PreloadPollIntervalMs);
     connect(&m_preloadWait, &QTimer::timeout, this, &ObsEngine::continuePreload);
 }

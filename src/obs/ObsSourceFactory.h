@@ -47,8 +47,6 @@ public:
 
     std::vector<ObsLayer> layersFor(const Input &input, const VideoFormat &format) const;
     OBSSourceAutoRelease solidColor(const QString &name, QColor color, const VideoFormat &format) const;
-    // Troca a cor (inclusive o alfa) de uma fonte criada por solidColor.
-    static void recolor(obs_source_t *source, QColor color);
 
     // Vídeos, itens de lista e streams criados daqui em diante abrem pela GPU ("hw_decode" da
     // ffmpeg_source). Os já criados só mudam quando o input é refeito.

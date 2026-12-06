@@ -7,6 +7,7 @@
 #include <QLoggingCategory>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QThread>
 
 using namespace fourclip;
 
@@ -36,14 +37,64 @@ class TestLogFile : public QObject
     Q_OBJECT
 
 private slots:
-    // Informação também vai ao arquivo na hora: numa queda, a última linha antes dela fica.
-    void infoLineIsInTheFileRightAway()
+    // Informação também vai ao arquivo logo, pela thread que grava, sem quem logou esperar o
+    // disco: numa queda, a última linha antes dela fica.
+    void infoLineReachesTheFileWithoutAFlush()
     {
         QTemporaryDir dir;
         LogFile log(dir.path());
         QVERIFY(log.open());
         log.write(QtInfoMsg, QMessageLogContext(), QStringLiteral("antes da queda"));
-        QVERIFY(readAll(log.path()).contains(QStringLiteral("antes da queda")));
+        QTRY_VERIFY(readAll(log.path()).contains(QStringLiteral("antes da queda")));
+    }
+
+    void flushPutsTheQueueInTheFileNow()
+    {
+        QTemporaryDir dir;
+        LogFile log(dir.path());
+        QVERIFY(log.open());
+        log.write(QtInfoMsg, QMessageLogContext(), QStringLiteral("na fila"));
+        log.flush();
+        QVERIFY(readAll(log.path()).contains(QStringLiteral("na fila")));
+    }
+
+    // Threads de vídeo e áudio da libobs logando junto com a interface: nenhuma linha some nem
+    // sai misturada com outra.
+    void manyThreadsLogWholeLines()
+    {
+        constexpr int Threads = 4;
+        constexpr int LinesEach = 500;
+        QTemporaryDir dir;
+        LogFile log(dir.path());
+        QVERIFY(log.open());
+        QList<QThread *> writers;
+        for (int thread = 0; thread < Threads; ++thread) {
+            writers.append(QThread::create([&log, thread] {
+                for (int line = 0; line < LinesEach; ++line)
+                    log.write(QtWarningMsg, QMessageLogContext(),
+                              QStringLiteral("thread %1 linha %2").arg(thread).arg(line));
+            }));
+            writers.last()->start();
+        }
+        for (QThread *writer : std::as_const(writers)) {
+            QVERIFY(writer->wait(10000));
+            delete writer;
+        }
+        log.flush();
+        const QStringList lines = readAll(log.path()).split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        QCOMPARE(lines.size(), Threads * LinesEach);
+        for (const QString &line : lines)
+            QVERIFY2(line.contains(QStringLiteral(" W default: thread ")), qPrintable(line));
+    }
+
+    // Sem arquivo aberto (pasta sem escrita), as mensagens não se acumulam na memória.
+    void closedLogIgnoresMessages()
+    {
+        QTemporaryDir dir;
+        LogFile log(dir.path());
+        log.write(QtWarningMsg, QMessageLogContext(), QStringLiteral("sem arquivo"));
+        log.flush();
+        QVERIFY(log.path().isEmpty());
     }
 
     void formatsLevelCategoryAndMessage()
@@ -73,7 +124,7 @@ private slots:
             current = second.path();
         }
 
-        // Informação sai em lote: a linha está no arquivo quando a sessão fecha.
+        // A sessão que fecha grava o que ainda estava na fila.
         QVERIFY(readAll(current).contains(QStringLiteral("segunda")));
         QVERIFY(!readAll(current).contains(QStringLiteral("primeira")));
         QVERIFY(readAll(QDir(folder).filePath(QStringLiteral("4clip.1.log"))).contains(QStringLiteral("primeira")));
@@ -115,7 +166,7 @@ private slots:
         QVERIFY(folder.exists(QStringLiteral("4clip.log")));
     }
 
-    // Mensagem fatal: grava a linha antes de chamar o minidump.
+    // Mensagem fatal: grava a fila e a linha antes de chamar o minidump.
     void fatalMessageWritesThenCallsTheHook()
     {
         QTemporaryDir dir;
@@ -127,6 +178,8 @@ private slots:
         log.write(QtWarningMsg, QMessageLogContext(), QStringLiteral("aviso"));
         QVERIFY(seenWhenHooked.isEmpty());
         log.write(QtFatalMsg, QMessageLogContext(), QStringLiteral("sem memória"));
+        // A fila inteira já está no arquivo quando o minidump é gravado, a linha fatal por último.
+        QVERIFY(seenWhenHooked.contains(QStringLiteral("W default: aviso")));
         QVERIFY(seenWhenHooked.contains(QStringLiteral("F default: sem memória")));
     }
 

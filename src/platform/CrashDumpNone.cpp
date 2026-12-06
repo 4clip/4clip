@@ -2,7 +2,7 @@
 
 namespace fourclip::CrashDump {
 
-void install(const QString &)
+void install(const QString &, void (*)())
 {
 }
 

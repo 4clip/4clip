@@ -2,6 +2,7 @@
 
 #include <QDir>
 #include <QFileInfo>
+#include <QSaveFile>
 
 #include <algorithm>
 
@@ -44,8 +45,13 @@ QString fileFor(const QString &source, const QString &cacheDir)
     const QString target = QDir(cacheDir).filePath(origin.completeBaseName() + QStringLiteral("-sem-preto.png"));
     if (isFresh(QFileInfo(target), origin))
         return target;
+    // Arquivo inteiro de uma vez (QSaveFile): o quadro desenhado em segundo plano e a página web
+    // podem pedir a mesma imagem ao mesmo tempo, e nenhum pode ler um PNG pela metade.
     const QImage image(source);
-    return !image.isNull() && convert(image).save(target) ? target : QString();
+    QSaveFile file(target);
+    if (image.isNull() || !file.open(QIODevice::WriteOnly) || !convert(image).save(&file, "PNG") || !file.commit())
+        return {};
+    return target;
 }
 
 } // namespace fourclip::plugincommon::BlackAsAlpha

@@ -96,6 +96,11 @@ ComboBox {
     }
 
     popup: Popup {
+        id: list
+
+        // A lista aberta por cima de um monitor suspende só o vídeo nativo dele.
+        ModalTracker { watched: list }
+
         y: control.height + 4
         width: control.width
         implicitHeight: Math.min(contentItem.implicitHeight + 8, 280)

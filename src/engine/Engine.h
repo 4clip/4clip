@@ -300,6 +300,16 @@ public:
         Q_UNUSED(input)
         Q_UNUSED(imageFile)
     }
+    // Input de plugin: o quadro já desenhado em memória (com alfa), como setInputFrame mas sem
+    // PNG no meio: nada de gravar no disco na thread da interface nem de ler o arquivo na thread
+    // de vídeo. Só nos motores com supportsFrameImages; nos outros o plugin grava o arquivo e usa
+    // setInputFrame. Imagem nula = transparente.
+    virtual void setInputFrameImage(InputId input, const QImage &image)
+    {
+        Q_UNUSED(input)
+        Q_UNUSED(image)
+    }
+    virtual bool supportsFrameImages() const { return false; }
 
     // Input de plugin: uma página web (fonte web local do plugin, WebPage do PluginHost) no lugar
     // do quadro, pelo mesmo caminho do input Navegador. Lembrada por input e reaplicada quando a

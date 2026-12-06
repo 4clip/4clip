@@ -172,7 +172,17 @@ O motor recebe um `BrowserSource` (`Engine::setInputWebPage`) e, no `ObsEngine`,
 lembrada por input, com o plugin dono, e volta quando a cena é refeita; se outro preset usa o
 mesmo id para outro plugin (ou outro tipo), a lembrança é esquecida (`PluginOutputs`). Desativar
 o plugin tira as páginas dos inputs dele, que voltam ao último quadro: o Meu Hinário manda o
-quadro PNG também quando mostra a página, justamente para isso. Os plugins instalados (processo
+quadro também quando mostra a página, justamente para isso.
+
+**Quadro em memória (06/12/2026):** `PluginHost::acceptsFrameImages()` e
+`setInputFrameImage(input, QImage)` (padrão: false e ignora, sem mudar `ApiVersion`) levam o
+quadro sem PNG: o plugin não grava arquivo e o motor não lê nada dentro do tick de vídeo
+(`ObsFrameSource`, ver "Imagens paradas sem PNG" no ARCHITECTURE.md). O `PluginContext` aceita
+quando o motor aceita (`Engine::supportsFrameImages`: a libobs sim, o simulado não), só nos inputs
+do próprio plugin. O `plugincommon::SlideOutput` (Meu Hinário, Bíblia) desenha numa thread própria
+(`FrameRenderQueue`) e usa isso quando pode; senão, o PNG de antes. Os plugins de processo
+separado continuam com `setInputFrame` (o arquivo atravessa processos), lido em segundo plano pelo
+motor. Testes: `tst_pluginwebpages`, `tst_pc_slideoutput`, `tst_bb_output`. Os plugins instalados (processo
 separado) mandam página pela ponte desde 21/11/2026, só na porta que o 4clip reservou para eles
 (ver "Página web dos plugins instalados"). Testes: `tst_pluginwebpages` (regras do host),
 `tst_ext_hostbridge` (regras da ponte) e `tst_obsbrowser` (página de um servidor em 127.0.0.1 e

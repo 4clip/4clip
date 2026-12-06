@@ -6,6 +6,8 @@
 #include <QQuickWindow>
 #include <QWindow>
 
+#include <algorithm>
+
 namespace fourclip {
 
 VideoSurface::VideoSurface(QQuickItem *parent)
@@ -140,6 +142,26 @@ void VideoSurface::setSuspended(bool suspended)
     polish();
 }
 
+QVariantList VideoSurface::popupRects() const
+{
+    QVariantList rects;
+    for (const QRectF &rect : m_popupRects)
+        rects.append(rect);
+    return rects;
+}
+
+void VideoSurface::setPopupRects(const QVariantList &rects)
+{
+    QList<QRectF> converted;
+    for (const QVariant &rect : rects)
+        converted.append(rect.toRectF());
+    if (converted == m_popupRects)
+        return;
+    m_popupRects = converted;
+    emit popupRectsChanged();
+    polish();
+}
+
 void VideoSurface::setShown(bool shown)
 {
     if (m_shown == shown)
@@ -199,7 +221,15 @@ bool VideoSurface::shouldShow() const
 {
     return m_host && m_host->available() && !m_suspended && m_window && m_window->isVisible() && isVisible()
         && width() > 1 && height() > 1
-        && (m_target != VideoTarget::Input || m_inputId != NoInput);
+        && (m_target != VideoTarget::Input || m_inputId != NoInput) && !coveredByPopup();
+}
+
+// Só encostar na borda não conta: a janela nativa não cobre o popup.
+bool VideoSurface::coveredByPopup() const
+{
+    const QRectF area = mapRectToScene(boundingRect());
+    return std::any_of(m_popupRects.cbegin(), m_popupRects.cend(),
+                       [&area](const QRectF &popup) { return area.intersects(popup); });
 }
 
 } // namespace fourclip

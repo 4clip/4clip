@@ -1,15 +1,15 @@
 #include "ObsProgramBus.h"
 
-#include <algorithm>
-#include <cmath>
+#include "ObsBlackFade.h"
 
 namespace fourclip {
 
-ObsProgramBus::ObsProgramBus(const ObsSourceFactory &factory, const VideoFormat &format, ObsTransitionSet &transitions)
+ObsProgramBus::ObsProgramBus(const VideoFormat &format, ObsTransitionSet &transitions)
     : m_transitions(transitions)
-    , m_black(factory.solidColor(QStringLiteral("4clip · preto"), Qt::black, format))
+    , m_black(ObsBlackFade::create(format))
 {
     activate(m_transitions.fade());
+    obs_set_output_source(FadeToBlackChannel, m_black);
 }
 
 ObsProgramBus::~ObsProgramBus()
@@ -80,23 +80,19 @@ void ObsProgramBus::setOverlay(int slot, obs_source_t *scene)
     obs_set_output_source(FirstOverlayChannel + static_cast<uint32_t>(slot), scene);
 }
 
-void ObsProgramBus::setBlackLevel(double level)
+void ObsProgramBus::fadeToBlack(bool black)
 {
-    if (level <= 0.0) {
-        obs_set_output_source(FadeToBlackChannel, nullptr);
-        return;
-    }
-    const int alpha = static_cast<int>(std::lround(std::min(level, 1.0) * 255.0));
-    ObsSourceFactory::recolor(m_black, QColor(0, 0, 0, alpha));
-    obs_set_output_source(FadeToBlackChannel, m_black);
+    ObsBlackFade::fadeTo(m_black, black);
+}
+
+double ObsProgramBus::blackLevel() const
+{
+    return ObsBlackFade::level(m_black);
 }
 
 void ObsProgramBus::setFormat(const VideoFormat &format)
 {
-    OBSDataAutoRelease settings = obs_data_create();
-    obs_data_set_int(settings, "width", format.width);
-    obs_data_set_int(settings, "height", format.height);
-    obs_source_update(m_black, settings); // junta com o que já há: a cor (e o alfa) ficam
+    ObsBlackFade::resize(m_black, format);
 }
 
 void ObsProgramBus::activate(obs_source_t *transition)

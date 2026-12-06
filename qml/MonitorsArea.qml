@@ -81,8 +81,10 @@ Rectangle {
                 anchors.fill: parent
                 host: App.displays
                 target: VideoTarget.Preview
-                // Janela nativa fica por cima de diálogos: some enquanto houver um aberto.
+                // Janela nativa fica por cima de diálogos: some com um diálogo modal aberto ou com
+                // um popup por cima dela.
                 suspended: ModalState.videoSuspended
+                popupRects: ModalState.popupRects
             }
         }
 
@@ -129,6 +131,7 @@ Rectangle {
                 host: App.displays
                 target: VideoTarget.Program
                 suspended: ModalState.videoSuspended
+                popupRects: ModalState.popupRects
             }
         }
 

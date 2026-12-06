@@ -8,6 +8,8 @@
 #include <QQuickItem>
 #include <QtQml/qqmlregistration.h>
 
+class QSGImageNode;
+
 namespace fourclip {
 
 class ThumbnailHost;
@@ -53,6 +55,8 @@ protected:
     void itemChange(ItemChange change, const ItemChangeData &value) override;
 
 private:
+    QSGImageNode *createNode();
+    void updateTexture(QSGImageNode *node) const;
     void resubscribe();
     void unsubscribeCurrent();
     bool wantsFrames() const;
@@ -66,6 +70,7 @@ private:
     bool m_subscribed = false;
     QImage m_image;
     bool m_textureDirty = false;
+    bool m_reusesTexture = false; // só na thread do scene graph (createNode, updateTexture)
 };
 
 } // namespace fourclip

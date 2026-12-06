@@ -1,9 +1,11 @@
 #include "ThumbnailView.h"
 
 #include "ThumbnailHost.h"
+#include "ThumbnailTexture.h"
 
 #include <QQuickWindow>
 #include <QSGImageNode>
+#include <QSGRendererInterface>
 
 #include <algorithm>
 
@@ -66,19 +68,41 @@ QSGNode *ThumbnailView::updatePaintNode(QSGNode *oldNode, UpdatePaintNodeData *)
         return nullptr;
     }
 
-    auto *node = static_cast<QSGImageNode *>(oldNode);
-    if (!node) {
-        node = window()->createImageNode();
-        node->setOwnsTexture(true);
-        node->setFiltering(QSGTexture::Linear);
-        m_textureDirty = true;
-    }
+    auto *node = oldNode ? static_cast<QSGImageNode *>(oldNode) : createNode();
     if (m_textureDirty) {
-        node->setTexture(window()->createTextureFromImage(m_image));
+        updateTexture(node);
         m_textureDirty = false;
     }
     node->setRect(letterboxedRect());
     return node;
+}
+
+QSGImageNode *ThumbnailView::createNode()
+{
+    QSGImageNode *node = window()->createImageNode();
+    node->setOwnsTexture(true);
+    node->setFiltering(QSGTexture::Linear);
+    m_reusesTexture = QSGRendererInterface::isApiRhiBased(window()->rendererInterface()->graphicsApi());
+    if (m_reusesTexture) {
+        auto *texture = new ThumbnailTexture;
+        texture->setImage(m_image); // o tamanho antes de setTexture, que monta a geometria com ele
+        node->setTexture(texture);
+    }
+    m_textureDirty = true;
+    return node;
+}
+
+// Com o QRhi, a mesma textura recebe os pixels novos (ThumbnailTexture) e o recorte acompanha o
+// tamanho. No desenho por software do Qt Quick (sem QRhi), uma textura nova por quadro, como antes.
+void ThumbnailView::updateTexture(QSGImageNode *node) const
+{
+    if (!m_reusesTexture) {
+        node->setTexture(window()->createTextureFromImage(m_image));
+        return;
+    }
+    static_cast<ThumbnailTexture *>(node->texture())->setImage(m_image);
+    node->setSourceRect(QRectF(QPointF(0, 0), QSizeF(m_image.size())));
+    node->markDirty(QSGNode::DirtyMaterial);
 }
 
 void ThumbnailView::itemChange(ItemChange change, const ItemChangeData &value)

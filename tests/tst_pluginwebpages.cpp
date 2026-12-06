@@ -57,6 +57,8 @@ private slots:
     {
         engine.webPages.clear();
         engine.webPagesSupported = true;
+        engine.frameImages.clear();
+        engine.frameImagesSupported = true;
         inputs.setInputs({pluginInput(1, PluginId), pluginInput(2, QStringLiteral("outro.plugin"))});
     }
 
@@ -148,12 +150,12 @@ private slots:
         BrowserSource remembered;
         remembered.url = LocalPage;
         PluginOutputs outputs;
-        outputs.setFrame(4, PluginId, QStringLiteral("/tmp/quadro.png"));
+        outputs.setFrame(4, PluginId, {QStringLiteral("/tmp/quadro.png"), {}});
         outputs.setPage(4, PluginId, remembered);
 
         outputs.adopt(pluginInput(4, PluginId)); // o mesmo plugin noutro preset: continua
         QVERIFY(outputs.hasPage(4));
-        QCOMPARE(outputs.frame(4), QStringLiteral("/tmp/quadro.png"));
+        QCOMPARE(outputs.frame(4).file, QStringLiteral("/tmp/quadro.png"));
 
         outputs.adopt(pluginInput(4, QStringLiteral("outro.plugin")));
         QVERIFY(!outputs.hasPage(4));
@@ -171,11 +173,50 @@ private slots:
     void frameBeforeTheSceneIsKept()
     {
         PluginOutputs outputs;
-        outputs.setFrame(6, {}, QStringLiteral("/tmp/q.png"));
+        outputs.setFrame(6, {}, {QStringLiteral("/tmp/q.png"), {}});
         outputs.adopt(pluginInput(6, PluginId));
-        QCOMPARE(outputs.frame(6), QStringLiteral("/tmp/q.png"));
+        QCOMPARE(outputs.frame(6).file, QStringLiteral("/tmp/q.png"));
         outputs.setPage(6, QStringLiteral("outro.plugin"), {});
         QVERIFY(!outputs.hasFrame(6));
+    }
+
+    // Quadro em memória (a libobs): só nos inputs do próprio plugin.
+    void imageGoesOnlyToItsOwnInputs()
+    {
+        const auto host = context();
+        QVERIFY(host->acceptsFrameImages());
+        QImage frame(16, 9, QImage::Format_ARGB32_Premultiplied);
+        frame.fill(Qt::green);
+        host->setInputFrameImage(1, frame);
+        host->setInputFrameImage(2, frame);
+        host->setInputFrameImage(9, frame);
+        QCOMPARE(engine.frameImages.keys(), QList<InputId>{1});
+        QCOMPARE(engine.frameImages.value(1).pixelColor(0, 0), QColor(Qt::green));
+    }
+
+    // Motor sem quadros em memória (o simulado): o plugin fica sabendo e grava o PNG.
+    void engineWithoutImagesAsksForThePng()
+    {
+        engine.frameImagesSupported = false;
+        const auto host = context();
+        QVERIFY(!host->acceptsFrameImages());
+        host->setInputFrameImage(1, QImage(16, 9, QImage::Format_ARGB32_Premultiplied));
+        QVERIFY(engine.frameImages.isEmpty());
+    }
+
+    // O último quadro lembrado é um só: imagem em memória ou arquivo, o mais novo.
+    void rememberedFrameIsTheNewestOfImageOrFile()
+    {
+        PluginOutputs outputs;
+        outputs.setFrame(7, PluginId, {QStringLiteral("/tmp/q.png"), {}});
+        QImage image(16, 9, QImage::Format_ARGB32_Premultiplied);
+        image.fill(Qt::red);
+        outputs.setFrame(7, PluginId, {{}, image});
+        QVERIFY(outputs.frame(7).file.isEmpty());
+        QCOMPARE(outputs.frame(7).image.pixelColor(0, 0), QColor(Qt::red));
+        outputs.setFrame(7, PluginId, {QStringLiteral("/tmp/r.png"), {}});
+        QVERIFY(outputs.frame(7).image.isNull());
+        QCOMPARE(outputs.frame(7).file, QStringLiteral("/tmp/r.png"));
     }
 
     void oversizedPagesAreClamped()

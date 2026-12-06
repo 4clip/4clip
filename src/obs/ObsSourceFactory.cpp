@@ -8,6 +8,7 @@
 #include "ObsBrowserSource.h"
 #include "NdiSource.h"
 #include "ObsCameraTypes.h"
+#include "ObsFrameSource.h"
 #include "ObsNdiSource.h"
 #include "ObsStreamSource.h"
 #include "StreamSource.h"
@@ -91,13 +92,6 @@ OBSSourceAutoRelease ObsSourceFactory::solidColor(const QString &name, QColor co
     obs_data_set_int(settings, "width", format.width);
     obs_data_set_int(settings, "height", format.height);
     return obs_source_create_private(utf8(type).constData(), utf8(name).constData(), settings);
-}
-
-void ObsSourceFactory::recolor(obs_source_t *source, QColor color)
-{
-    OBSDataAutoRelease settings = obs_data_create();
-    obs_data_set_int(settings, "color", obsColor(color));
-    obs_source_update(source, settings);
 }
 
 QString ObsSourceFactory::firstAvailable(std::initializer_list<const char *> candidates) const
@@ -236,14 +230,12 @@ std::vector<ObsLayer> ObsSourceFactory::imageLayers(const Input &input) const
     return layers;
 }
 
-// Input de plugin: uma imagem do tamanho do quadro, trocada pelo plugin (ObsInputScenes::setFrame).
-// Começa sem arquivo (transparente).
+// Input de plugin: uma imagem do tamanho do quadro, trocada pelo plugin (ObsInputScenes::setImage e
+// setFrame) sem leitura de arquivo na thread de vídeo (ObsFrameSource). Começa transparente.
 std::vector<ObsLayer> ObsSourceFactory::pluginLayers(const Input &input) const
 {
-    OBSDataAutoRelease settings = obs_data_create();
-    obs_data_set_string(settings, "file", "");
     std::vector<ObsLayer> layers;
-    layers.push_back({create("image_source", input.name, settings), LayerFit::Fill});
+    layers.push_back({ObsFrameSource::create(input.name), LayerFit::Fill});
     return layers;
 }
 

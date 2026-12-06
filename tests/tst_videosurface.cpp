@@ -55,6 +55,38 @@ private slots:
         QTRY_COMPARE(engine.liveDisplays.size(), 1);
         QCOMPARE(engine.lastDisplay, 2);
     }
+
+    // Popup aberto: só o monitor que ele cobre se suspende. Antes, qualquer menu ou lista
+    // derrubava o vídeo nativo dos dois monitores (e as miniaturas grandes pesavam no notebook).
+    void onlyAPopupOverTheSurfaceSuspendsIt()
+    {
+        FakeEngine engine;
+        engine.displays = true;
+        DisplayHost host(&engine, nullptr, DisplayHost::Windows::AnyPlatform);
+        QQuickWindow window;
+        window.resize(400, 300);
+        VideoSurface surface;
+        surface.setParentItem(window.contentItem());
+        surface.setSize(QSizeF(200, 100)); // de (0, 0) a (200, 100) na cena
+        surface.setHost(&host);
+        window.show();
+        QTRY_VERIFY(surface.active());
+
+        surface.setPopupRects({QRectF(250, 150, 100, 100)}); // menu de um cartão da grade
+        QCoreApplication::processEvents();
+        QVERIFY(surface.active());
+        surface.setPopupRects({QRectF(200, 0, 100, 100)}); // encosta na borda: não cobre
+        QCoreApplication::processEvents();
+        QVERIFY(surface.active());
+
+        surface.setPopupRects({QRectF(250, 150, 100, 100), QRectF(150, 50, 100, 100)});
+        QTRY_VERIFY(!surface.active());
+        QCOMPARE(engine.liveDisplays.size(), 1); // só escondida: volta sem criar outro display
+
+        surface.setPopupRects({});
+        QTRY_VERIFY(surface.active());
+        QCOMPARE(engine.lastDisplay, 1);
+    }
 };
 
 QTEST_MAIN(TestVideoSurface)

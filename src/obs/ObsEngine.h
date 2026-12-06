@@ -5,7 +5,6 @@
 
 #include <QMutex>
 #include <QTimer>
-#include <QVariantAnimation>
 
 #include <memory>
 #include <optional>
@@ -66,6 +65,8 @@ public:
     void setInputLayers(InputId input, const QList<InputLayer> &layers) override;
     void stepSequence(InputId input, int delta) override;
     void setInputFrame(InputId input, const QString &imageFile) override;
+    void setInputFrameImage(InputId input, const QImage &image) override;
+    bool supportsFrameImages() const override { return true; }
     // Navegador e páginas de plugin: ligados em ObsEngineBrowser.cpp.
     void setInputWebPage(InputId input, const BrowserSource &page) override;
     bool supportsWebPages() const override;
@@ -222,7 +223,6 @@ private:
     QTimer m_channelMeterTimer; // medidores dos canais do mixer, em lote
     QTimer m_meterTimer; // medidores por input, só com pedido
     QTimer m_probeTimer; // escuta de aparelhos (Novo canal de áudio), só enquanto ligada
-    QVariantAnimation m_blackFade;
 };
 
 } // namespace fourclip

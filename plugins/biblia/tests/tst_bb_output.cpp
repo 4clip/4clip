@@ -39,6 +39,19 @@ private slots:
         QVERIFY(QFileInfo::exists(f.host.frames.value(1)));
     }
 
+    // Com a libobs (motor que recebe o quadro em memória), o versículo vai sem PNG.
+    void withTheLibobsTheVerseGoesInMemory()
+    {
+        HubFixture f;
+        f.host.frameImagesAccepted = true;
+        QVERIFY(f.loadMini());
+        f.addInputs(1);
+        QVERIFY(f.hub->presentPassage(psalm23()));
+        QTRY_VERIFY(f.host.frameImages.contains(1));
+        QCOMPARE(f.host.frameImages.value(1).size(), QSize(1920, 1080));
+        QVERIFY(f.host.frames.isEmpty());
+    }
+
     void withoutWebPagesOnlyThePng()
     {
         HubFixture f;

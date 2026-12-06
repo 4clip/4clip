@@ -13,7 +13,9 @@ inline constexpr auto NameFilter = "4clip-crash-*.dmp";
 
 // Grava 4clip-crash-<data>.dmp em `folder` quando uma exceção não tratada chega ao topo
 // (acesso inválido, por exemplo). O Windows continua o caminho dele depois (relatório do WER).
-void install(const QString &folder);
+// `afterDump` roda depois do minidump (o dump vem antes: ele vale mais que o resto do log, e
+// gravar o log com a memória estragada pode cair de novo): as últimas linhas do LogFile.
+void install(const QString &folder, void (*afterDump)() = nullptr);
 
 // Grava um minidump agora (mensagem fatal: qFatal, falta de memória na libobs). Só depois de
 // install(); antes, não faz nada.

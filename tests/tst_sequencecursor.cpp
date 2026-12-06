@@ -66,6 +66,31 @@ private slots:
         cursor.reset(0, true);
         QCOMPARE(cursor.currentItem(), -1);
         QVERIFY(!cursor.step(+1));
+        QCOMPARE(cursor.itemAt(+1), -1);
+    }
+
+    // A próxima e a anterior (para ler a imagem antes) seguem as mesmas pontas do step, sem andar.
+    void itemAtPeeksWithoutMoving()
+    {
+        SequenceCursor cursor;
+        cursor.reset(3, false);
+        QCOMPARE(cursor.itemAt(+1), 1);
+        QCOMPARE(cursor.itemAt(-1), -1); // antes do começo, sem repetir
+        QCOMPARE(cursor.position(), 0);
+        cursor.step(+2);
+        QCOMPARE(cursor.itemAt(+1), -1);
+
+        cursor.reset(3, true);
+        QCOMPARE(cursor.itemAt(-1), 2); // com repetir, a anterior do primeiro é o último
+    }
+
+    void itemAtFollowsTheShuffledOrder()
+    {
+        SequenceCursor cursor;
+        cursor.reset(10, false, true, 42);
+        const int next = cursor.itemAt(+1);
+        QVERIFY(cursor.step(+1));
+        QCOMPARE(cursor.currentItem(), next);
     }
 
     void mediaTypeComesFromExtension()

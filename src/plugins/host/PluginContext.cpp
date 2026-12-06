@@ -133,6 +133,17 @@ void PluginContext::setInputFrame(InputId input, const QString &imageFile)
     m_services.engine->setInputFrame(input, imageFile);
 }
 
+bool PluginContext::acceptsFrameImages() const
+{
+    return m_services.engine->supportsFrameImages();
+}
+
+void PluginContext::setInputFrameImage(InputId input, const QImage &image)
+{
+    if (owns(input) && acceptsFrameImages())
+        m_services.engine->setInputFrameImage(input, image);
+}
+
 QSize PluginContext::frameSize() const
 {
     const QSize size = m_services.frameSize ? m_services.frameSize() : QSize();

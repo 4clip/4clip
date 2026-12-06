@@ -63,6 +63,10 @@ if(APPLE)
 endif()
 fourclip_add_test(tst_translationcontexts)
 fourclip_add_test(tst_sequencecursor)
+fourclip_add_test(tst_stillframe)
+fourclip_add_test(tst_blackfade)
+fourclip_add_test(tst_thumbnailtexture)
+target_link_libraries(tst_thumbnailtexture PRIVATE Qt6::GuiPrivate) # QRhi sem placa (backend Null)
 fourclip_add_test(tst_slidedeck)
 fourclip_add_test(tst_slideconversion)
 fourclip_add_test(tst_conversionprocess)
@@ -492,6 +496,26 @@ if(FOURCLIP_WITH_LIBOBS AND APPLE)
     fourclip_bundle_libobs(tst_obsinputframe)
     add_test(NAME tst_obsinputframe COMMAND tst_obsinputframe)
     set_tests_properties(tst_obsinputframe PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;FOURCLIP_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # Imagens paradas (ObsFrameSource): quadro de plugin em memória e em arquivo, troca com o input
+    # fora de tela e a Lista andando, pelas miniaturas do ObsEngine.
+    qt_add_executable(tst_obsstillframes MACOSX_BUNDLE tst_obsstillframes.cpp)
+    target_link_libraries(tst_obsstillframes PRIVATE fourclipobs Qt6::Test)
+    fourclip_set_compiler_options(tst_obsstillframes)
+    fourclip_bundle_libobs(tst_obsstillframes)
+    add_test(NAME tst_obsstillframes COMMAND tst_obsstillframes)
+    set_tests_properties(tst_obsstillframes PROPERTIES TIMEOUT 60 ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;FOURCLIP_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
+
+    # FTB pelo canal da libobs (ObsBlackFade): cobre e descobre o program, e anda com a thread
+    # do Qt parada.
+    qt_add_executable(tst_obsfadetoblack MACOSX_BUNDLE tst_obsfadetoblack.cpp)
+    target_link_libraries(tst_obsfadetoblack PRIVATE fourclipobs Qt6::Test)
+    fourclip_set_compiler_options(tst_obsfadetoblack)
+    fourclip_bundle_libobs(tst_obsfadetoblack)
+    add_test(NAME tst_obsfadetoblack COMMAND tst_obsfadetoblack)
+    set_tests_properties(tst_obsfadetoblack PROPERTIES TIMEOUT 60 ENVIRONMENT
         "QT_QPA_PLATFORM=offscreen;FOURCLIP_NO_DEVICES=1;CFFIXED_USER_HOME=${CMAKE_CURRENT_BINARY_DIR}/obs-home")
 
     # Input Navegador e páginas de plugin com o obs-browser + CEF do OBS.app, pelo ObsEngine:

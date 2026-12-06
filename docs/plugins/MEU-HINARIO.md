@@ -379,9 +379,11 @@ O que existe e o que mudou em relação ao desenho acima:
   `qt_add_resources` (recurso `:/plugincommon/panel.html`); a fonte
   "classic" (VAGRundschrift) não vem junto, então `font=classic` cai para Arial. Sem a fonte de
   navegador (motor simulado, `FOURCLIP_WITH_BROWSER=OFF`) ou se o host recusar a página, fica o
-  desenho em QPainter (`SlideRenderer`, imitando o `panel.html`) com um PNG por tela
-  (`FrameWriter`) via `PluginHost::setInputFrame`. O PNG sai também com a página: o host o
-  guarda por baixo dela e volta a ele se o plugin for desativado. Testes: `tst_pc_panelmessage`,
+  desenho em QPainter (`SlideRenderer`, imitando o `panel.html`): com a libobs, desenhado numa
+  thread própria e mandado em memória (`FrameRenderQueue`, `PluginHost::setInputFrameImage`);
+  no motor simulado, um PNG por tela (`FrameWriter`) via `PluginHost::setInputFrame`. O quadro
+  sai também com a página: o host o guarda por baixo dela e volta a ele se o plugin for
+  desativado. Testes: `tst_pc_panelmessage`,
   `tst_mh_panel` (servidor, página, WebSocket, input removido fecha a conexão) e o
   `tst_obsbrowser` do 4clip (o `panel.html` pintando o fundo pedido na libobs).
 - **Cache:** arquivos JSON (`library/LibraryStore`), não SQLite. Token no Keychain

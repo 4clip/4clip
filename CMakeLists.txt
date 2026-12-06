@@ -25,6 +25,11 @@ find_package(Qt6 6.8 REQUIRED COMPONENTS Network WebSockets HttpServer)
 find_package(Qt6 6.8 REQUIRED COMPONENTS Concurrent NetworkAuth)
 # Saídas físicas dos buses e dos fones (QAudioSink, src/platform/QtAudioSink).
 find_package(Qt6 6.8 REQUIRED COMPONENTS Multimedia)
+# QRhi (rhi/qrhi.h) para a miniatura reaproveitar a textura de GPU (src/display/ThumbnailTexture):
+# API do Qt com compatibilidade limitada, por isso no módulo privado. Desde o Qt 6.9 ele é um
+# pacote à parte; no 6.8 vem com o Gui. Só o básico do QRhi é usado (criar textura, enviar imagem).
+set(QT_NO_PRIVATE_MODULE_WARNING ON)
+find_package(Qt6 6.8 QUIET COMPONENTS GuiPrivate)
 # Módulos do Qt que vão no pacote, por repositório do Qt ("repo:Módulo…"): a licença de cada um e
 # os terceiros dentro dele saem do SBOM do repositório no THIRD-PARTY-NOTICES.txt
 # (cmake/ThirdPartyNotices.cmake). Ao acrescentar um find_package(Qt6 ...) aqui ou mais abaixo
@@ -710,6 +715,8 @@ qt_add_qml_module(fourclipui
         src/engine/AudioRing.h
         src/engine/AudioRingReader.cpp
         src/engine/AudioRingReader.h
+        src/engine/BlackFade.cpp
+        src/engine/BlackFade.h
         src/engine/Engine.h
         src/engine/ListenerPortProbe.cpp
         src/engine/ListenerPortProbe.h
@@ -725,6 +732,10 @@ qt_add_qml_module(fourclipui
         src/engine/RuntimeState.h
         src/media/AudioTimeline.cpp
         src/media/AudioTimeline.h
+        src/media/ImageDecode.cpp
+        src/media/ImageDecode.h
+        src/media/StillFrame.cpp
+        src/media/StillFrame.h
         src/media/SlideDeck.cpp
         src/media/SlideDeck.h
         src/media/SlideConversion.cpp
@@ -1173,6 +1184,8 @@ qt_add_qml_module(fourclipui
         src/display/ScreenList.h
         src/display/ThumbnailHost.cpp
         src/display/ThumbnailHost.h
+        src/display/ThumbnailTexture.cpp
+        src/display/ThumbnailTexture.h
         src/display/ThumbnailView.cpp
         src/display/ThumbnailView.h
         src/display/VideoTarget.cpp
@@ -1408,6 +1421,7 @@ target_link_libraries(fourclipui PUBLIC
     fourclip_plugin_external
     fourclip_plugin_store
 )
+target_link_libraries(fourclipui PRIVATE Qt6::GuiPrivate) # QRhi da ThumbnailTexture
 
 # Tratador de links do macOS no fim do processo (UrlEventHandlerGuard): Objective-C++.
 if(APPLE)
@@ -1602,6 +1616,7 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/ObsAudioTap.cpp
         src/obs/ObsBenchMeter.cpp
         src/obs/ObsBenchScene.cpp
+        src/obs/ObsBlackFade.cpp
         src/obs/ObsBrowserSource.cpp
         src/obs/ObsCameraScan.cpp
         src/obs/ObsDeviceGate.cpp
@@ -1620,6 +1635,7 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/ObsEngineTransitions.cpp
         src/obs/ObsEnginePerformance.cpp
         src/obs/ObsFrameDropLog.cpp
+        src/obs/ObsFrameSource.cpp
         src/obs/ObsFrameFit.cpp
         src/obs/ObsGpuProfiler.cpp
         src/obs/ObsImageFilters.cpp
@@ -1697,7 +1713,9 @@ if(FOURCLIP_WITH_LIBOBS)
         src/obs/ObsEncoders.h
         src/obs/ObsEngine.h
         src/obs/ObsEngineParts.h
+        src/obs/ObsBlackFade.h
         src/obs/ObsFrameDropLog.h
+        src/obs/ObsFrameSource.h
         src/obs/ObsFrameFit.h
         src/obs/ObsGpuProfiler.h
         src/obs/ObsGpuQueries.h

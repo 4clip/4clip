@@ -610,14 +610,24 @@ quadro, ignora respostas velhas e devolve a média 5×5 em volta do clique (`Fra
 ## Monitores com painel aberto (miniatura grande)
 
 As telas nativas do preview e do program (`VideoSurface`) ficam por cima de tudo o que o QML
-desenha; com um painel ou diálogo aberto (`ModalState.videoSuspended`) elas se suspendem e a
-`ThumbnailView` ocupa o monitor. Essa miniatura tinha 320×180 fixos: ampliada no monitor, a letra
+desenha; com algo aberto por cima elas se suspendem e a `ThumbnailView` ocupa o monitor. Quem
+suspende: diálogo modal que escurece a janela (`dim`), o véu do tour e os menus da barra
+(`ModalState.videoSuspended`, todos os monitores) e, para os outros popups (menus do cartão,
+popovers de áudio, listas do `TComboBox`, o painel de propriedades), só o monitor que o retângulo
+do popup cruza (`ModalState.popupRects` → `VideoSurface.popupRects`; o `ModalTracker` manda o
+retângulo do fundo do popup, já na janela, ao abrir e quando ele se move). Antes, qualquer popup
+derrubava os dois monitores, e as miniaturas grandes no lugar deles pesavam no notebook; o painel
+de propriedades, na direita, agora só suspende o program (teste `tst_videosurface`). Essa miniatura tinha 320×180 fixos: ampliada no monitor, a letra
 do Hinário (e qualquer imagem) ficava borrada enquanto as Propriedades estavam abertas, e um projeto
 de outra proporção saía deformado. Agora o tamanho vem de `ThumbnailSizes` (engine, puro, teste
 `tst_thumbnailsizes`): preview e program com lado maior de 1280 px, cartões com 320, a prévia do
 "Adicionar input" com 640 fixos (`DraftSide`), todos na proporção do projeto (`ObsThumbnails::setCanvas` refaz as texturas quando o formato muda). As
 miniaturas dos monitores só são desenhadas enquanto aparecem (o `ThumbnailView` assina a chave só
-visível), então o custo maior fica restrito a quando há um painel aberto.
+visível), então o custo maior fica restrito a quando há um painel aberto. Cada `ThumbnailView`
+reaproveita a sua textura de GPU (`ThumbnailTexture`, um `QSGTexture` com o `QRhi` do Qt, por isso
+o `Qt6::GuiPrivate`): o mesmo tamanho só recebe os pixels novos; antes, cada quadro (30 por segundo
+por monitor coberto) criava e soltava uma textura (`createTextureFromImage`). Teste
+`tst_thumbnailtexture` (QRhi sem placa).
 
 Custo em máquina fraca (primeiro teste no Windows, i5 de 6ª geração com GPU integrada): cada
 miniatura é a cena do input desenhada de novo, com o contexto gráfico da libobs preso. A captura
@@ -666,16 +676,69 @@ render e os pulados na saída; `UiStallWatch` (app, com `StallTally` em core, te
 `tst_stalltally`) escreve as travadas da thread da interface acima de 100 ms. Com a hora do log dá
 para cruzar com o que o operador fazia.
 
+O que tirava trabalho da thread de vídeo e da interface (segunda rodada):
+
+- **Estrofe, versículo, página e item sem PNG** (ver "Imagens paradas sem PNG"): nada é lido de
+  arquivo dentro do tick de vídeo.
+- **FTB no tick de vídeo** (`ObsBlackFade` com o `BlackFade` de engine, testes `tst_blackfade` e
+  `tst_obsfadetoblack`): o preto do FTB é uma fonte da libobs no canal do FTB que anda o fade de
+  500 ms (InOutQuad) pelo relógio do vídeo. Antes, um `QVariantAnimation` da thread do Qt trocava a
+  cor de um `color_source`: com a interface travada no meio, a transmissão ficava parada num cinza.
+  Apertar FTB no meio volta do nível atual, como antes.
+- **Log sem esperar o disco** (ver "Log em arquivo e quedas").
+- **Popups que não cobrem os monitores não os suspendem** e a miniatura reaproveita a textura (ver
+  "Monitores com painel aberto").
+
 Os menus da barra do Windows e do Linux (`AppMenuBar`) também caem por cima dos monitores:
 `ModalState.menusOpen` suspende o vídeo nativo sem contar como diálogo, para Configurações e
 Atalhos continuarem valendo dentro do menu aberto.
+
+## Imagens paradas sem PNG (`ObsFrameSource`)
+
+No Windows o build não tem obs-browser: cada estrofe do Meu Hinário e cada versículo da Bíblia
+era desenhado em QPainter, codificado em PNG e gravado no disco na thread da interface, e o
+`image_source` da libobs lia o PNG dentro do tick de vídeo (o `obs_source_update` de uma fonte de
+vídeo é adiado para lá). O mesmo valia para cada página de Slides e imagem de Lista. No notebook,
+cada troca atrasava quadros. Agora:
+
+- `ObsFrameSource` (obs) é uma fonte de vídeo própria que mostra a imagem de um `StillFrame`
+  (media, sem libobs, teste `tst_stillframe`). A imagem chega pronta (ARGB32 premultiplicado, que
+  é BGRA na memória) e o tick só a sobe para a GPU, na mesma textura enquanto o tamanho não muda;
+  o desenho copia o do `image_source` (alfa premultiplicado, sRGB), para a imagem sair igual. Não é
+  uma fonte assíncrona (`obs_source_output_video`): a libobs descarta no tick seguinte o quadro que
+  chega com a fonte fora de tela, e o input fora do ar perderia a troca (teste
+  `tst_obsstillframes`, `imageThatArrivesOffScreenIsShownLater`).
+- `StillFrame` recebe um quadro em memória (`show`) ou lê um arquivo num pool de duas threads
+  (`load`, `ImageDecode`: orientação do EXIF, encolhe o que passa de `bounds`), com os próximos já
+  lidos (`upcoming`); o pedido mais novo vence e o cache fica só com o pedido e os próximos.
+- **Plugins**: o `plugincommon::SlideOutput` desenha a tela numa thread própria
+  (`FrameRenderQueue`: um desenho por vez, pedido novo do mesmo input substitui o que espera,
+  entrega na ordem na thread do Qt) e manda a imagem por `PluginHost::setInputFrameImage`. Sem
+  `acceptsFrameImages` (motor simulado), o PNG de antes. O fundo sem preto (`BlackAsAlpha`, gravado
+  com `QSaveFile`) também é preparado na thread do desenho. Quadro em arquivo (plugin em outro
+  processo) é lido em segundo plano pela mesma fonte.
+- **Lista e Slides** (`ObsSequencePlayer`): as imagens paradas vão por uma `ObsFrameSource` com
+  `bounds` do tamanho do quadro, com a próxima e a anterior da ordem de reprodução já lidas
+  (`SequenceCursor::itemAt`). Imagem que ainda não chegou deixa a anterior na tela (vindo de um
+  vídeo, fica vazio em vez de mostrar uma imagem velha); a fonte refeita com o input no ar ou no
+  preview lê a primeira imagem na hora, para não piscar vazia. GIF continua no `image_source`
+  (animado).
+- Ficou como estava: o input Imagem e a prévia do "Adicionar input" de plugin (`DraftPreview`)
+  usam o `image_source`, que lê o arquivo ao criar a fonte (na thread da interface, uma vez), não
+  no tick de vídeo.
 
 ## Log em arquivo e quedas
 
 No Windows o 4clip é um app de janela: o stderr não vai para lugar nenhum. `LogFile` (app, teste
 `tst_logfile`) recebe as mensagens do Qt (`qInstallMessageHandler`, sem tirar o tratador de antes)
 e grava em `LogFolder::path()` (`<dados>/logs`; no Windows `%APPDATA%\4clip\4clip\logs`), uma
-linha por mensagem, descarregada na hora, de qualquer nível; as 5 últimas sessões ficam (`4clip.log`, `4clip.1.log`...).
+linha por mensagem, de qualquer nível; as 5 últimas sessões ficam (`4clip.log`, `4clip.1.log`...).
+Quem loga (a interface, as threads de vídeo e áudio da libobs) só formata a linha e a põe numa
+fila; uma thread do `LogFile` grava e descarrega cada lote logo em seguida. Antes, cada linha era
+gravada e descarregada sob uma trava na thread de quem logava. Numa mensagem fatal a fila inteira
+vai ao arquivo (`flush`, na thread que caiu) antes do minidump; numa exceção não tratada, o
+`CrashDump` grava o minidump e depois o resto da fila (`LogFile::flushInstalledAfterCrash`, com
+travas de espera curta).
 As mensagens informativas da libobs (CPU, GPU, memória, formatos) vão para `fourclip.libobs`.
 `CrashDump` (platform; só Windows, com dbghelp) grava `4clip-crash-<data>.dmp` na mesma pasta numa
 exceção não tratada e numa mensagem fatal: o erro fatal da libobs (`base_set_crash_handler`, que
@@ -2475,15 +2538,17 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   não vê o cache nem o login da pasta normal. Os plugins instalados
   (`ExternalPluginsController::defaultRoot`) continuam na pasta de sempre.
 - Input de plugin é `InputKind::Plugin` com `settings` {plugin, type, state}. O plugin guarda
-  o estado (`setInputState`, sem recriar a fonte) e entrega um quadro (`setInputFrame`), que o
-  motor troca na mesma fonte (`Engine::setInputFrame`; no `ObsEngine` um `image_source`), ou
-  uma página web (`setInputWebPage`, só `http://127.0.0.1:<porta>/` com a permissão
+  o estado (`setInputState`, sem recriar a fonte) e entrega um quadro, que o motor troca na mesma
+  fonte (no `ObsEngine` uma `ObsFrameSource`, ver "Imagens paradas sem PNG"): em memória
+  (`setInputFrameImage`, com `acceptsFrameImages`, que é `Engine::supportsFrameImages`: a libobs
+  sim, o motor simulado não) ou em arquivo (`setInputFrame`, plugins em outro processo e o motor
+  simulado), ou uma página web (`setInputWebPage`, só `http://127.0.0.1:<porta>/` com a permissão
   `localServer` e motor com `showsWebPages`), que o motor põe por cima da imagem
   (`Engine::setInputWebPage`). Desativar o plugin volta os inputs ao quadro.
   Plugin ausente: o input fica intacto no preset e o cartão avisa.
 - Quadro e página saem na **resolução do projeto** (`PluginHost::frameSize`, do
   `VideoSettingsController` pelo `PluginRegistry::setFrameSize`; mudou, o plugin recebe
-  `FourclipPlugin::frameSizeChanged` e redesenha). O motor estica o quadro PNG (`LayerFit::Fill`)
+  `FourclipPlugin::frameSizeChanged` e redesenha). O motor estica o quadro (`LayerFit::Fill`)
   e encaixa a página inteira (`LayerFit::Whole`): um quadro 1920×1080 fixo saía ampliado
   (borrado) num projeto 4K e deformado num de outra proporção. O `plugincommon::SlideOutput`
   (Meu Hinário e Bíblia) desenha no `frameSize` e pede a página de novo quando ele muda.
@@ -2532,8 +2597,8 @@ Desenho completo em [plugins/SISTEMA-DE-PLUGINS.md](plugins/SISTEMA-DE-PLUGINS.m
   `SearchText::normalize` da busca local. `fourclipplugin_common` (liga o render, `fourclip_plugin_api`,
   QtNetwork e QtWebSockets): transporte HTTP (`ApiTransport`, `NetworkTransport`, com cabeçalhos
   da resposta e o produto no User-Agent), `JsonFile` atômico, saída da tela do input
-  (`FrameFiles` grava os PNG, `FrameWriter` desenha letras e grava com ele, `PanelServer`,
-  `SlideOutput`), o input em que uma ação age (`targetInput`: o pedido, o do plugin no ar ou o
+  (`FrameFiles` grava os PNG, `FrameWriter` desenha letras e grava com ele, `FrameRenderQueue`
+  desenha fora da thread do Qt, `PanelServer`, `SlideOutput`), o input em que uma ação age (`targetInput`: o pedido, o do plugin no ar ou o
   primeiro da grade; Placar e Bíblia) e o `panel.html` como recurso
   `:/plugincommon/panel.html`; log em `fourclip.plugin.common`. `fourclipplugin_testsupport` (INTERFACE)
   traz `FakeTransport` e `FakeHost` aos testes dos plugins. O Meu Hinário usa esses tipos por

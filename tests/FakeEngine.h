@@ -67,6 +67,8 @@ public:
     void setMediaLooping(InputId input, bool looping) override { loopingCalls.append({input, looping}); }
     void stepSequence(InputId input, int delta) override { sequenceSteps.append({input, delta}); }
     void setInputFrame(InputId input, const QString &imageFile) override { inputFrames.insert(input, imageFile); }
+    void setInputFrameImage(InputId input, const QImage &image) override { frameImages.insert(input, image); }
+    bool supportsFrameImages() const override { return frameImagesSupported; }
     void setInputWebPage(InputId input, const BrowserSource &page) override { webPages.insert(input, page); }
     bool supportsWebPages() const override { return webPagesSupported; }
     void reloadBrowser(InputId input) override { browserReloads.append(input); }
@@ -296,6 +298,8 @@ public:
     QList<QPair<InputId, QList<InputLayer>>> layerCalls;
     QList<QPair<InputId, int>> sequenceSteps;
     QHash<InputId, QString> inputFrames;
+    QHash<InputId, QImage> frameImages;     // setInputFrameImage, o último de cada input
+    bool frameImagesSupported = false;      // true: finge o motor que recebe quadros em memória
     QHash<InputId, BrowserSource> webPages; // a última página de cada input de plugin
     bool webPagesSupported = false;         // true: finge a fonte web local (obs-browser)
     QList<InputId> browserReloads;

@@ -4,10 +4,10 @@
 
 namespace fourclip {
 
-void PluginOutputs::setFrame(InputId input, const QString &owner, const QString &imageFile)
+void PluginOutputs::setFrame(InputId input, const QString &owner, const PluginFrame &frame)
 {
     claim(input, owner);
-    m_frames.insert(input, imageFile);
+    m_frames.insert(input, frame);
 }
 
 void PluginOutputs::setPage(InputId input, const QString &owner, const BrowserSource &page)

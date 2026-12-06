@@ -17,6 +17,7 @@ namespace {
 // Preparado ao instalar: depois de uma queda, nada de alocar memória nem de usar o Qt.
 std::wstring g_folder;
 bool g_installed = false;
+void (*g_afterDump)() = nullptr;
 
 // 4clip-crash-20261130-140322.dmp
 void dumpPath(wchar_t *out, size_t size)
@@ -49,15 +50,18 @@ void writeDump(EXCEPTION_POINTERS *exception)
 LONG WINAPI onUnhandledException(EXCEPTION_POINTERS *exception)
 {
     writeDump(exception);
+    if (g_afterDump)
+        g_afterDump();
     return EXCEPTION_CONTINUE_SEARCH;
 }
 
 } // namespace
 
-void install(const QString &folder)
+void install(const QString &folder, void (*afterDump)())
 {
     QDir().mkpath(folder);
     g_folder = QDir::toNativeSeparators(folder).toStdWString();
+    g_afterDump = afterDump;
     g_installed = true;
     SetUnhandledExceptionFilter(onUnhandledException);
 }

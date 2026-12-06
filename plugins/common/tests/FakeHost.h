@@ -3,6 +3,7 @@
 #include "PluginHost.h"
 
 #include <QHash>
+#include <QImage>
 #include <QTemporaryDir>
 
 namespace fourclip::plugincommon::test {
@@ -33,6 +34,12 @@ public:
         }
     }
     void setInputFrame(InputId input, const QString &file) override { frames.insert(input, file); }
+    bool acceptsFrameImages() const override { return frameImagesAccepted; }
+    void setInputFrameImage(InputId input, const QImage &image) override
+    {
+        frameImages.insert(input, image);
+        ++frameImageCount;
+    }
     QSize frameSize() const override { return projectFrame; }
     bool showsWebPages() const override { return webPagesShown; }
     bool setInputWebPage(InputId input, const plugin::WebPage &page) override
@@ -78,6 +85,9 @@ public:
     QHash<QString, QString> secrets;
     QList<plugin::InputRef> refs;
     QHash<InputId, QString> frames;
+    bool frameImagesAccepted = false;    // true: finge o motor que recebe o quadro em memória (libobs)
+    QHash<InputId, QImage> frameImages; // setInputFrameImage, o último de cada input
+    int frameImageCount = 0;           // setInputFrameImage, de todos os inputs
     bool webPagesShown = false;             // true: finge o motor com fonte web (obs-browser)
     QHash<InputId, plugin::WebPage> pages; // setInputWebPage, a última de cada input
     QHash<InputId, QPair<int, int>> positions; // setInputPosition: {index, count}

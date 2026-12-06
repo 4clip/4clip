@@ -28,7 +28,6 @@ constexpr int ProgressIntervalMs = 16;
 constexpr int TransitionWaitIntervalMs = 10; // o vídeo do stinger abrindo: confere a cada quadro
 constexpr int StatsIntervalMs = 1000;
 constexpr double UnknownGpu = -1.0;
-constexpr int FadeToBlackMs = 500;
 constexpr int MediaPollIntervalMs = 250; // tempo restante e barra de progresso fluidos o bastante
 
 // Densidade da tela principal, para o tamanho das miniaturas (1 sem tela: testes, offscreen).
@@ -66,10 +65,6 @@ ObsEngine::ObsEngine(QObject *parent)
     m_mediaTimer.setInterval(MediaPollIntervalMs);
     connect(&m_mediaTimer, &QTimer::timeout, this, &ObsEngine::publishMedia);
 
-    m_blackFade.setDuration(FadeToBlackMs);
-    m_blackFade.setEasingCurve(QEasingCurve::InOutQuad);
-    connect(&m_blackFade, &QVariantAnimation::valueChanged, this,
-            [this](const QVariant &level) { m_obs->bus->setBlackLevel(level.toDouble()); });
 }
 
 ObsEngine::~ObsEngine()
@@ -84,7 +79,6 @@ ObsEngine::~ObsEngine()
     m_channelMeterTimer.stop();
     m_meterTimer.stop();
     m_probeTimer.stop();
-    m_blackFade.stop();
     // A captura em andamento ainda usa as miniaturas: as peças só saem depois dela.
     finishPendingThumbnails();
 }
@@ -398,6 +392,11 @@ void ObsEngine::setInputFrame(InputId input, const QString &imageFile)
     m_obs->scenes.setFrame(input, imageFile);
 }
 
+void ObsEngine::setInputFrameImage(InputId input, const QImage &image)
+{
+    m_obs->scenes.setFrameImage(input, image);
+}
+
 void ObsEngine::stepSequence(InputId input, int delta)
 {
     m_obs->scenes.stepSequence(input, delta);
@@ -417,15 +416,10 @@ void ObsEngine::setOverlay(int slot, InputId input)
     m_obs->bus->setOverlay(slot, m_obs->scenes.sceneSource(input));
 }
 
+// O fade anda no tick de vídeo (ObsBlackFade): uma travada da interface não para o preto no meio.
 void ObsEngine::setFadeToBlack(bool on)
 {
-    // Parte do nível atual: apertar FTB no meio do fade inverte o caminho sem pular.
-    const bool running = m_blackFade.state() == QAbstractAnimation::Running;
-    const QVariant current = running ? m_blackFade.currentValue() : QVariant(on ? 0.0 : 1.0);
-    m_blackFade.stop();
-    m_blackFade.setStartValue(current);
-    m_blackFade.setEndValue(on ? 1.0 : 0.0);
-    m_blackFade.start();
+    m_obs->bus->fadeToBlack(on);
 }
 
 void ObsEngine::setRecording(bool on)

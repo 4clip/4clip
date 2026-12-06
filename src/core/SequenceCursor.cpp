@@ -26,18 +26,31 @@ int SequenceCursor::currentItem() const
 
 bool SequenceCursor::step(int delta)
 {
-    if (m_order.isEmpty() || delta == 0)
+    if (delta == 0)
         return false;
-
-    const int target = m_position + delta;
-    if (target >= 0 && target < count()) {
-        m_position = target;
-        return true;
-    }
-    if (!m_loop)
+    const int target = positionAfter(delta);
+    if (target < 0)
         return false;
-    m_position = ((target % count()) + count()) % count();
+    m_position = target;
     return true;
+}
+
+int SequenceCursor::itemAt(int delta) const
+{
+    const int target = positionAfter(delta);
+    return target < 0 ? -1 : m_order.at(target);
+}
+
+int SequenceCursor::positionAfter(int delta) const
+{
+    if (m_order.isEmpty())
+        return -1;
+    const int target = m_position + delta;
+    if (target >= 0 && target < count())
+        return target;
+    if (!m_loop)
+        return -1;
+    return ((target % count()) + count()) % count();
 }
 
 } // namespace fourclip
