@@ -1944,7 +1944,10 @@ resoluções e, na prévia, a fábrica criando a câmera).
 - `ObsCameraScan` (src/obs, peça do `ObsEngine`) roda `PlatformDevices::scanCameras` num
   `QtConcurrent::run`: uma enumeração só para a lista e as resoluções de todas as câmeras. No
   Windows a thread inicia o próprio COM (`CoInitializeEx`, sem ele o DirectShow lista vazio); no
-  macOS usa um `@autoreleasepool`. Uma leitura por vez (pedido no meio vira outra depois, e só a
+  macOS usa um `@autoreleasepool`. No Linux a lista vem direto do V4L2 (`/sys/class/video4linux`
+  e `VIDIOC_QUERYCAP`, com o mesmo valor `/dev/videoN` e o nome "placa (barramento)" do plugin):
+  as propriedades do linux-v4l2 sem uma fonte leem as configurações de uma fonte nula e derrubam
+  o processo, o que a leitura ao iniciar passou a fazer em toda abertura. Uma leitura por vez (pedido no meio vira outra depois, e só a
   mais nova é entregue). Guarda as resoluções de cada câmera: `ObsEngine::cameraResolutions` e a
   `ObsSourceFactory` (`setCameraResolutions`) respondem dali; câmera que a leitura não viu é
   perguntada ao sistema uma vez e guardada; `default` sempre pergunta. O destrutor espera a
